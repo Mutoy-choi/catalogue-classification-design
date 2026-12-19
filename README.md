@@ -24,7 +24,7 @@
 
 놓친 46%p 가운데 판정 단계 몫(31.2%p)이 검색 단계 몫(14.8%p)보다 큽니다. 그래서 로드맵은 판정 고도화를 먼저, 검색 고도화를 다음에 둡니다. 효과가 없었던 시도(정의 카드, 추론 예산 상향, 후보 순서 다수결)도 [실험 4](#exp4)에 남겼습니다.
 
-> **표기 규칙** · **[실측]** 공개 데이터로 측정(근거 파일 병기) · **[모의]** 기존 응답을 조합해 계산한 값(실제 라우팅 실행 아님) · **[파일럿]** 제한된 조건의 소규모 학습·평가 · **[설계]** 구현·측정하지 않은 계획 · **[가정]** 설계를 위해 정한 값 · **[추정]** 실측값에서 계산한 값 · `[n]` 참고 문헌 번호
+> **표기 규칙** · **[실측]** 공개 데이터로 측정(근거 파일 병기) · **[모의]** 기존 응답을 조합해 계산한 값(실제 라우팅 실행 아님) · **[파일럿]** 제한된 조건의 소규모 학습·평가 · **[설계]** 구현·측정하지 않은 계획 · **[목표]** 파일럿에서 검증할 설계 목표치 · **[가정]** 외부 공표 자료를 근거로 정한 입력값 · **[추정]** 실측값에서 계산한 값 · `[n]` 참고 문헌 번호
 
 **목차** · [개요 및 전제](#overview) · [1-1. 모델 아키텍처 설계](#architecture) · [설계를 뒷받침한 실험](#evidence-top) · [예산·비용 배분](#cost) · [1-2. 고도화 로드맵](#roadmap) · [AI 활용 내역](#ai) · [부록: 실행 방법](#run) · [참고 문헌](#references)
 
@@ -49,7 +49,7 @@
 | 검색 1위가 정답인 비율 | 47.06% | [실측] 같은 표본 |
 | LLM 재판정 후 최종 정확도 | 53.98% (검색 1위 대비 +6.92%p) | [실측] [`helium_e2e_results.json`](experiments/helium_e2e_results.json) |
 | 1회 전수 처리 비용 | 약 8,540만 원 (상품당 약 17.1원) | [가정·추정] 아래 예산 배분 계획 |
-| 전수 처리 목표 시간 | 48시간 | [가정] 부하 시험으로 검증할 목표 |
+| 전수 처리 목표 시간 | 48시간 | [목표] 5만 건 부하 시험으로 검증 |
 
 ### 문제를 어렵게 만드는 요인
 
@@ -98,7 +98,7 @@ flowchart TD
 | ③ 1차 판정 | Gemini Decision 2 (Decisions API) [[47]](#ref-47) | 500만 건 전체 | 후보별 확률, 확정 또는 다음 단계로 전달 |
 | 결합기 | LightGBM LGBMRanker [[9]](#ref-9)[[10]](#ref-10) | 라벨 축적 후 500만 건 전체 | 판정 확률과 다른 신호를 결합·보정한 점수 |
 | ④ 재판정 | 상용 LLM·VLM | 약 40% (약 200만 건) [모의 비율, 200건 탐색값] | 후보 ID 1개, `근거 부족`, `맞는 후보 없음` 중 하나 |
-| ⑤ 검수 | 사람 검수자 | 약 1% (약 5만 건) [가정] | 전체 트리에서 고른 카테고리 또는 보류 |
+| ⑤ 검수 | 사람 검수자 | 약 1% (약 5만 건) [목표] | 전체 트리에서 고른 카테고리 또는 보류 |
 
 단계별 비율은 예산 설계에 쓴 가정이며, 파일럿에서 측정한 신뢰도 분포에 맞춰 자동 확정 기준을 조정합니다.
 
@@ -241,7 +241,7 @@ flowchart TD
 | ② 후보 검색 | 500만 × 1만 카드 | GPU 행렬곱 [[18]](#ref-18) | 분 단위 [추정] 약 77조 회 연산 규모 |
 | ③ 1차 판정 | 500만 호출 | Decision 2 동기 API 병렬 호출 (배치 API 없음) | 쿼터 확인 후 산정 [설계] |
 | 결합기 | 1억 행 | CPU 배치 [[9]](#ref-9) | 파일럿에서 측정 |
-| ④ 재판정 | 약 50만 건 [가정] | 비동기 배치 API | 다른 단계와 병렬 진행 |
+| ④ 재판정 | 약 200만 건 [모의 비율] | 비동기 배치 API | 다른 단계와 병렬 진행 |
 | 이미지 · OCR | 선별 상품 | GPU 배치 | 파일럿에서 측정 |
 
 ### 확장성과 운영 안정성
@@ -361,14 +361,25 @@ flowchart LR
 
 ## 예산·비용 배분
 
-| 항목 | 계획액 [가정] | 상품당 | 산정 근거 |
+| 항목 | 계획액 | 상품당 | 산정 근거 |
 |---|---:|---:|---|
-| 구축 | 3,000만 원 | 6.0원 | 설계·개발·초기 검증 |
-| 사람 검수 | 2,500만 원 | 5.0원 | 5만 회 × 60초, 시간당 3만 원 [가정] |
-| GPU · CPU · 저장 · 전송 | 1,000만 원 | 2.0원 | 학습·추론, 이미지·OCR 배치, 임베딩 API 포함 |
-| 상용 판정 | 약 540만 원 | 약 1.1원 | Decision 2 500만 건 약 $430 + LLM 재판정 200만 건 × $0.0017 [추정, 1,400원/$ 가정] |
-| 예비비 | 1,500만 원 | 3.0원 | 파일럿·재시도·추가 검수·단가 변동 |
+| 구축 | 3,000만 원 | 6.0원 | 설계·개발·초기 검증. 응용SW개발자(AI 개발자 포함) 일평균임금 378,250원 기준 약 79인일(약 3.9인월) [가정 [[49]](#ref-49)] |
+| 사람 검수 | 2,500만 원 | 5.0원 | 5만 회 × 60초 × 시간당 3만 원 [가정 [[50]](#ref-50)[[51]](#ref-51)[[52]](#ref-52)] |
+| GPU · CPU · 저장 · 전송 | 1,000만 원 | 2.0원 | 학습·추론, 이미지·OCR 배치, 임베딩 API 포함. L4 GPU 온디맨드 시간당 약 $0.71 기준 약 1만 GPU시간에 해당 [가정 [[53]](#ref-53)] |
+| 상용 판정 | 약 540만 원 | 약 1.1원 | Decision 2 500만 건 약 $430 + LLM 재판정 200만 건 × $0.0017 [추정, 1,400원/$ 가정 [[54]](#ref-54)] |
+| 예비비 | 1,500만 원 | 3.0원 | 파일럿·재시도·추가 검수·단가 변동. 나머지 항목 합계의 약 21% [설계 선택] |
 | **합계** | **약 8,540만 원** | **약 17.1원** | **잔여 약 1,460만 원** |
+
+**가정값의 근거.** 과제가 정밀한 비용 산정을 요구하지 않으므로, 예산을 좌우하는 입력값만 공표 자료에 맞췄고 나머지는 [목표]로 두어 파일럿에서 검증합니다.
+
+| 입력값 | 사용한 값 | 근거 | 판단 |
+|---|---|---|---|
+| 검수 인건비 | 시간당 3만 원 | 2026년 IT 테스터 시간평균임금 약 2.47만 원(일 197,714원 ÷ 8, 4대보험·퇴직금 포함) [[50]](#ref-50) · 2026년 최저임금 10,320원 [[51]](#ref-51) | IT 테스터 평균보다 약 21% 높게 잡은 보수적 값 |
+| 검수 시간 | 1건 60초 | 사람이 범주형 판정 1건에 평균 약 56초를 쓴 측정 사례 [[52]](#ref-52) | 과제가 달라 참고값. 1만 개 트리 검색은 더 걸릴 수 있어 첫 500회에서 실측 |
+| 구축 인건비 | 3,000만 원 | 응용SW개발자 일평균임금 378,250원 [[49]](#ref-49) | 약 3.9인월. 개발자 2명이 약 2개월 |
+| GPU 단가 | 1,000만 원 한도 | Google Cloud L4(g2-standard-4) 온디맨드 시간당 약 $0.71 [[53]](#ref-53) | 이미지 임베딩·OCR 처리량은 파일럿에서 측정 |
+| 환율 | 1,400원/$ | 2026년 12월 중순 1,325~1,350원 [[54]](#ref-54) | 시세보다 4~6% 높게 잡아 달러 비용을 보수적으로 계산 |
+| 처리 시간 · 검수 비율 · 재판정 비율 | 48시간 · 1% · 40% | 외부 기준 없음 | [목표]·[모의]. 아래 초과 시나리오로 민감도를 확인 |
 
 - **텍스트 임베딩:** 상품당 입력 50·100·200토큰이면 500만 건에 $50·$100·$200입니다 [추정, $0.20/백만 토큰 [[36]](#ref-36)]. 인프라 항목 안에서 감당합니다.
 - **판정 단가:** Decision 2는 200건 실측 입력(상품당 약 850토큰) 기준 건당 약 $0.000085, Helium은 실험 3에서 건당 약 $0.0017로 약 20배 차이입니다 [실측 토큰 × 표준가]. 재판정 비율 40%는 200건 탐색값이며, Helium을 500만 건 전부에 쓰면 약 $8,500(약 1,190만 원)입니다 [추정]. 판정 범위는 같은 표본에서 **고친 오답이 새 오답보다 많을 때만** 넓힙니다.
@@ -376,7 +387,7 @@ flowchart LR
 
 ### 검수 물량이 계획을 넘을 때
 
-LLM 재판정이 60%(300만 건)로 늘고 그중 7.5만 건이 검수로 오는 경우입니다 [가정].
+LLM 재판정이 60%(300만 건)로 늘고 그중 7.5만 건이 검수로 오는 경우입니다 [시나리오].
 
 | 항목 | 금액·횟수 |
 |---|---:|
@@ -537,4 +548,10 @@ python experiments/verify_results.py
 <a id="ref-45"></a>**[45]** R. Tang, X. Zhang, X. Ma, J. Lin, F. Ture (2024). *Found in the Middle: Permutation Self-Consistency Improves Listwise Ranking in Large Language Models*. NAACL 2024. [https://aclanthology.org/2024.naacl-long.129/](https://aclanthology.org/2024.naacl-long.129/)  
 <a id="ref-46"></a>**[46]** Shopify Engineering. *Product Taxonomy at Scale* (AI 에이전트 기반 분류표 개선). [https://shopify.engineering/product-taxonomy-at-scale](https://shopify.engineering/product-taxonomy-at-scale)    
 <a id="ref-47"></a>**[47]** Google Cloud. *Decisions API overview* (Gemini Decision 2, Preview). [https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions](https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions)  
-<a id="ref-48"></a>**[48]** Google (2026). *Gemini Decision 2: A frontier decision model*. [https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/)
+<a id="ref-48"></a>**[48]** Google (2026). *Gemini Decision 2: A frontier decision model*. [https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/)  
+<a id="ref-49"></a>**[49]** 한국인공지능·소프트웨어산업협회(KOSA). *2026년 적용 SW기술자 평균임금* (응용SW개발자 일평균 378,250원). 정리: [https://itmopick.com/labor-rate](https://itmopick.com/labor-rate)  
+<a id="ref-50"></a>**[50]** 디지털데일리 (2026.08). *공공사업 SW 테스팅, 하도급에 깎이는 대가* (KOSA 2026년 적용 IT 테스터 일평균 197,714원 인용). [https://www.ddaily.co.kr/page/view/2026080616095698567](https://www.ddaily.co.kr/page/view/2026080616095698567)  
+<a id="ref-51"></a>**[51]** 찾기쉬운 생활법령정보. *2026년 최저임금액* (시간급 10,320원). [https://www.easylaw.go.kr/CSA/template/hwp/csm/1694/1-2-3-7/parsed/content.view.html](https://www.easylaw.go.kr/CSA/template/hwp/csm/1694/1-2-3-7/parsed/content.view.html)  
+<a id="ref-52"></a>**[52]** *PersonaJudge: Simulating Individual Human Preference Judgments with Evaluator-Specific Demonstration Data*, Appendix B Annotation Time. arXiv:2607.05742. [https://arxiv.org/abs/2607.05742](https://arxiv.org/abs/2607.05742)  
+<a id="ref-53"></a>**[53]** Google Cloud. *Accelerator-optimized machine pricing* (G2 / NVIDIA L4). [https://cloud.google.com/products/compute/pricing/accelerator-optimized](https://cloud.google.com/products/compute/pricing/accelerator-optimized)  
+<a id="ref-54"></a>**[54]** 연합뉴스 (2026.12.16). *원/달러 환율 1,350원대…한 달여 만에 최고*. [https://www.koreancenter.or.kr/news/articleView.html?idxno=1455095](https://www.koreancenter.or.kr/news/articleView.html?idxno=1455095)
