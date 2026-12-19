@@ -87,8 +87,17 @@
     "setup": 30000000,
     "review": 25000000,
     "gpu_and_cpu": 10000000,
-    "adjudication": 675000,
+    "adjudication": 5400000,
     "reserve": 15000000,
     "cap": 100000000
+  },
+  "adjudication_estimate": {
+    "note": "Decision 2 on all items + LLM re-judging on the uncertain share. Tokens/item from the 200-item Decision 2 run (170,272 input tokens); LLM cost/item from experiment 3; share 40% from the 200-item exploration; KRW/USD is an assumption.",
+    "decision_items": 5000000,
+    "decision_input_tokens_per_item": 851,
+    "decision_usd_per_m_input": 0.1,
+    "llm_items": 2000000,
+    "llm_usd_per_item": 0.0017,
+    "krw_per_usd_assumption": 1400
   }
 }

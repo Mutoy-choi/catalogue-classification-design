@@ -26,6 +26,11 @@ def main():
     print(f"Synthetic CPU reduction: {100 * (1 - s['cpu_secs_routed_40_percent'] / s['cpu_secs_full']):.1f}%")
     v = sh["vertex"]
     print(f"Vertex published-rate estimate: USD {v['provider_input_tokens'] * v['usd_per_m_input_assumption'] / 1_000_000:.6f}")
+    a = d["adjudication_estimate"]
+    usd = a["decision_items"] * a["decision_input_tokens_per_item"] * a["decision_usd_per_m_input"] / 1_000_000 + a["llm_items"] * a["llm_usd_per_item"]
+    krw = usd * a["krw_per_usd_assumption"]
+    assert abs(krw - d["budget_plan_krw"]["adjudication"]) < 100_000
+    print(f"Adjudication estimate: USD {usd:,.1f} ~ KRW {krw:,.0f} (plan rounds to {d['budget_plan_krw']['adjudication']:,})")
     b = d["budget_plan_krw"]
     total = sum(amount for item, amount in b.items() if item != "cap")
     print(f"Plan: KRW {total:,}; remaining {b['cap'] - total:,}")
