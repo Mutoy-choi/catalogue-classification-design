@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "statement": "Aggregate evidence only; proxy data and synthetic runs are not production quality.",
+  "shopify": {
+    "dataset_revision": "002ca15536bb015ebc47b99cc2d716d7040bb09e",
+    "taxonomy_tag": "v2026-05",
+    "leaves": 11942,
+    "all_deduped": 2798,
+    "internal_reference": 694,
+    "unmapped_reference": 46,
+    "exact_leaf": 2058,
+    "screened_mapped_out": 50,
+    "matched_n": 2008,
+    "hits": {
+      "multilingual-e5-small": {
+        "1": 501,
+        "10": 1023,
+        "20": 1161
+      },
+      "multilingual-e5-base": {
+        "1": 570,
+        "10": 1125,
+        "20": 1261
+      },
+      "Qwen3-Embedding-0.6B": {
+        "1": 722,
+        "10": 1340,
+        "20": 1481
+      },
+      "gemini-embedding-2": {
+        "1": 945,
+        "10": 1606,
+        "20": 1711,
+        "40": 1787,
+        "54": 1806,
+        "55": 1808,
+        "100": 1853
+      }
+    },
+    "same_width": [
+      {
+        "baseline": 20,
+        "other": "gemini-10+qwen-10",
+        "hits": 1673,
+        "added": 26,
+        "lost": 64
+      },
+      {
+        "baseline": 20,
+        "other": "gemini-17+bm25-3",
+        "hits": 1699,
+        "added": 5,
+        "lost": 17
+      },
+      {
+        "baseline": 40,
+        "other": "gemini-20+qwen-20",
+        "hits": 1755
+      },
+      {
+        "baseline": 55,
+        "other": "gemini-50+bm25-5",
+        "hits": 1802,
+        "added": 2,
+        "lost": 8
+      }
+    ],
+    "vertex": {
+      "model": "gemini-embedding-2",
+      "embedding_dimensions": 768,
+      "doc_vectors": 11942,
+      "query_vectors": 2730,
+      "provider_input_tokens": 527806,
+      "http_wall_seconds": 115.9,
+      "usd_per_m_input_assumption": 0.2
+    }
+  },
+  "synthetic": {
+    "n": 5000000,
+    "details_at_30_percent": 1500000,
+    "random_30_correct": 4070932,
+    "routed_30_correct": 4373645,
+    "cpu_secs_full": 587.65,
+    "cpu_secs_routed_40_percent": 438.27
+  },
+  "budget_plan_krw": {
+    "setup": 30000000,
+    "review": 25000000,
+    "gpu_and_cpu": 10000000,
+    "adjudication": 675000,
+    "reserve": 15000000,
+    "cap": 100000000
+  }
+}
