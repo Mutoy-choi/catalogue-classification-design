@@ -118,7 +118,10 @@ class Catalogue:
         first = ranked[:shortlist]
         verdict = self.judge(title,"",first)
         if verdict.status == "ACCEPT":
-            return verdict, ranked, first, "title"
+            card = self.cards[verdict.leaf]
+            detail_terms = words(detail)
+            if not any(contains(detail_terms, rule) for rule in card.exclude):
+                return verdict, ranked, first, "title"
         if not detail:
             return verdict, ranked, first, "title"
         rebuilt = self.retrieve(title + " " + detail,20)[:shortlist]

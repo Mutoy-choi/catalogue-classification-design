@@ -18,6 +18,12 @@ class CatalogueTest(unittest.TestCase):
         self.assertIsNone(verdict.leaf)
         self.assertEqual(verdict.status, "NEED_EVIDENCE")
 
+    def test_supplied_detail_exclusion_overrides_title_accept(self):
+        verdict, _, _, route = self.cat.run("Silicone Cover", "includes battery")
+        self.assertEqual(route, "detail_retrieve")
+        self.assertNotEqual(verdict.status, "ACCEPT")
+        self.assertIsNone(verdict.leaf)
+
     def test_detail_rebuilds_candidates(self):
         verdict, title_ranking, rebuilt, route = self.cat.run("unknown", "replacement charging case")
         self.assertNotIn("b", dict(title_ranking))
