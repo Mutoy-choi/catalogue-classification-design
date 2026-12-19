@@ -83,7 +83,7 @@ flowchart LR
 | 저비용 모델이 확신하는 상품만 확정, 나머지 LLM | 83건 | LLM 전량과 정답 수 동일(42건), 판정 비용 약 47% 감소 | 비용 절감안으로 별도 검증 |
 | 텍스트만 vs 텍스트 + 대표 이미지 | 13건 | 8건 → 7건 정답 | 일괄 추가 안 함 |
 
-200건·159건·83건·13건 결과는 작은 표본에서 방향만 확인한 것이며, 2,008건 결과와 합쳐 개선으로 주장하지 않습니다. 자세한 조건과 비용은 [실험 부록](experiments/README.md)에 있습니다.
+200건·159건·83건·13건 결과는 작은 표본에서 방향만 확인한 것이며, 2,008건 결과와 합쳐 개선으로 주장하지 않습니다. 자세한 조건과 비용은 [실험 부록](experiments/README.md)에 있으며, 부록 맨 위에 이 표의 각 줄이 어느 절에 있는지 정리했습니다.
 
 ### 2.3 어디서 틀렸나
 
@@ -238,8 +238,7 @@ flowchart TD
 | 파일 | 내용 |
 |---|---|
 | [experiments/README.md](experiments/README.md) | 모든 실험의 조건, 분모, 비용 상세 |
-| [docs/pipeline-map.md](docs/pipeline-map.md) | 실험한 흐름과 제안하는 흐름의 도식 |
-| [docs/architecture-notes.md](docs/architecture-notes.md) | 초기 설계 기록과 참고 문헌 |
+| [docs/initial-design.md](docs/initial-design.md) | 실험 전 초기 설계안(무엇이 왜 바뀌었는지 맨 위에 정리)과 참고 문헌 |
 | [experiments/results.json](experiments/results.json) · [helium_e2e_results.json](experiments/helium_e2e_results.json) | 실험 집계 |
 | [experiments/decision_eval.py](experiments/decision_eval.py) | 저비용 판정 모델 요청 준비·응답 집계 도구 (호출·인증 없음) |
 | [src/catalogue_demo.py](src/catalogue_demo.py) · [tests/](tests/) | 합성 예제로 보는 분류 흐름과 테스트 |
