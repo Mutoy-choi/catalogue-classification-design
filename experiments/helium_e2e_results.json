@@ -1,0 +1,79 @@
+{
+  "aggregate": {
+    "status": "complete",
+    "n": 2008,
+    "leaf_count": 11942,
+    "retriever": "gemini-embedding-2",
+    "retriever_output_dims": 768,
+    "retrieval_top1": 945,
+    "retrieval_top20": 1711,
+    "judge": "gemini-helium",
+    "judge_versions": {
+      "gemini-helium": 2008
+    },
+    "candidate_order": "retrieval rank, stable leaf-index tie break",
+    "judge_thinking": "MINIMAL",
+    "max_output_tokens": 768,
+    "temperature": 0,
+    "seed": "keyring-helium-e2e-v1",
+    "dataset_manifest_sha256": "836d16400560fcb0e020c99f63cef1e391ce565ee39bd82c873c2162aaab9e8b",
+    "candidate_sha256": "3db191f2deca85aaf8a17a35777017fa819e652e737f3e50436ed5f93f9dde79",
+    "sealed_request_sha256": "e3067e59a1e9feaf2aa08331c76363a1334134324ff3600595fa3c1e5ecbdfda",
+    "counts": {
+      "accepted_api_case": 2008,
+      "baseline_correct_same_valid_rows": 945,
+      "gold_present_same_valid_rows": 1711,
+      "correct": 1084,
+      "fixed": 255,
+      "regressed": 116,
+      "regressed_to_wrong_leaf": 62,
+      "regressed_to_abstain": 54,
+      "auto_leaf": 1753,
+      "abstain_no_match": 196,
+      "abstain_evidence": 59
+    },
+    "paired_listing_bootstrap_ci_valid_delta": [
+      0.05079681274900399,
+      0.08715139442231076
+    ],
+    "usage": {
+      "embedding_prompt": 475226,
+      "judge_prompt": 1414665,
+      "judge_visible": 3952,
+      "judge_thinking": 165917
+    },
+    "standard_usd": {
+      "spent": 3.4928332,
+      "reserved": 0,
+      "held": 0
+    },
+    "embedding_seconds": null,
+    "initial_technical_probe": {
+      "status": "invalid_MAX_TOKENS",
+      "old_cap": 128,
+      "prompt": 542,
+      "thinking": 128,
+      "output": 0
+    },
+    "judge_seconds": 466.438,
+    "retry_policy": "Only first-pass HTTP 429, one retry, identical frozen requests. No transport-unknown or invalid-output retries.",
+    "retried_rate_limited_count": 19
+  },
+  "independent": {
+    "chosen_leaf": 1753,
+    "correct": 1084,
+    "abstain_V": 196,
+    "abstain_gold_absent": 113,
+    "fixed": 255,
+    "lost_to_wrong_leaf": 62,
+    "abstain_gold_present": 142,
+    "lost_to_abstain": 54,
+    "abstain_U": 59
+  },
+  "retrieval_vs_prior_mismatch": {
+    "@1": 0,
+    "@20": 0,
+    "within20_position": 0
+  },
+  "independent_standard_cost_usd": 3.4928331999999997
+}
