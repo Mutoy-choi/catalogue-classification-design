@@ -38,6 +38,11 @@ class DecisionTest(unittest.TestCase):
         with self.assertRaises(ValueError):normalize([row],(56,))
         with self.assertRaises(ValueError):parse({"answers":{}},{"leaf0"})
 
+    def test_reject_unreviewed_image_before_file_access(self):
+        row=fixture(1,1)
+        with self.assertRaisesRegex(ValueError,"independent local review"):
+            prepare(row,40,True,"not-accessed")
+
     def test_split_and_evaluation(self):
         rows=[fixture(i,i//2) for i in range(100)]
         cal,test=group_split({r["id"]:r for r in rows},"test")

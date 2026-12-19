@@ -1,5 +1,6 @@
 """Prepare Vertex Decisions requests or score their saved responses. No network calls."""
 import argparse
+import base64
 import hashlib
 import json
 import math
@@ -68,7 +69,7 @@ def load_lines(name):
         return [json.loads(line) for line in fp if line.strip()]
 
 
-def prepare(row, width, auxiliary):
+def prepare(row, width, auxiliary, image_dir=None):
     candidates = row["candidates"][:width]
     paths = {c["id"]: c["path"] for c in candidates}
     shared = row["text"]
@@ -77,6 +78,21 @@ def prepare(row, width, auxiliary):
         shared = json.dumps({"product_text": shared, "candidate_paths": paths},
                             ensure_ascii=False, separators=(",", ":"))
         questions |= {k: {"type": "noul", "instructions": v} for k, v in AUX.items()}
+    if image_dir is not None:
+        require(row.get("image_screened") is True and row.get("send_safe") is True,
+                "Images require independent local review")
+        filename, digest = row.get("image_file"), row.get("image_sha256")
+        require(isinstance(filename, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,100}\.jpg", filename)
+                and not filename.startswith("."), "Use a reviewed local JPEG basename")
+        root = Path(image_dir).resolve(strict=True)
+        img = (root / filename).resolve(strict=True)
+        require(img.parent == root and img.is_file() and img.stat().st_size <= 500_000,
+                "Image must be a bounded regular JPEG inside the approved local directory")
+        data = img.read_bytes()
+        require(data.startswith(b"\xff\xd8") and data.endswith(b"\xff\xd9")
+                and hashlib.sha256(data).hexdigest()==digest, "JPEG signature or reviewed hash differs")
+        shared = [{"type": "text", "text": shared},
+                  {"type": "image", "mime_type": "image/jpeg", "data": base64.b64encode(data).decode()}]
     return {"model": MODEL, "input": shared, "questions": questions}
 
 
@@ -208,6 +224,7 @@ def main():
     cli.add_argument("--items",required=True)
     cli.add_argument("--widths",default="20,40,55")
     cli.add_argument("--aux",action="store_true")
+    cli.add_argument("--image-dir",help="Optional local directory of reviewed, hash-pinned JPEGs; prepare only")
     cli.add_argument("--responses")
     cli.add_argument("--seed",default="keyring-decision-v1")
     cli.add_argument("--target-precision",type=float,default=.85)
@@ -217,13 +234,14 @@ def main():
     rows = load_lines(args.items)
     if args.action=="prepare":
         records = normalize(rows,width,require_text=True)
-        lines = ({"id":i,"width":k,"request":prepare(r,k,args.aux)}
+        lines = ({"id":i,"width":k,"request":prepare(r,k,args.aux,args.image_dir)}
                  for i,r in records.items() for k in width)
         with Path(args.output).open("x",encoding="utf-8",newline="\n") as f:
             for obj in lines:
                 f.write(json.dumps(obj,ensure_ascii=False,separators=(",",":"))+"\n")
     else:
-        cli.error("--responses is required with evaluate") if not args.responses else None
+        if not args.responses or args.image_dir or args.aux:
+            cli.error("evaluate requires --responses; --aux and --image-dir are prepare-only")
         out = evaluate(rows,load_lines(args.responses),width,args.seed,args.target_precision)
         with Path(args.output).open("x",encoding="utf-8",newline="\n") as f:
             json.dump(out,f,indent=2)
