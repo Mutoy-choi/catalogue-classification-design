@@ -1,0 +1,22 @@
+{
+  "stage": "registered_M3",
+  "model_cohort_rows": 50,
+  "parse_pass": 1,
+  "error_timeout": 0,
+  "scoring_check": true,
+  "observed_units_usd": {
+    "E3": 0.0019149,
+    "C1v2": 0.00226032,
+    "Decision": 0.000088552
+  },
+  "relative_to_plan": {
+    "E3": 0.1264117647,
+    "C1v2": -0.095872,
+    "Decision": 0.0417882353
+  },
+  "pass": true,
+  "registered_pilot_estimated_cost_usd": 0.260644,
+  "cumulative_preflight_and_registered_estimated_cost_usd": 0.5398397,
+  "accuracy_not_reported": true,
+  "F_labels_not_opened_for_evaluation": true
+}
