@@ -1,0 +1,38 @@
+{
+  "change": "Add two separate local exploratory rerankers E5b; hosted Ranking API E5 stays out. No changes to confirmatory arms or H1–H3.",
+  "scope": "Shopify K=1000 and F=1246, existing identical Top20, K thresholds only before once-only F. WDC unaffected.",
+  "models": {
+    "E5b-Q": {
+      "id": "Qwen/Qwen3-Reranker-4B",
+      "revision": "22e683669bc0f0bd69640a1354a6d0aebcfeede5",
+      "license": "apache-2.0",
+      "score": "Official two-token softmax yes score; token ids 9693 (yes), 2152 (no).",
+      "device": "Ubuntu RTX 3090, bf16",
+      "batch": 32
+    },
+    "E5b-M": {
+      "id": "mixedbread-ai/mxbai-rerank-large-v2",
+      "revision": "ca7e1ee484c37c0ddd8d178a9a5c33cec575c5e6",
+      "license": "apache-2.0",
+      "score": "Official LogitScore raw logit(1) minus logit(0); ids 16 and 15.",
+      "device": "Windows RTX 3090, bf16",
+      "batch": 64,
+      "custom_instruction": false
+    }
+  },
+  "common": {
+    "query": "Title and description, caps 280 and 520 Unicode characters respectively",
+    "document": "Full candidate path",
+    "max_pair_tokens": 512,
+    "on_overflow": "Do not silently trim candidates; log and stop if any pair exceeds the registered limit.",
+    "selection": "Maximum native relevance score; ties retain input rank. Score is not a calibrated category probability.",
+    "calibration": "Same report_table.py with model ID as pred_source; target .90, min_n 50. No threshold is a valid reported result.",
+    "runtime": "Transformers 4.56.2, bf16, official safetensors. Record batch, pair/s, product/s, peak VRAM and measured seconds; one-3090 sequential K+F projection includes both measured per-model rates. If combined projected runtime exceeds 24h retain M only. Estimate 100,000,000 pairs for 5M items separately; not a production SLA."
+  },
+  "exclude": {
+    "id": "jinaai/jina-reranker-v3",
+    "license": "cc-by-nc-4.0",
+    "why": "Noncommercial restriction; excluded from enterprise-relevant comparison."
+  },
+  "input_k_sha256": "13f1e3cc8889e90bdc45c6249631d0ebfdf7184241f21beb6a6cf866333ce3d0"
+}
