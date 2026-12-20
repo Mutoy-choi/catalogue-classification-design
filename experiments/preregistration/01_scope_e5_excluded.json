@@ -1,0 +1,25 @@
+{
+  "decision": "E5 not run",
+  "reason": "Discovery Engine Ranking API disabled; explicit owner scope reduction before F, neither newly enabled nor replaced",
+  "fallback": "No local substitute in the registered evaluation",
+  "impact": "No change to H1, H2, H3, fixed cohorts, model prompts, E4-N and E4-X, or H4 Decision K policy. E5 K cutoff is not applicable, not a failed precision target.",
+  "cohort": "Only the current Shopify and WDC-222 evaluation",
+  "wdc_controlled_pool": {
+    "official_icecat_train_sha256": "2acbddaeac857a816dd59c3da1432a4ded57e436cf50c54c090056a86e27e772",
+    "removed_gtin_overlap_rows": 1433,
+    "known_cross_split_icecat_ids": 0,
+    "matched_wdc_gtin_count_in_icecat_train": 1433,
+    "reconstructed_size": 40333,
+    "category_count": 222,
+    "removed_near_before_cap": 22,
+    "K_sha256": "a34b878a4b1772a5cd0f1bb56f6dea7586c490d04ef4ff793bd5ddb82ac33a25",
+    "F_sha256": "f71870eabcf7da88ad2f5c382cee719a99038d99d0cd41766094a2f822cdad40"
+  },
+  "shopify_K_examples": {
+    "mapping_sha256": "6975d4e465e2f05f149c04254f27fef43bd60a3a583cf94aae50e8abe4bd85b7",
+    "rows": 1000,
+    "eligible_train_groups": 27920,
+    "zero_similarity_slots": 3,
+    "affected_rows": 1
+  }
+}
