@@ -1,0 +1,12 @@
+{
+  "kind": "pre_M3_frozen_Shopify_training_examples",
+  "registered_prompt_commit": "d61b7284f741906c983a2a0b53511a403b07ca6d",
+  "official_train_revision": "002ca15536bb015ebc47b99cc2d716d7040bb09e",
+  "train_rows": 38631,
+  "mapped_nonconflicting_normalized_title_groups": 28254,
+  "base_group_sample_size": 28250,
+  "eligible_after_safety_and_P_K_F_title_overlap_exclusion": 27920,
+  "policy": "Rebuilt from official train for the new registered setup, not asserted identical to past archive. Stable seed-12345 hash selection over mapped title groups, then privacy and any P/K/F title cosine >= .90 exclusion. Five nearest title TF-IDF eligible examples per P item.",
+  "p_rows": 50,
+  "p_example_pack_sha256": "ca0abc2db23136f3c92f3930ece82c55f9992b6ba763f7c59d2db3aff9a1065a"
+}
