@@ -1,0 +1,8 @@
+stage,block,model,successful_calls,input_tokens,reasoning_tokens,visible_output_tokens,estimated_usd,source_scope
+pre_registration_preflight,emb,gemini-embedding-2,121,238442,0,0,0.04768840,historical_p50_not_registered_M3; public_list_price_estimate
+pre_registration_preflight,A,gemini-helium,50,41351,4599,194,0.09797400,historical_p50_not_registered_M3; public_list_price_estimate
+pre_registration_preflight,C1,gemini-helium,50,50298,6938,198,0.12896700,historical_p50_not_registered_M3; public_list_price_estimate
+pre_registration_preflight,D,gemini-decision-2,50,44542,0,0,0.00445420,historical_p50_not_registered_M3; public_list_price_estimate
+pre_registration_preflight,oauth_smoke,embedding,1,3,0,0,0.00000060,synthetic_input; public_list_price_estimate
+pre_registration_preflight,oauth_smoke,helium,1,59,0,2,0.00010350,synthetic_input; public_list_price_estimate
+pre_registration_preflight,oauth_smoke,decision,1,80,0,0,0.00000800,synthetic_input; public_list_price_estimate
