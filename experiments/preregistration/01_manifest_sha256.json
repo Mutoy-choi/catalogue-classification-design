@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "seal": "commit_before_new_api_or_F_scoring",
+  "windows_scorer_base": "93a54c5b06e1f7ab5fabfa762f674839fbb55cb9",
+  "shopify_revision": "002ca15536bb015ebc47b99cc2d716d7040bb09e",
+  "taxonomy": "2026-05",
+  "shopify": {
+    "seed": 12345,
+    "inventory": {
+      "source_total": 9658,
+      "seen_historical": 2798,
+      "seen_pre_registration_pilot": 50,
+      "excluded_pages": 62,
+      "outside_seen_pages": 3458,
+      "eligible_mapped_and_screened": 2308,
+      "legacy_aligned": 2008,
+      "eligible_after_old_near_duplicate_and_exact_new": 2301,
+      "after_cross_page_dedup": 2301,
+      "available_pages": 35,
+      "maximum_F_after_P50_K1000": 1251,
+      "P_group_rows_reserved_not_used": 5
+    },
+    "sets": {
+      "P": {
+        "count": 50,
+        "groups": 1,
+        "input_sha256": "8a5c6f7de194c1579ac3b2719bed92d48d15bcc8407567c3806b0ba09c1cb7b6",
+        "sealed_manifest_sha256": "b9af4ecb5ed6564db8eb60aa54d623be94e5b9ec308454dd80eff9c27abd6a97"
+      },
+      "K": {
+        "count": 1000,
+        "groups": 15,
+        "input_sha256": "d9ee37af3299148295022352785bbdc1b1eb52f7e795725a892cb403962e3a8b",
+        "sealed_manifest_sha256": "cca34b25aa0f3072980dc649cb39dafaba4ff1da08ebad608862f5899753c78f"
+      },
+      "F": {
+        "count": 1246,
+        "groups": 19,
+        "input_sha256": "e683969442b44cf35ffe5b7c3b83ac2b2b17eff8f2148968baeda191185d7632",
+        "sealed_manifest_sha256": "22b382089bedbe5dfedaa247df01a268c36b9fcfb6de6764f56f1959b7b73ce6"
+      }
+    }
+  },
+  "wdc": {
+    "source_sha256": "1bb82b5eba14f60bd61187eb67ab7717581ac86ffe4507b8981cbe13816ad908",
+    "group_field": "cluster_id",
+    "original_matched_icecat_id_published": false,
+    "source_rows": 2984,
+    "source_groups": 2495,
+    "normalized_unique_gtin": 2501,
+    "gtin_cross_groups": 0,
+    "split_seed": 12345,
+    "sets": {
+      "K": {
+        "rows": 500,
+        "groups": 413,
+        "input_sha256": "6652abd81be2455e2c64c8f5a1cc3ffbd0fd8bf7d19c30f0fdad468e5f68f26b",
+        "sealed_manifest_sha256": "1b32d168880bc90ba55334b18b09f2a4f51571f16af213d9aa4be3cc88b9d481"
+      },
+      "F": {
+        "rows": 2484,
+        "groups": 2082,
+        "input_sha256": "6d333ad67f12f80dffed0107edd75230f2f8430beb49df2aa582e9e1fc6d5dc5",
+        "sealed_manifest_sha256": "2133a0cce825aef3d4f052b15b46ab2d6aa32fb31514df118232c5fa80418356"
+      }
+    }
+  },
+  "published_record": "Only public source revisions, counts, and digests. The row-level input/truth manifests remain Git-ignored.",
+  "earlier_50": "Exploratory pre-registration run, cost $0.27919570; not M3, removed from eligible pages."
+}

@@ -1,0 +1,15 @@
+--- helium_c1_v2.json
++++ helium_e3_v2.json
+@@ -8,10 +8,2 @@
+-  "list_kind": "top20",
+-  "training_examples": {
+-    "count": 5,
+-    "format": [
+-      "title",
+-      "category_path"
+-    ],
+-    "source": "eligible_official_train_only"
+-  }
+-}
++  "list_kind": "top20"
++}
