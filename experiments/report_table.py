@@ -256,7 +256,11 @@ def parse_arms(specs, man):
     arms = {}
     for spec in specs:
         name, rest = spec.split("=", 1)
-        path, _, thr = rest.partition(":")
+        # Do not treat the drive colon of an absolute Windows path as
+        # the optional threshold-file separator.
+        drive = rest[:2] if len(rest) >= 3 and rest[0].isascii() and rest[0].isalpha() and rest[1] == ":" and rest[2] in "\\/" else ""
+        path, _, thr = rest[len(drive):].partition(":")
+        path = drive + path
         arms[name] = (load_arm(path, man, name), json.loads(Path(thr).read_text()) if thr else None)
     return arms
 
