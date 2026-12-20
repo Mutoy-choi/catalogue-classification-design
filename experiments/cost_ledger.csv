@@ -14,3 +14,28 @@ registered_M4,Shopify_taxonomy,gemini-embedding-2,120,232132,0,0,0.04642640,K on
 registered_M4,Shopify_K_query,gemini-embedding-2,10,104007,0,0,0.02080140,K only; usage times public rates
 registered_M4,Shopify_K_Decision,gemini-decision-2,1000,894379,0,0,0.08943790,K only; usage times public rates
 registered_M4,WDC_K_Decision,gemini-decision-2,498,414853,0,0,0.04148530,K only; usage times public rates
+F_final,shopify C3-live-Decision,decision,300,272483,0,0,0.0272483000,price-sheet estimate; not vendor invoice
+F_final,shopify Decision,decision,1246,1122025,0,0,0.1122025000,price-sheet estimate; not vendor invoice
+F_final,shopify e4,emb,63,23961,0,0,0.0047922000,price-sheet estimate; not vendor invoice
+F_final,shopify shopify_F_candidates,emb,13,135262,0,0,0.0270524000,price-sheet estimate; not vendor invoice
+F_final,shopify C1v2,helium,1246,1266921,143820,4928,3.0159915000,price-sheet estimate; not vendor invoice
+F_final,shopify C3-live-Helium,helium,117,118448,19155,457,0.3247620000,price-sheet estimate; not vendor invoice
+F_final,shopify E1,helium,1246,975528,489,53719,1.8698520000,price-sheet estimate; not vendor invoice
+F_final,shopify E3,helium,1245,1029687,94374,4911,2.2891680000,price-sheet estimate; not vendor invoice; reserve 0.0112100000 USD; not charged
+F_final,shopify E4-N,helium,1245,1267121,144519,4899,3.0213165000,price-sheet estimate; not vendor invoice
+F_final,shopify E4-X,helium,1245,1266357,143923,4908,3.0157680000,price-sheet estimate; not vendor invoice
+F_final,shopify E4-infer,helium,1246,479126,0,77623,1.3008615000,price-sheet estimate; not vendor invoice
+F_final,shopify X8a,helium,688,636487,67160,2681,1.4785380000,price-sheet estimate; not vendor invoice; reserve 0.0151200000 USD; not charged
+F_final,shopify repeat-C1v2-1,helium,137,139863,14718,540,0.3242295000,price-sheet estimate; not vendor invoice
+F_final,shopify repeat-C1v2-2,helium,137,139863,14383,543,0.3217395000,price-sheet estimate; not vendor invoice
+F_final,shopify repeat-E3-1,helium,136,111613,8973,540,0.2387670000,price-sheet estimate; not vendor invoice; reserve 0.0118140000 USD; not charged
+F_final,shopify repeat-E3-2,helium,136,111613,9538,537,0.2429820000,price-sheet estimate; not vendor invoice
+F_final,wdc Decision,decision,2471,2039172,0,0,0.2039172000,price-sheet estimate; not vendor invoice
+F_final,wdc C1v2,helium,2471,2315786,178523,9812,4.8861915000,price-sheet estimate; not vendor invoice
+F_final,wdc E3,helium,2471,1826883,135571,9826,3.8308020000,price-sheet estimate; not vendor invoice
+F_final,wdc Flat-0,helium,20,125281,1482,90,0.1997115000,price-sheet estimate; not vendor invoice
+F_final,wdc Flat-5,helium,19,122784,1758,85,0.1979985000,price-sheet estimate; not vendor invoice
+F_final,shopify X8a continuation,helium,311,290078,27860,1221,0.6532245,price-sheet estimate; not vendor invoice
+F_final,shopify repetition continuation,helium,1453,1343615,148620,5734,3.1730775,price-sheet estimate; not vendor invoice
+F_final,shopify E2 tree,helium,1867,810835,59689,16253,1.7858175,price-sheet estimate; not vendor invoice
+F_final,synthetic E4 format probe,mixed,,,,,0.000873,price-sheet estimate; not vendor invoice
