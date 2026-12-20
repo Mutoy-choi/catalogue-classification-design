@@ -1,0 +1,149 @@
+{
+  "protocol": "Preregistration #2 (M4): pre-F freeze",
+  "parent_commit": "60f4286052447200c9c239a735a61726b74f5df5",
+  "cohorts": "K only; F sealed. Estimate thresholds on K, measure and validate on F without recalibrating.",
+  "policy": {
+    "decision_route_min": 0.65,
+    "ranker_target_precision": 0.9,
+    "min_n": 50,
+    "no_threshold": "No automatic leaf publication by this arm; retain forced top-label diagnostic for comparison as predeclared. This does not validate F."
+  },
+  "shopify": {
+    "threshold_sha256": "d3bd88b8bb4067dc8d48908a14f8d9d064e2d30723592a9ca900d71a68d183f9",
+    "target": 0.9,
+    "min_n": 50,
+    "publish_source": [
+      "decision"
+    ],
+    "k_items": 1000,
+    "k_publishable": 618,
+    "result": {
+      "threshold": 0.9505365010820377,
+      "k_confirmed": 226,
+      "k_correct": 204,
+      "k_precision": 0.9027,
+      "k_precision_ci": [
+        0.857,
+        0.9348
+      ],
+      "k_coverage": 0.226
+    }
+  },
+  "wdc": {
+    "threshold_sha256": "5439ea3144e3947cbb74c9ab8b255832887804d23be315422ec05009486c3bad",
+    "target": 0.9,
+    "min_n": 50,
+    "publish_source": [
+      "decision"
+    ],
+    "k_items": 500,
+    "k_publishable": 464,
+    "result": {
+      "threshold": 0.6914126121743587,
+      "k_confirmed": 464,
+      "k_correct": 450,
+      "k_precision": 0.9698,
+      "k_precision_ci": [
+        0.95,
+        0.9819
+      ],
+      "k_coverage": 0.928
+    }
+  },
+  "ranking_api": "E5 excluded per frozen scope amendment 7b8d09a; no paid Ranking arm used.",
+  "e5b": {
+    "scope": "Shopify only; exploratory; no change to H1–H3.",
+    "input_policy_commit": "60f4286052447200c9c239a735a61726b74f5df5",
+    "receipt_sha256": "43e870dbd46b571ed979d98a0e8b7b625bf81895817eb56089dcfe57bce08482",
+    "models": {
+      "E5b-Q": {
+        "threshold": {
+          "target": 0.9,
+          "min_n": 50,
+          "publish_source": [
+            "Qwen/Qwen3-Reranker-4B"
+          ],
+          "k_items": 1000,
+          "k_publishable": 1000,
+          "result": "no_threshold"
+        },
+        "threshold_sha256": "d1bec4a9b29b7beb2cb830732d62c3ba7ec9db0b129eea11a4779a5e9be22d28",
+        "runtime": {
+          "arm": "E5b-Q",
+          "model": "Qwen/Qwen3-Reranker-4B",
+          "revision": "22e683669bc0f0bd69640a1354a6d0aebcfeede5",
+          "cohort": "Shopify K only",
+          "input_sha256": "9a1c6d752c1a89438ff782f62a4e57994f9abab75545738c0465bc9b1e5ff8a0",
+          "ranked_products": 1000,
+          "pairs": 20000,
+          "batch_size": 32,
+          "elapsed_s": 843.2634028363973,
+          "pairs_per_s": 23.71738170152776,
+          "products_per_s": 1.185869085076388,
+          "peak_gpu_allocated_bytes": 9394153472,
+          "peak_gpu_reserved_bytes": 12578717696,
+          "max_pair_tokens_observed": 506,
+          "precision": "bf16",
+          "torch": "2.6.0+cu124",
+          "transformers": "4.56.2",
+          "device": "NVIDIA GeForce RTX 3090",
+          "hours_for_K_plus_F_44920_pairs": 0.5261026674362633,
+          "days_for_100M_pairs_one_gpu": 48.79996544192114,
+          "score_kind": "pair_yes_probability"
+        },
+        "prediction_sha256": "d2e16699cd8a57d767a29849a89c688ccc2e9390b82e46b0a622c31c79e350cf"
+      },
+      "E5b-M": {
+        "threshold": {
+          "target": 0.9,
+          "min_n": 50,
+          "publish_source": [
+            "mixedbread-ai/mxbai-rerank-large-v2"
+          ],
+          "k_items": 1000,
+          "k_publishable": 1000,
+          "result": "no_threshold"
+        },
+        "threshold_sha256": "9a65f4d3a9ae1d75cafbff308cb24f8c7527b685cf1be5aaf731e5dc564e95e8",
+        "runtime": {
+          "arm": "E5b-M",
+          "model": "mixedbread-ai/mxbai-rerank-large-v2",
+          "revision": "ca7e1ee484c37c0ddd8d178a9a5c33cec575c5e6",
+          "cohort": "Shopify K only",
+          "input_sha256": "9a1c6d752c1a89438ff782f62a4e57994f9abab75545738c0465bc9b1e5ff8a0",
+          "ranked_products": 1000,
+          "pairs": 20000,
+          "batch_size": 64,
+          "elapsed_s": 289.56641069985926,
+          "pairs_per_s": 69.06878443415302,
+          "products_per_s": 3.453439221707651,
+          "peak_gpu_allocated_bytes": 5077012480,
+          "peak_gpu_reserved_bytes": 8287944704,
+          "max_pair_tokens_observed": 465,
+          "precision": "bf16",
+          "torch": "2.6.0+cu118",
+          "transformers": "4.56.2",
+          "device": "NVIDIA GeForce RTX 3090",
+          "hours_for_K_plus_F_44920_pairs": 0.18065726623107886,
+          "days_for_100M_pairs_one_gpu": 16.757315434019635,
+          "score_kind": "native_logit_margin_1_minus_0"
+        },
+        "prediction_sha256": "e36abc87729bc67b883f4b5c13ec196ce167cdee6344030f63d69e2f5ffd4da2"
+      }
+    },
+    "both_serial_hours_on_one_3090_measured_projection": 0.7067599336673422,
+    "keep": [
+      "E5b-Q",
+      "E5b-M"
+    ],
+    "note": "Projection uses K throughput, excludes one-time loading/download and upstream search; not a SLA or F result."
+  },
+  "metering": {
+    "m4_estimated_usd": 0.198151,
+    "cumulative_estimated_usd": 0.7379907,
+    "local_llm_api_usd": 0,
+    "source": "Provider metered token counts multiplied by public standard rates; not an invoice. Two WDC K decisions had no metered call; threshold denominator remains 500."
+  },
+  "f_gold_opened": false,
+  "f_inference_run": false
+}
