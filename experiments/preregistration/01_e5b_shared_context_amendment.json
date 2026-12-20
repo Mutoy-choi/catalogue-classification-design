@@ -1,0 +1,21 @@
+{
+  "scope": "Authorized E5b exploratory input-fit amendment before K rerun and before preregistration #2. No change to H1–H3, other arms, thresholds, model revisions, cohort, or Top20 order.",
+  "owner_approval": "2026-12-20T18:57:59+09:00",
+  "rule": "Keep identical title and all paths; if either authentic template produces any pair above 512 tokens, remove the last eight Unicode code points of the shared detail text, repeat the two tokenizers and check all 20; use the same clipped details on both models. If the title and path alone exceed limit, stop. Apply the same rule to F at execution without labels.",
+  "rows_checked": 1000,
+  "changed": 3,
+  "max_before": {
+    "Q": 567,
+    "M": 526
+  },
+  "max_after": {
+    "Q": 506,
+    "M": 465
+  },
+  "max_removed_characters": 72,
+  "prior_pack_sha256": "13f1e3cc8889e90bdc45c6249631d0ebfdf7184241f21beb6a6cf866333ce3d0",
+  "shared_pack_sha256": "9a1c6d752c1a89438ff782f62a4e57994f9abab75545738c0465bc9b1e5ff8a0",
+  "prior_M_attempt": "aborted on input-length safety gate, no complete predictions or cutoff",
+  "candidate_order_unchanged": true,
+  "gold_reads": 0
+}
