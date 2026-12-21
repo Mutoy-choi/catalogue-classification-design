@@ -63,10 +63,11 @@ def scores(n,thresholds,k):
         return x['decision'] if decision_valid(x) and x['score']>=.65 else x.get('helium_examples')
     preds=dict(decision=lambda x:x.get('decision'),c1=lambda x:x.get('helium_examples'),
                e3=lambda x:x.get('helium_text'),c3=routed)
-    ok={m:sum(p(x)==x['gold'] for x in n) for m,p in preds.items()}
-    p1=paired(n,lambda x:preds['e3'](x)==x['gold'],lambda x:preds['c1'](x)==x['gold'])
+    def correct(value,row): return row['gold'] is not None and value==row['gold']
+    ok={m:sum(correct(p(x),x) for x in n) for m,p in preds.items()}
+    p1=paired(n,lambda x:correct(preds['e3'](x),x),lambda x:correct(preds['c1'](x),x))
     p1["mcnemar_one_sided_p"]=exact_greater(p1["fixes"],p1["regressions"])
-    p2=paired(n,lambda x:preds['c1'](x)==x['gold'],lambda x:routed(x)==x['gold'])
+    p2=paired(n,lambda x:correct(preds['c1'](x),x),lambda x:correct(routed(x),x))
     avoid=sum(decision_valid(x) and x['score']>=.65 for x in n)
     raw=[(x['score'],x['decision']==x['gold']) for x in n if decision_valid(x)]
     fit=[(x['score'],x['decision']==x['gold']) for x in k if decision_valid(x)]
@@ -75,15 +76,22 @@ def scores(n,thresholds,k):
         from sklearn.isotonic import IsotonicRegression
         model=IsotonicRegression(out_of_bounds='clip').fit([p for p,_ in fit],[int(y) for _,y in fit])
         adjusted=ece(zip(model.predict([p for p,_ in raw]),[y for _,y in raw]))
+    # Descriptive policy replay: agreement must be bought even if it does not occur.
+    added=[x for x in n if not published(x,t0) and published(x,t0,t1)]
+    checked=[x for x in n if t1 is not None and decision_valid(x) and x['score']>=t1
+             and not published(x,t0)]
+    extra_helium=sum(x['score']>=.65 for x in checked)
     leftovers=[x for x in n if not published(x,t0,t1)]
     def parent(p,g,d):
-        if not p:return False
+        if not p or not g:return False
         a=p.split(' > ');b=g.split(' > ')
         return len(a)>=d and len(b)>=d and a[:d]==b[:d]
     hierarchy=[sum(parent(routed(x),x['gold'],d) for x in leftovers) for d in (1,2)]
     return dict(rows=len(n),groups=len({x['group'] for x in n}),p0=a,p1=b,
       h4a=bool(b['wilson95'] and b['wilson95'][0]>=.90),h4b=h4b,h4b_pass=h4b['ci95'][0]>0,
       accuracy_correct_counts=ok,h1_descriptive=p1,h2_descriptive=p2,h2_helium_avoided=avoid,
+      marginal_p1_selected=len(added),marginal_p1_correct=sum(x['decision']==x['gold'] for x in added),
+      agreement_attempts_descriptive=len(checked), incremental_helium_vs_c3_descriptive=extra_helium,
       h2_pass=p2['ci95'][0]>-.01 and avoid/len(n)>=.40,decision_ece_raw=ece(raw),
       decision_ece_isotonic=adjusted,unpublished_n=len(leftovers),
       unpublished_parent1_correct=hierarchy[0],unpublished_parent2_correct=hierarchy[1])
