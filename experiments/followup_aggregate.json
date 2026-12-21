@@ -1165,6 +1165,25 @@
           ]
         }
       }
+    },
+    "reference_menu_availability": {
+      "same_availability_in_both_menus": true,
+      "by_dataset": {
+        "shopify": {
+          "reference_available": 99,
+          "reference_unavailable": 52,
+          "unavailable_final_label_error": 29,
+          "unavailable_helium_only_label_error": 22,
+          "unavailable_author_confirmed_label_error": 7
+        },
+        "wdc": {
+          "reference_available": 37,
+          "reference_unavailable": 12,
+          "unavailable_final_label_error": 4,
+          "unavailable_helium_only_label_error": 3,
+          "unavailable_author_confirmed_label_error": 1
+        }
+      }
     }
   },
   "t6_wdc_flat": {
