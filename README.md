@@ -2,6 +2,8 @@
 
 최준혁 | Product Engineer Intern (AI/Data) 직무과제 | 2026년 12월
 
+> **읽는 순서.** 5분이면 요약과 [0. 설계 근거](#0-설계-근거-한눈에-보기), 15분이면 [2. 아키텍처 설계](#2-아키텍처-설계-1-1)와 [3. 로드맵과 배포](#3-고도화-로드맵과-배포-계획-1-2)까지 읽으면 됩니다. 숫자의 출처는 [4. 검증](#4-검증)과 [실험 안내](experiments/)에 있습니다.
+
 ## 요약
 
 상품을 카테고리 1만 개 중 하나로 바로 고르게 하지 않습니다. 임베딩으로 후보 20개를 좁히고, 그 안에서 저비용 판정 모델(Decision 2)이 먼저 고릅니다. 확신이 낮은 상품만 Helium이 비슷한 상품 5개를 참고해 다시 고릅니다. 확신이 높은 상품은 자동 확정하고, 나머지는 검수하거나 잠정 카테고리로 둡니다.
@@ -262,7 +264,7 @@ gantt
 
 | 단계 | 데이터 | 한 일 |
 |---|---|---|
-| 탐색 | Shopify 2,008건 등 | 임베딩, 후보 수, 프롬프트, 판정 모델, 이미지를 하나씩 바꿔 봄 ([실험 부록](experiments/README.md)) |
+| 탐색 | Shopify 2,008건 등 | 임베딩, 후보 수, 프롬프트, 판정 모델, 이미지를 하나씩 바꿔 봄 ([탐색 기록](experiments/EXPLORATION.md)) |
 | 최종 평가 | Shopify 1,246건, WDC-222 2,484건 | 탐색에 쓰지 않은 상품에서, 비교군·프롬프트·기준값을 먼저 커밋한 뒤 한 번만 채점 ([평가 보고서](experiments/RESULTS.md)) |
 | 사후 실험 | 최종 평가 표본 일부와 새 표본 | 민감도, 실패 원인, 처리량, 후보 범위, 확정 규칙 ([후속 보고서](experiments/FOLLOWUP_RESULTS.md)) |
 
@@ -270,7 +272,7 @@ gantt
 - [WDC-222](https://data.dws.informatik.uni-mannheim.de/largescaleproductcorpus/categorization/): 웹 상품을 Icecat 카탈로그에 매칭한 벤치마크입니다. 말단이 222개라 Shopify보다 쉽습니다. 외부 재현용으로 썼고, 두 데이터의 정확도를 서로 비교하지 않습니다.
 - 모델은 Gemini 계열로 고정하고 파이프라인 구조만 바꿨습니다. 공개 논문과 기업 사례의 접근은 같은 모델로 구현해 비교했습니다.
 - 보류와 응답 실패는 오답으로 셌습니다. 같은 상품끼리의 차이에는 group 단위 부트스트랩(2,000회) 구간을, 비율에는 Wilson 구간을 붙였습니다.
-- 최종 평가의 예시 풀은 Shopify 공식 train 상품(정답 라벨 있음)이었습니다. 운영에서 쓸 자동 확정 상품 예시 풀([0.3 ①](#03-판단한-것))은 사후 실험에서 확인합니다.
+- 최종 평가의 예시 풀은 Shopify 공식 train 상품(정답 라벨 있음)이었습니다. 운영에서 쓸 자동 확정 상품 예시 풀([0.3 ①](#03-판단한-것))의 효과는 아직 재지 않았습니다.
 
 ### 4.2 최종 평가: Shopify 비교 (1,246건)
 
@@ -325,7 +327,7 @@ Shopify 라벨은 판매자가 입력한 값이라 오답 중 일부는 라벨 �
 | 둘 다 틀림 | 17.88% | 0.00% |
 | 판단 불가 | 2.65% | 6.12% |
 
-- 라벨 오류와 둘 다 맞음을 정답으로 다시 세면 Shopify 정확도는 87.38%(층화 부트스트랩 95% 구간 84.24~90.40%)가 됩니다. **이 값은 측정한 정확도가 아니라 사후 시나리오이고, 공식 정확도는 57.87%입니다.**
+- 라벨 오류와 둘 다 맞음을 정답으로 다시 세면 Shopify 정확도는 87.38%(층화 부트스트랩 95% 구간 84.24~90.40%)가 됩니다. **이 값은 측정한 정확도가 아니라 사후 시나리오이고, 공식 정확도는 57.87%(Helium + 예시 구성, 감사 대상과 같은 구성)입니다.**
 - 사람이 검토한 라벨을 쓰는 WDC에서도 라벨 오류 판정이 44.90%였습니다. 라벨 노이즈뿐 아니라 판정자의 관대함이나 분류표의 애매함이 섞였을 수 있어, 이 시나리오는 상한 쪽 추정으로 읽어야 합니다.
 - 같은 200건을 Gemini 계열(Helium)로 감사했을 때와 판정 범주가 일치한 비율은 57.00%였습니다. 감사자에 따라 결과가 크게 달라진다는 뜻이므로, 운영에서는 사람이 만든 정답 표본으로 평가합니다([3.1](#31-고도화-로드맵) 0단계).
 
@@ -346,7 +348,10 @@ Shopify 라벨은 판매자가 입력한 값이라 오답 중 일부는 라벨 �
 
 ### 4.5 탐색 단계에서 좁힌 것
 
-탐색은 표본과 프롬프트가 최종 평가와 다릅니다. 숫자를 위 표와 직접 비교하지 않고, 설계 결정의 근거로만 씁니다.
+탐색은 표본과 프롬프트가 최종 평가와 다릅니다. 숫자를 위 표와 직접 비교하지 않고, 설계 결정의 근거로만 씁니다. 상세는 [탐색 기록](experiments/EXPLORATION.md)에 있습니다.
+
+<details>
+<summary>탐색에서 정한 네 가지 보기</summary>
 
 | 결정 | 근거 (탐색, Shopify) |
 |---|---|
@@ -354,6 +359,8 @@ Shopify 라벨은 판매자가 입력한 값이라 오답 중 일부는 라벨 �
 | 후보는 20개로 고정 | 55개로 늘리면 포함률은 90.04%까지 올랐지만, 159건에서 최종 정확도 차이가 표본 오차 안이었습니다 |
 | 정의·제외 카드, 추론량 증가, 다수결은 쓰지 않음 | 200건에서 정의·제외 카드 56.0%(기존 58.5%, 교정 1 / 회귀 6), 나머지도 개선이 없었습니다 |
 | LightGBM 재정렬은 기본안에서 뺌 | 검색 순위 특징 13개로는 검색 1위(47.06%)와 같았습니다 |
+
+</details>
 
 ---
 
@@ -390,19 +397,17 @@ Shopify 라벨은 판매자가 입력한 값이라 오답 중 일부는 라벨 �
 
 ## 부록
 
-| 파일 | 내용 |
+| 무엇을 보고 싶나 | 파일 |
 |---|---|
-| [experiments/REVIEW_GUIDE.md](experiments/REVIEW_GUIDE.md) | 검토 안내 (보고서, 집계, 원장, 사전 고정 기록 링크) |
-| [experiments/RESULTS.md](experiments/RESULTS.md) | 최종 평가 보고서 ([PDF](experiments/KEYRING_F_REPORT.ko.pdf), [Word](experiments/KEYRING_F_REPORT.ko.docx)) |
-| [experiments/FOLLOWUP_RESULTS.md](experiments/FOLLOWUP_RESULTS.md), [FOLLOWUP_PLAN.md](experiments/FOLLOWUP_PLAN.md) | 사후 실험 보고서와 실행 지시서 |
-| [experiments/paper_plan.md](experiments/paper_plan.md), [GOAL.md](experiments/GOAL.md) | 최종 평가 계획과 실행 지시 |
-| [experiments/preregistration/](experiments/preregistration/), [prompts/](experiments/prompts/) | 사전 고정 기록과 프롬프트 원문 |
-| [experiments/f_aggregate_review.json](experiments/f_aggregate_review.json), [followup_aggregate.json](experiments/followup_aggregate.json), [cost_ledger.csv](experiments/cost_ledger.csv) | 검산용 집계와 비용 원장 |
-| [experiments/README.md](experiments/README.md) | 탐색 실험의 조건, 분모, 비용 |
-| [experiments/report_table.py](experiments/report_table.py), [tests/](tests/) | 채점기와 테스트 |
-| [docs/initial-design.md](docs/initial-design.md) | 실험 전 초기 설계안 |
+| 실험 전체 안내 (단계, 이름 대응, 파일 지도) | [experiments/README.md](experiments/) |
+| 최종 평가 결과 | [RESULTS.md](experiments/RESULTS.md) ([PDF](experiments/KEYRING_F_REPORT.ko.pdf), [Word](experiments/KEYRING_F_REPORT.ko.docx)) |
+| 사후 실험 결과 | [FOLLOWUP_RESULTS.md](experiments/FOLLOWUP_RESULTS.md) |
+| 탐색 실험 상세 | [EXPLORATION.md](experiments/EXPLORATION.md) |
+| 평가 계획과 사전 고정 기록 | [paper_plan.md](experiments/paper_plan.md), [preregistration/](experiments/preregistration/) |
+| 검산용 집계와 비용 원장 | [f_aggregate_review.json](experiments/f_aggregate_review.json), [followup_aggregate.json](experiments/followup_aggregate.json), [cost_ledger.csv](experiments/cost_ledger.csv) |
+| 실험 전 초기 설계안 | [docs/initial-design.md](docs/initial-design.md) |
 
-Python 3.10 이상에서 추가 설치나 API 키 없이 실행됩니다.
+Python 3.10 이상에서 추가 설치나 API 키 없이 테스트와 수치 검산을 실행할 수 있습니다.
 
 ```sh
 python -m unittest discover -s tests -v

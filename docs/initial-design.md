@@ -37,7 +37,7 @@
 | 1회 전수 처리 비용 | 8,067.5만 원 (상품당 약 16.1원) | [가정] 아래 예산 배분 계획 |
 | 전수 처리 목표 시간 | 48시간 | [가정] 부하 시험으로 검증할 목표 |
 
-**[실측·탐색 200건]** 동일 표본에서 Helium 58.5%, Gemini Decision 2 단독 54.0%였습니다. 기존 두 응답을 조합한 보류 라우팅 모의 비교에서는 정확도 58.5%를 유지한 채 판정 비용이 $0.337→$0.163이었습니다. 별도 표본 검증이나 실제 라우팅 배포는 하지 않았습니다. [결과 및 Top20/40/55 검증 계획](../experiments/README.md#decision-followup)
+**[실측·탐색 200건]** 동일 표본에서 Helium 58.5%, Gemini Decision 2 단독 54.0%였습니다. 기존 두 응답을 조합한 보류 라우팅 모의 비교에서는 정확도 58.5%를 유지한 채 판정 비용이 $0.337→$0.163이었습니다. 별도 표본 검증이나 실제 라우팅 배포는 하지 않았습니다. [결과 및 Top20/40/55 검증 계획](../experiments/EXPLORATION.md#decision-followup)
 
 ### 문제를 어렵게 만드는 요인
 
@@ -247,7 +247,7 @@ flowchart LR
 
 ### 설계를 뒷받침한 실험
 
-상세 조건은 [실험 부록](../experiments/README.md)에 있습니다. 모든 실험은 Shopify 공개 데이터 [[42]](#ref-42)와 분류표 v2026-05 [[43]](#ref-43)로 수행했으며, 실제 국내 상품 수치는 로드맵 0단계에서 측정합니다.
+상세 조건은 [실험 부록](../experiments/EXPLORATION.md)에 있습니다. 모든 실험은 Shopify 공개 데이터 [[42]](#ref-42)와 분류표 v2026-05 [[43]](#ref-43)로 수행했으며, 실제 국내 상품 수치는 로드맵 0단계에서 측정합니다.
 
 <a id="exp1"></a>
 
@@ -405,7 +405,7 @@ flowchart LR
 | **과제 해석** | ChatGPT | 과제 문항과 제약(규모·예산·입력 데이터)을 항목별로 정리 | 상품당 20원 예산을 설계의 출발점으로 설정 | 이 문서의 [개요 및 전제](#overview) |
 | **문제 정의** | ChatGPT | 대규모 상품 분류의 실패 유형 정리 | "본품 vs 부속품" 혼동을 핵심 문제로 정의 | [문제를 어렵게 만드는 요인](#overview) |
 | **리서치** | ChatGPT · Claude | 업계 사례(Amazon, Shopify, Walmart, NAVER)와 관련 연구(계단식 분류, 계층 분류, 선택적 분류, LLM 주석, 지식 증류) 조사 | 원문을 확인한 자료만 참고 문헌에 수록 | [참고 문헌](#references) |
-| **실험** | Codex | 공개 데이터 분할, 임베딩 비교, 합성 500만 건 시험, Gemini Top20 → Helium 판정 평가 코드 작성·실행 | 상품별 결과를 대조해 교정·회귀를 따로 계산. 그 결과로 앙상블·점수 차 라우팅을 기각. 판정 평가의 비용 상한($10)과 보류·오류를 분모에 포함하는 집계 기준 지정 | [`experiments/`](../experiments/README.md) |
+| **실험** | Codex | 공개 데이터 분할, 임베딩 비교, 합성 500만 건 시험, Gemini Top20 → Helium 판정 평가 코드 작성·실행 | 상품별 결과를 대조해 교정·회귀를 따로 계산. 그 결과로 앙상블·점수 차 라우팅을 기각. 판정 평가의 비용 상한($10)과 보류·오류를 분모에 포함하는 집계 기준 지정 | [`experiments/`](../experiments/) |
 | **오답 원인 가설** | Claude | 실험 3의 오답을 검색 누락·판정 오류·보류로 나누고 개선안 정리 | 로드맵 1·2단계의 우선순위 결정 | [실험 3](#evidence), [로드맵](#roadmap) |
 | **설계 검토** | Claude | 면접식 질의응답으로 설계의 빈틈 점검 | 최종 판정 주체, 검수 예산 초과 시나리오, 후보 포함률과 90% 목표의 관계를 문서에 반영 | [예산·비용 배분](#cost) |
 | **문서 구조화** | Claude · Codex | README 구조와 문장 정리, 설계 결정별 근거 문헌 연결 | AI가 제안한 임베딩 비용 추정($36)은 카테고리 카드와 상품이 섞인 평균이라 채택하지 않고, 상품당 토큰 시나리오로 대체 | [예산·비용 배분](#cost) |
@@ -429,7 +429,7 @@ python experiments/verify_results.py
 | [src/catalogue_demo.py](../src/catalogue_demo.py) | 합성 예제로 보는 판정 흐름: 상품명으로 확정 → 상세로 재검색 → 확정 보류 → 검수자의 전체 트리 검색·수정 |
 | [tests/test_catalogue.py](../tests/test_catalogue.py) | 위 흐름의 동작 테스트 |
 | [experiments/verify_results.py](../experiments/verify_results.py) | 기록된 실험 집계와 비용 계산 검산 |
-| [experiments/README.md](../experiments/README.md) | 실험 조건과 상세 결과 |
+| [experiments/EXPLORATION.md](../experiments/EXPLORATION.md) | 탐색 실험 조건과 상세 결과 |
 | [experiments/results.json](../experiments/results.json) | 실험 1·2 집계 |
 | [experiments/helium_e2e_results.json](../experiments/helium_e2e_results.json) | 실험 3 집계 |
 
