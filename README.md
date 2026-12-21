@@ -2,7 +2,7 @@
 
 최준혁 | Product Engineer Intern (AI/Data) 직무과제 | 2026년 12월
 
-> **읽는 순서.** 5분이면 요약과 [0. 설계 근거](#0-설계-근거-한눈에-보기), 15분이면 [2. 아키텍처 설계](#2-아키텍처-설계-1-1)와 [3. 로드맵과 배포](#3-고도화-로드맵과-배포-계획-1-2)까지 읽으면 됩니다. 숫자의 출처는 [4. 검증](#4-검증)과 [실험 안내](experiments/)에 있습니다.
+> **읽는 순서.** 5분이면 요약과 [0. 설계 근거](#0-설계-근거-한눈에-보기), 15분이면 [2. 아키텍처 설계](#2-아키텍처-설계-1-1)와 [3. 로드맵과 배포](#3-고도화-로드맵과-배포-계획-1-2)까지 읽으면 됩니다. 숫자의 출처는 [4. 검증](#4-검증)과 [실험 안내](experiments/)에, 이 설계에 어떻게 도달했는지는 [연구 흐름](docs/research-log.md)에 있습니다.
 
 ## 요약
 
@@ -391,7 +391,7 @@ Shopify 라벨은 판매자가 입력한 값이라 오답 중 일부는 라벨 �
 | 설계 판단 정리 | 실험이 정한 것과 판단할 것의 분리, 판단 항목별 추천안 초안 (Claude) | 0.3절 여섯 가지 판단의 최종 결정 |
 | 검토, 문서화 | 수치 검산, 문장 정리 (Claude, Codex) | 탐색, 최종 평가, 사후 실험 수치를 섞지 않는 원칙 |
 
-실험 비용은 가격표 기준 누적 약 $58입니다(최종 평가 $34.47, 사후 실험 $23.69).
+AI가 틀렸다가 검토에서 잡힌 사례(채점기 버그, 통계 계산 오류, 자기 채점 편향 등)는 [연구 흐름](docs/research-log.md#ai가-틀렸고-검토에서-잡은-것)에 정리했습니다. 실험 비용은 가격표 기준 누적 약 $58입니다(최종 평가 $34.47, 사후 실험 $23.69).
 
 ---
 
@@ -405,6 +405,7 @@ Shopify 라벨은 판매자가 입력한 값이라 오답 중 일부는 라벨 �
 | 탐색 실험 상세 | [EXPLORATION.md](experiments/EXPLORATION.md) |
 | 평가 계획과 사전 고정 기록 | [paper_plan.md](experiments/paper_plan.md), [preregistration/](experiments/preregistration/) |
 | 검산용 집계와 비용 원장 | [f_aggregate_review.json](experiments/f_aggregate_review.json), [followup_aggregate.json](experiments/followup_aggregate.json), [cost_ledger.csv](experiments/cost_ledger.csv) |
+| 설계에 도달한 과정 (단계별 질문, 바뀐 생각, AI 오류를 잡은 기록) | [docs/research-log.md](docs/research-log.md) |
 | 실험 전 초기 설계안 | [docs/initial-design.md](docs/initial-design.md) |
 
 Python 3.10 이상에서 추가 설치나 API 키 없이 테스트와 수치 검산을 실행할 수 있습니다.
