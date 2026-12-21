@@ -47,9 +47,9 @@
 | 파일 | 내용 |
 |---|---|
 | [RESULTS.md](RESULTS.md) | 최종 평가 보고서 |
-| [FOLLOWUP_RESULTS.md](FOLLOWUP_RESULTS.md) | 사후 실험 보고서 (T1~T8) |
+| [FOLLOWUP_RESULTS.md](FOLLOWUP_RESULTS.md) | 사후 실험 보고서 (T1\~T8) |
 | [EXPLORATION.md](EXPLORATION.md) | 탐색 실험 상세 |
-| [figures/](figures/) | 그림 1~6: 후보 누락, 확정률-오답률, 판정 비용, 점수 보정, group 민감도, 처리량 |
+| [figures/](figures/) | 그림 1\~6: 후보 누락, 확정률-오답률, 판정 비용, 점수 보정, group 민감도, 처리량 |
 
 **계획과 사전 고정 기록**
 
