@@ -6,7 +6,7 @@
 >
 > 1. **LightGBM 1차 랭킹 → 제외.** 13개 특징으로 학습한 결과가 검색 1위와 같은 47.06%였습니다. 판정은 LLM이 맡습니다.
 > 2. **애매한 상품을 모두 LLM·이미지로 재판정 → 실패 사유별 처리.** 후보 확대, 긴 프롬프트, 이미지 일괄 추가가 정확도를 올리지 못해, 무엇이 부족한지에 따라 재검색·상세 확인·사람 검수로 나눴습니다.
-> 3. **예산 8,067.5만 원 → 약 9,190만 원.** LLM 판정을 일부 상품(10%)이 아니라 전 상품에 쓰는 비용으로 다시 계산했습니다.
+> 3. **예산 8,067.5만 원 → 약 9,190만 원.** LLM 판정을 일부 상품(10%)이 아니라 전 상품에 쓰는 비용으로 다시 계산했습니다. 최종 계획액은 [README 2.3절](../README.md#23-비용-1회-전수-처리)의 약 9,010만 원입니다.
 >
 > 아래 본문은 당시 기록을 그대로 두었습니다. 문제 정의, 처리 성능·운영 안정성 설계, 참고 문헌은 지금도 유효합니다.
 
@@ -45,7 +45,7 @@
 |---|---|---|
 | **클래스가 많고 분포가 치우쳐 있음** | 1만 개 카테고리 대부분은 상품 수가 적습니다. 라벨 공간이 큰 분류 문제에서는 후보를 먼저 줄이고 그 안에서 순위를 매기는 방식이 효율과 정확도 모두에 유리합니다 [[1]](#ref-1). | 넓게 찾고(후보 20개) 그 안에서 고르는 2단 구조 |
 | **판매 대상이 헷갈림** | "공기청정기 호환 필터 2매, 본체 미포함"은 사진에 공기청정기가 나와도 **필터**입니다. 이를 틀리면 가격 비교에 다른 종류의 상품이 섞입니다. | 판매 구성 문구('호환'·'미포함'·수량)를 판정의 핵심 특징으로 사용 |
-| **학습용 정답 라벨이 없음** | 크롤링 데이터에는 정답이 없습니다. LLM은 크라우드 작업자보다 높은 정확도로 텍스트를 주석할 수 있고 [[2]](#ref-2), LLM 라벨로 모델을 학습하면 사람 라벨 대비 비용을 50~96% 줄일 수 있다는 결과가 있습니다 [[3]](#ref-3). | 상용 LLM 판정으로 초기 라벨을 만들고, 사람은 라벨 감사와 평가에 집중 |
+| **학습용 정답 라벨이 없음** | 크롤링 데이터에는 정답이 없습니다. LLM은 크라우드 작업자보다 높은 정확도로 텍스트를 주석할 수 있고 [[2]](#ref-2), LLM 라벨로 모델을 학습하면 사람 라벨 대비 비용을 50\~96% 줄일 수 있다는 결과가 있습니다 [[3]](#ref-3). | 상용 LLM 판정으로 초기 라벨을 만들고, 사람은 라벨 감사와 평가에 집중 |
 | **상품당 예산이 20원** | 1억 원 ÷ 500만 건 = 20원. 모든 상품을 LLM이나 사람이 보기에는 비용과 시간이 모두 부족합니다. | 단계마다 처리 대상을 줄이는 계단식(cascade) 구조 [[4]](#ref-4)[[5]](#ref-5) |
 
 ### 설계 원칙
@@ -168,7 +168,7 @@ flowchart TD
 
 | 역할 | 선택 | 선택 이유 | 대안 |
 |---|---|---|---|
-| 텍스트 임베딩 | **Gemini Embedding 2** (상용 API) [[8]](#ref-8) | 공개 비교에서 후보 포함률 최고(85.21%) [실측]. 500만 건 비용 $50~200 [추정] [[36]](#ref-36) | Qwen3-Embedding-0.6B [[20]](#ref-20) · E5 [[21]](#ref-21) (로컬, 파인튜닝 후 교체) |
+| 텍스트 임베딩 | **Gemini Embedding 2** (상용 API) [[8]](#ref-8) | 공개 비교에서 후보 포함률 최고(85.21%) [실측]. 500만 건 비용 $50\~200 [추정] [[36]](#ref-36) | Qwen3-Embedding-0.6B [[20]](#ref-20) · E5 [[21]](#ref-21) (로컬, 파인튜닝 후 교체) |
 | 후보 검색 | GPU 행렬곱 기반 전체 검색 [[18]](#ref-18) | 카드가 1만 개라 근사 검색이 필요 없음 | 벡터 색인 (카테고리가 크게 늘어날 때) |
 | 1차 랭킹 | **LightGBM LGBMRanker** (오픈소스) [[9]](#ref-9) | 숫자 특징만 써서 CPU로 학습·추론. 빠르고 판정 이유를 설명 가능 | 소형 크로스인코더 · 후보 카드 기반 선택 모델 |
 | 재판정 | 상용 LLM·VLM (비동기 배치) | 라벨 없이 바로 쓸 수 있고 이미지도 이해. 공개 데이터에서 +6.92%p [실측] | 오픈 VLM 자체 호스팅 [[37]](#ref-37) |
@@ -266,7 +266,7 @@ flowchart LR
 | **Gemini 단독 Top40** | **1,787 / 2,008** | **88.99%** |
 | **Gemini 단독 Top55** | **1,808 / 2,008** | **90.04%** |
 
-- **임베딩은 Gemini Embedding 2로 정했습니다.** 같은 조건에서 로컬 모델보다 후보 포함률이 11~27%p 높았습니다.
+- **임베딩은 Gemini Embedding 2로 정했습니다.** 같은 조건에서 로컬 모델보다 후보 포함률이 11\~27%p 높았습니다.
 - **후보는 한 모델로 늘렸습니다.** Gemini 단독 40개가 Gemini+Qwen 합집합(최대 40개)보다 32건을 더 찾았습니다. 키워드 검색에 3자리를 고정 배정하면 5건을 새로 찾고 17건을 놓쳤습니다. 그래서 키워드 검색 결과는 LightGBM 특징으로만 씁니다.
 - **판정 단계를 따로 두었습니다.** 후보 55개 안에는 90.04%가 들어왔지만, 임베딩 1위가 정답인 경우는 945건(47.06%)이었습니다 [[1]](#ref-1)[[6]](#ref-6).
 - 정답이 중간 카테고리인 694건과 분류표 경로가 없는 46건은 모델 오답과 섞지 않고 따로 집계했습니다.
@@ -286,7 +286,7 @@ flowchart LR
 | 검색 1위 정답 | 945 / 2,008 (47.06%) |
 | Top20 후보에 정답 포함 (판정의 상한) | 1,711 / 2,008 (85.21%) |
 | **LLM 판정 최종 정답** | **1,084 / 2,008 (53.98%)** |
-| 검색 1위 대비 개선 (짝지은 부트스트랩 95% 구간) | **+6.92%p** (+5.08 ~ +8.72%p) |
+| 검색 1위 대비 개선 (짝지은 부트스트랩 95% 구간) | **+6.92%p** (+5.08 \~ +8.72%p) |
 | 교정 / 회귀 | 255건 교정 / 116건 회귀 (다른 오답 62건, 보류 54건) |
 | 리프를 고른 비율 / 고른 상품의 정확도 | 87.30% / 61.84% |
 | 보류 (`근거 부족` / `맞는 후보 없음`) | 59건 / 196건. 보류 255건 중 113건은 실제로 후보에 정답이 없던 상품 |
@@ -440,7 +440,7 @@ python experiments/verify_results.py
 <a id="ref-1"></a>**[1]** H.-F. Yu et al. (2022). *PECOS: Prediction for Enormous and Correlated Output Spaces*. JMLR 23 (Amazon). [https://arxiv.org/abs/2010.05878](https://arxiv.org/abs/2010.05878)  
 <a id="ref-2"></a>**[2]** F. Gilardi, M. Alizadeh, M. Kubli (2023). *ChatGPT Outperforms Crowd Workers for Text-Annotation Tasks*. PNAS 120(30). [https://doi.org/10.1073/pnas.2305016120](https://doi.org/10.1073/pnas.2305016120)  
 <a id="ref-3"></a>**[3]** S. Wang et al. (2021). *Want To Reduce Labeling Cost? GPT-3 Can Help*. Findings of EMNLP 2021. [https://aclanthology.org/2021.findings-emnlp.354/](https://aclanthology.org/2021.findings-emnlp.354/)  
-<a id="ref-4"></a>**[4]** P. Viola, M. Jones (2001). *Rapid Object Detection using a Boosted Cascade of Simple Features*. CVPR 2001. [https://www.cs.columbia.edu/~jebara/6772/papers/violaJones_CVPR2001.pdf](https://www.cs.columbia.edu/~jebara/6772/papers/violaJones_CVPR2001.pdf)  
+<a id="ref-4"></a>**[4]** P. Viola, M. Jones (2001). *Rapid Object Detection using a Boosted Cascade of Simple Features*. CVPR 2001. [https://www.cs.columbia.edu/\~jebara/6772/papers/violaJones_CVPR2001.pdf](https://www.cs.columbia.edu/~jebara/6772/papers/violaJones_CVPR2001.pdf)  
 <a id="ref-5"></a>**[5]** L. Wang, J. Lin, D. Metzler (2011). *A Cascade Ranking Model for Efficient Ranked Retrieval*. SIGIR 2011. [https://doi.org/10.1145/2009916.2009934](https://doi.org/10.1145/2009916.2009934)  
 <a id="ref-6"></a>**[6]** Z. Cheng et al. (2024). *E-Commerce Product Categorization with LLM-based Dual-Expert Classification Paradigm*. CustomNLP4U Workshop, EMNLP 2024 (Amazon). [https://aclanthology.org/2024.customnlp4u-1.22/](https://aclanthology.org/2024.customnlp4u-1.22/)  
 <a id="ref-7"></a>**[7]** Y. Geifman, R. El-Yaniv (2017). *Selective Classification for Deep Neural Networks*. NeurIPS 2017. [https://arxiv.org/abs/1705.08500](https://arxiv.org/abs/1705.08500)  
