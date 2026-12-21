@@ -494,17 +494,223 @@
     }
   },
   "t3_throughput": {
-    "status": "preflight_only",
-    "cost_usd": 0,
+    "status": "online_measured_batch_unmeasured",
+    "cost_usd": 1.600955,
     "official_batch_support": true,
     "approved_batch_output_confirmed": false,
     "source_whole_group_count": 15,
     "exact_500_whole_groups": false,
     "nearest_whole_group_rows": 487,
-    "mock_harness_tested": true
+    "mock_harness_tested": true,
+    "total_http_200": 3474,
+    "total_429": 0,
+    "products_per_concurrency": 487,
+    "groups_per_concurrency": 7,
+    "online_phases": [
+      {
+        "concurrency": 4,
+        "scheduled": 487,
+        "seconds": 180.68699999991804,
+        "completed_pipeline": 487,
+        "products_per_second": 2.6952686136812325,
+        "capacity_projection": {
+          "days_for_5m": 21.471095710690697,
+          "linear_rate_only_not_sla": true
+        },
+        "observed_http_429_fraction": 0.0,
+        "retry_count": 0,
+        "latency_seconds": {
+          "emb": {
+            "n": 487,
+            "p50": 0.4060000004246831,
+            "p95": 0.5470000002533197
+          },
+          "decision": {
+            "n": 487,
+            "p50": 0.4059999994933605,
+            "p95": 0.4690000005066395
+          },
+          "helium": {
+            "n": 184,
+            "p50": 1.6565000000409782,
+            "p95": 2.8119999999180436
+          },
+          "end_to_end": {
+            "n": 487,
+            "p50": 0.9060000004246831,
+            "p95": 3.2809999994933605
+          }
+        },
+        "outcomes": {
+          "decision_ok": 303,
+          "candidate_drift": 1,
+          "helium_abstain": 49,
+          "helium_ok": 135
+        },
+        "requests": 1158,
+        "emb_requests": 487,
+        "http_200": 1158,
+        "emb_http_200": 487,
+        "emb_micro": 10191,
+        "known_responses": 1158,
+        "decision_requests": 487,
+        "decision_http_200": 487,
+        "decision_micro": 43716,
+        "helium_requests": 184,
+        "helium_http_200": 184,
+        "helium_micro": 483291,
+        "budget": {
+          "metered_usd": 0.537198,
+          "held_usd": 0.0,
+          "stop": null,
+          "effective_cap_usd": 2.02592
+        }
+      },
+      {
+        "concurrency": 16,
+        "scheduled": 487,
+        "seconds": 45.59399999957532,
+        "completed_pipeline": 487,
+        "products_per_second": 10.68122998650121,
+        "capacity_projection": {
+          "days_for_5m": 5.417950034172669,
+          "linear_rate_only_not_sla": true
+        },
+        "observed_http_429_fraction": 0.0,
+        "retry_count": 0,
+        "latency_seconds": {
+          "emb": {
+            "n": 487,
+            "p50": 0.3910000007599592,
+            "p95": 0.6880000000819564
+          },
+          "decision": {
+            "n": 487,
+            "p50": 0.4059999994933605,
+            "p95": 0.4680000003427267
+          },
+          "helium": {
+            "n": 184,
+            "p50": 1.5704999999143183,
+            "p95": 2.8119999999180436
+          },
+          "end_to_end": {
+            "n": 487,
+            "p50": 0.8900000005960464,
+            "p95": 3.110000000335276
+          }
+        },
+        "outcomes": {
+          "decision_ok": 303,
+          "candidate_drift": 1,
+          "helium_ok": 138,
+          "helium_abstain": 46
+        },
+        "requests": 1158,
+        "emb_requests": 487,
+        "http_200": 1158,
+        "emb_http_200": 487,
+        "emb_micro": 10191,
+        "known_responses": 1158,
+        "decision_requests": 487,
+        "decision_http_200": 487,
+        "decision_micro": 43716,
+        "helium_requests": 184,
+        "helium_http_200": 184,
+        "helium_micro": 461863,
+        "budget": {
+          "metered_usd": 1.052968,
+          "held_usd": 0.0,
+          "stop": null,
+          "effective_cap_usd": 2.02592
+        }
+      },
+      {
+        "concurrency": 32,
+        "scheduled": 487,
+        "seconds": 24.360000000335276,
+        "completed_pipeline": 487,
+        "products_per_second": 19.991789819100873,
+        "capacity_projection": {
+          "days_for_5m": 2.8947068218513854,
+          "linear_rate_only_not_sla": true
+        },
+        "observed_http_429_fraction": 0.0,
+        "retry_count": 0,
+        "latency_seconds": {
+          "emb": {
+            "n": 487,
+            "p50": 0.4060000004246831,
+            "p95": 0.7660000007599592
+          },
+          "decision": {
+            "n": 487,
+            "p50": 0.4069999996572733,
+            "p95": 0.48400000017136335
+          },
+          "helium": {
+            "n": 184,
+            "p50": 1.6329999999143183,
+            "p95": 2.6400000005960464
+          },
+          "end_to_end": {
+            "n": 487,
+            "p50": 0.9069999996572733,
+            "p95": 3.218999999575317
+          }
+        },
+        "outcomes": {
+          "decision_ok": 303,
+          "candidate_drift": 1,
+          "helium_abstain": 47,
+          "helium_ok": 137
+        },
+        "requests": 1158,
+        "emb_requests": 487,
+        "http_200": 1158,
+        "emb_http_200": 487,
+        "emb_micro": 10191,
+        "known_responses": 1158,
+        "decision_requests": 487,
+        "decision_http_200": 487,
+        "decision_micro": 43716,
+        "helium_requests": 184,
+        "helium_http_200": 184,
+        "helium_micro": 494080,
+        "budget": {
+          "metered_usd": 1.600955,
+          "held_usd": 0.0,
+          "stop": null,
+          "effective_cap_usd": 2.02592
+        }
+      }
+    ],
+    "ledger_totals": {
+      "emb": [
+        1461,
+        150051,
+        0,
+        0,
+        30573
+      ],
+      "decision": [
+        1461,
+        1305087,
+        0,
+        0,
+        131148
+      ],
+      "helium": [
+        552,
+        553395,
+        2134,
+        79067,
+        1439234
+      ]
+    }
   },
   "t4_h4": {
-    "status": "preflight_only",
+    "status": "not_run_exact_example_pool_and_gold_isolation_not_proven",
     "cost_usd": 0,
     "text_only_roster_feasibility": {
       "projected_train": 38631,
@@ -527,13 +733,16 @@
     "cost_usd": 0
   },
   "t6_wdc_flat": {
-    "status": "approved_preflight",
+    "status": "flat_0_and_5_running_leakage_unmeasured",
     "rows": 500,
     "whole_groups": 411,
     "prior_outputs_potentially_reusable": 6,
     "exact_gtin_metadata_only": 291,
     "leakage_pool_ready": false,
-    "cost_usd": 0
+    "cost_usd": 0,
+    "prior_results_reused": 6,
+    "planned_new_requests": 982,
+    "privacy_skipped_arm_slots": 12
   },
   "t7_image": {
     "status": "approved_no_eligible_public_url_image",
@@ -544,9 +753,13 @@
     "cost_usd": 0
   },
   "t8_tree": {
-    "status": "format_failure_confirmed_no_live_run",
-    "cost_usd": 0
+    "status": "mock_passed_live_pending_amended_cap",
+    "cost_usd": 0,
+    "original_requests": 1867,
+    "next_step_lower_projection_requests": 1998,
+    "projected_at_old_mean_usd": 1.911121,
+    "old_stop_usd": 1.95
   },
-  "added_metered_usd": 0,
+  "added_metered_usd": 1.600955,
   "added_held_usd": 0
 }

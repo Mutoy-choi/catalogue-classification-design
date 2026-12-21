@@ -40,3 +40,6 @@ F_final,shopify repetition continuation,helium,1453,1343615,148620,5734,3.173077
 F_final,shopify E2 tree,helium,1867,810835,59689,16253,1.7858175,price-sheet estimate; not vendor invoice
 F_final,synthetic E4 format probe,mixed,,,,,0.000873,price-sheet estimate; not vendor invoice
 M8_author_audit,blind reviewer A and B,helium,400,303122,90647,1382,1.1449005,200 cases times two orders; price-sheet estimate; no holds
+followup,T3 online replay,gemini-decision-2,1461,1305087,0,0,0.131148,"487 each at concurrency 4/16/32; list-price estimates, per-request rounded; no holds"
+followup,T3 online replay,gemini-embedding-2,1461,150051,0,0,0.030573,"487 each at concurrency 4/16/32; list-price estimates, per-request rounded; no holds"
+followup,T3 online replay,gemini-helium,552,553395,79067,2134,1.439234,"487 each at concurrency 4/16/32; list-price estimates, per-request rounded; no holds"
