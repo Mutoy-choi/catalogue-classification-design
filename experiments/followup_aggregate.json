@@ -735,9 +735,319 @@
     }
   },
   "t5_label_audit": {
-    "status": "private_file_awaiting_author",
-    "cases": 14,
-    "cost_usd": 0
+    "status": "post_hoc_author_completed",
+    "cost_usd": 0,
+    "source_label": "Claude \ud310\uc815 \u2192 \uc800\uc790 \uc804\uc218 \ud655\uc778",
+    "author_review_scope": "44 submitted decisions; 14 unblinded disagreements and 30 blinded agreement cases; remaining 156 use Helium, not author-confirmed",
+    "agreement_30": {
+      "count": 23,
+      "n": 30,
+      "rate": 0.7666666666666667,
+      "wilson95": [
+        0.5907167384187784,
+        0.8820761185551049
+      ]
+    },
+    "disagreements_30": [
+      {
+        "case_id": "S04",
+        "confirmed": "unresolved",
+        "helium": "both_wrong"
+      },
+      {
+        "case_id": "S05",
+        "confirmed": "model_error",
+        "helium": "unresolved"
+      },
+      {
+        "case_id": "S15",
+        "confirmed": "model_error",
+        "helium": "unresolved"
+      },
+      {
+        "case_id": "S17",
+        "confirmed": "model_error",
+        "helium": "unresolved"
+      },
+      {
+        "case_id": "S22",
+        "confirmed": "label_error",
+        "helium": "unresolved"
+      },
+      {
+        "case_id": "S27",
+        "confirmed": "model_error",
+        "helium": "unresolved"
+      },
+      {
+        "case_id": "S30",
+        "confirmed": "both",
+        "helium": "label_error"
+      }
+    ],
+    "final_distribution_200": {
+      "label_error": {
+        "count": 126,
+        "n": 200,
+        "rate": 0.63,
+        "wilson95": [
+          0.5612262992405018,
+          0.6938739159014088
+        ]
+      },
+      "both": {
+        "count": 6,
+        "n": 200,
+        "rate": 0.03,
+        "wilson95": [
+          0.013820314340111346,
+          0.06389429245451925
+        ]
+      },
+      "model_error": {
+        "count": 17,
+        "n": 200,
+        "rate": 0.085,
+        "wilson95": [
+          0.05374575017747561,
+          0.13189587071565567
+        ]
+      },
+      "both_wrong": {
+        "count": 8,
+        "n": 200,
+        "rate": 0.04,
+        "wilson95": [
+          0.020405632066152302,
+          0.07693206820093294
+        ]
+      },
+      "unresolved": {
+        "count": 43,
+        "n": 200,
+        "rate": 0.215,
+        "wilson95": [
+          0.1637187625450758,
+          0.27702307348996613
+        ]
+      }
+    },
+    "selection": {
+      "seed": 20261220,
+      "agreement_seed": 12345,
+      "pool": {
+        "candidate": 223,
+        "judgment": 479
+      },
+      "draw": {
+        "candidate": 64,
+        "judgment": 136
+      },
+      "shopify_n": 151,
+      "wdc_n": 49,
+      "shopify_strata": {
+        "candidate": {
+          "population": 163,
+          "sample": {
+            "label_error": {
+              "count": 29,
+              "n": 52,
+              "rate": 0.5576923076923077,
+              "wilson95": [
+                0.42339761787202884,
+                0.6840494318059871
+              ]
+            },
+            "both": {
+              "count": 0,
+              "n": 52,
+              "rate": 0,
+              "wilson95": [
+                0,
+                0.06879223612386234
+              ]
+            },
+            "model_error": {
+              "count": 1,
+              "n": 52,
+              "rate": 0.019230769230769232,
+              "wilson95": [
+                0.0034028080709451597,
+                0.10120511127892247
+              ]
+            },
+            "both_wrong": {
+              "count": 3,
+              "n": 52,
+              "rate": 0.057692307692307696,
+              "wilson95": [
+                0.019814172112270614,
+                0.1564251136896076
+              ]
+            },
+            "unresolved": {
+              "count": 19,
+              "n": 52,
+              "rate": 0.36538461538461536,
+              "wilson95": [
+                0.24800699873813392,
+                0.501283218679829
+              ]
+            }
+          }
+        },
+        "judgment": {
+          "population": 362,
+          "sample": {
+            "label_error": {
+              "count": 65,
+              "n": 99,
+              "rate": 0.6565656565656566,
+              "wilson95": [
+                0.5587561692443306,
+                0.7426786835425114
+              ]
+            },
+            "both": {
+              "count": 5,
+              "n": 99,
+              "rate": 0.050505050505050504,
+              "wilson95": [
+                0.021763234491416872,
+                0.11282702686248858
+              ]
+            },
+            "model_error": {
+              "count": 9,
+              "n": 99,
+              "rate": 0.09090909090909091,
+              "wilson95": [
+                0.048565762881513215,
+                0.16381413790125468
+              ]
+            },
+            "both_wrong": {
+              "count": 4,
+              "n": 99,
+              "rate": 0.04040404040404041,
+              "wilson95": [
+                0.015822638994147556,
+                0.09932021250254229
+              ]
+            },
+            "unresolved": {
+              "count": 16,
+              "n": 99,
+              "rate": 0.16161616161616163,
+              "wilson95": [
+                0.10199948349098721,
+                0.24651228629228994
+              ]
+            }
+          }
+        }
+      }
+    },
+    "shopify_sensitivity": {
+      "strict": {
+        "count": 721,
+        "n": 1246,
+        "rate": 0.5786516853932584,
+        "wilson95": [
+          0.5510341460267191,
+          0.6057857439015112
+        ]
+      },
+      "include_unresolved": {
+        "count": 99,
+        "n": 151,
+        "rate": 0.6556291390728477,
+        "wilson95": [
+          0.5768263717918621,
+          0.7267099056235157
+        ],
+        "scenario": 0.8548999181486718,
+        "wilson_transformed95": [
+          0.8216965049684812,
+          0.8848496793357511
+        ]
+      },
+      "exclude_unresolved": {
+        "count": 99,
+        "n": 116,
+        "rate": 0.853448275862069,
+        "wilson95": [
+          0.7777948323656809,
+          0.9064424992466433
+        ],
+        "scenario": 0.9382506780317706,
+        "wilson_transformed95": [
+          0.9063742271203712,
+          0.9605797047387542
+        ]
+      },
+      "exclude_correction_for_abstentions": {
+        "count": 99,
+        "n": 151,
+        "rate": 0.6556291390728477,
+        "wilson95": [
+          0.5768263717918621,
+          0.7267099056235157
+        ],
+        "scenario": 0.8548999181486718,
+        "wilson_transformed95": [
+          0.8216965049684812,
+          0.8848496793357511
+        ]
+      },
+      "exclude_unresolved_and_no_answer_credit": {
+        "count": 99,
+        "n": 116,
+        "rate": 0.853448275862069,
+        "wilson95": [
+          0.7777948323656809,
+          0.9064424992466433
+        ],
+        "scenario": 0.9382506780317706,
+        "wilson_transformed95": [
+          0.9063742271203712,
+          0.9605797047387542
+        ]
+      }
+    },
+    "abstentions": {
+      "status_counts": {
+        "abstain:False": 45,
+        "ok:True": 151,
+        "error:False": 4
+      },
+      "n": 45,
+      "label_right": {
+        "count": 6,
+        "n": 45,
+        "rate": 0.13333333333333333,
+        "wilson95": [
+          0.06257148747568075,
+          0.2617730182617707
+        ]
+      },
+      "unresolved": {
+        "count": 34,
+        "n": 45,
+        "rate": 0.7555555555555555,
+        "wilson95": [
+          0.6132661994297965,
+          0.8576452056622828
+        ]
+      }
+    },
+    "notes": {
+      "scope": "Pooled descriptive Wilson intervals; Shopify-only unweighted transformed Wilson sensitivity intervals, not corrected or validated accuracy.",
+      "helium_category_rule": "unable=unresolved; matches original label=model_error; matches C1-v2 selected leaf=label_error; other leaf=both_wrong. Actual Helium candidates constrained; this is not independent ground truth.",
+      "abstention": "Only C1-v2 status=abstain, excluding four response errors; pooled sample.",
+      "changed_blind_outcomes": 7,
+      "official_F_changed": false
+    }
   },
   "t6_wdc_flat": {
     "status": "complete",
