@@ -1047,6 +1047,124 @@
       "abstention": "Only C1-v2 status=abstain, excluding four response errors; pooled sample.",
       "changed_blind_outcomes": 7,
       "official_F_changed": false
+    },
+    "disagreement_directions_30": [
+      {
+        "helium": "both_wrong",
+        "confirmed": "unresolved",
+        "count": 1
+      },
+      {
+        "helium": "label_error",
+        "confirmed": "both",
+        "count": 1
+      },
+      {
+        "helium": "unresolved",
+        "confirmed": "label_error",
+        "count": 1
+      },
+      {
+        "helium": "unresolved",
+        "confirmed": "model_error",
+        "count": 4
+      }
+    ],
+    "distribution_by_dataset_200": {
+      "shopify": {
+        "label_error": {
+          "count": 94,
+          "n": 151,
+          "rate": 0.6225165562913907,
+          "wilson95": [
+            0.5430630840583557,
+            0.6958910066728992
+          ]
+        },
+        "both": {
+          "count": 5,
+          "n": 151,
+          "rate": 0.033112582781456956,
+          "wilson95": [
+            0.0142250453732045,
+            0.0751661223806623
+          ]
+        },
+        "model_error": {
+          "count": 10,
+          "n": 151,
+          "rate": 0.06622516556291391,
+          "wilson95": [
+            0.03636670105392742,
+            0.11760665338406232
+          ]
+        },
+        "both_wrong": {
+          "count": 7,
+          "n": 151,
+          "rate": 0.046357615894039736,
+          "wilson95": [
+            0.02263443345238309,
+            0.09258960897513288
+          ]
+        },
+        "unresolved": {
+          "count": 35,
+          "n": 151,
+          "rate": 0.23178807947019867,
+          "wilson95": [
+            0.17164526950125253,
+            0.3052390183573518
+          ]
+        }
+      },
+      "wdc": {
+        "label_error": {
+          "count": 32,
+          "n": 49,
+          "rate": 0.6530612244897959,
+          "wilson95": [
+            0.5131119428697273,
+            0.7707560716546102
+          ]
+        },
+        "both": {
+          "count": 1,
+          "n": 49,
+          "rate": 0.02040816326530612,
+          "wilson95": [
+            0.0036116725898252475,
+            0.10693521523391616
+          ]
+        },
+        "model_error": {
+          "count": 7,
+          "n": 49,
+          "rate": 0.14285714285714285,
+          "wilson95": [
+            0.0709642372040676,
+            0.26667706223914406
+          ]
+        },
+        "both_wrong": {
+          "count": 1,
+          "n": 49,
+          "rate": 0.02040816326530612,
+          "wilson95": [
+            0.0036116725898252475,
+            0.10693521523391616
+          ]
+        },
+        "unresolved": {
+          "count": 8,
+          "n": 49,
+          "rate": 0.16326530612244897,
+          "wilson95": [
+            0.08512698370728837,
+            0.2903633843391683
+          ]
+        }
+      }
     }
   },
   "t6_wdc_flat": {
