@@ -30,3 +30,19 @@ class FollowupStatisticsTests(unittest.TestCase):
     r=leave_one_group_out([(g,False,False,False,False) for g in ('1','2','3')],draws=60)
     self.assertIsNone(r['full']['precision'])
     self.assertIsNone(r['diagnostics']['group_jackknife_95']['precision'])
+
+class DecisionAgreementTests(unittest.TestCase):
+ def test_r_ties_and_bound(self):
+    from experiments.followup_stats import calibrated_threshold
+    high=[(i,.90,True) for i in range(100)]
+    low=[(i,.8,False) for i in range(100,130)]
+    self.assertEqual(calibrated_threshold(high+low),.9)
+    self.assertIsNone(calibrated_threshold(high[:99]))
+ def test_union_and_no_double_count(self):
+    from experiments.followup_stats import agreements, calibrated_threshold
+    fixed=[(i,True) for i in range(95)]
+    added=[(i,.7,True) for i in range(90,100)]
+    self.assertEqual(calibrated_threshold(added,fixed=fixed),.7)
+    self.assertTrue(agreements('fixture','fixture',decision_ok=True,helium_ok=True))
+    self.assertFalse(agreements(None,None,decision_ok=True,helium_ok=True))
+    self.assertFalse(agreements('fixture','fixture',decision_ok=False,helium_ok=True))

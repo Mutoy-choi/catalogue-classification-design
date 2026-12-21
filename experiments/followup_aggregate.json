@@ -45,11 +45,26 @@
     "approved_batch_output_confirmed": false,
     "source_whole_group_count": 15,
     "exact_500_whole_groups": false,
-    "nearest_whole_group_rows": 487
+    "nearest_whole_group_rows": 487,
+    "mock_harness_tested": true
   },
   "t4_h4": {
     "status": "preflight_only",
-    "cost_usd": 0
+    "cost_usd": 0,
+    "text_only_roster_feasibility": {
+      "projected_train": 38631,
+      "test_titles_checked": 9658,
+      "eligible_before_near": 38008,
+      "test_near_removed": 41,
+      "train_near_removed": 174,
+      "eligible_rows": 37793,
+      "eligible_group_count": 387,
+      "whole_K2_groups": 10,
+      "whole_N_groups": 21,
+      "k2_rows": 1000,
+      "n_rows": 2000,
+      "status": "preview_not_frozen"
+    }
   },
   "t5_label_audit": {
     "status": "awaiting_author",

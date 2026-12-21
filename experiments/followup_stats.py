@@ -124,3 +124,39 @@ def leave_one_group_out(rows, *, draws=2000, seed=12345):
                 all_h1_positive=all(x['h1']>0 for x in leave),
                 all_h2_lower_above_minus_1pp=all(x['h2_cluster_ci95'][0]>-.01 for x in leave),
                 seed=seed,draws=draws)
+def calibrated_threshold(rows, *, fixed=(), minimum=100, target=.90):
+    """Lowest K2 score reaching required Wilson lower bound incl. ties.
+
+    rows are (item_key, score, correct) for eligible predictions. fixed is
+    already selected P0; it is excluded from the newly eligible P1 increments.
+    Absent threshold is None, never a fallback to a looser rule.
+    """
+    from math import isfinite
+    if minimum<1 or not 0<target<=1:
+        raise ValueError("invalid rule R")
+    seen=set()
+    fixed_map={}
+    for key,correct in fixed:
+        if key in seen or type(correct) is not bool:
+            raise ValueError("invalid fixed row")
+        seen.add(key);fixed_map[key]=correct
+    buckets=defaultdict(list)
+    variable=set()
+    for key,score,correct in rows:
+        if key in variable or type(correct) is not bool or type(score) not in (int,float) or not isfinite(score) or not 0<=score<=1:
+            raise ValueError("invalid candidate row")
+        variable.add(key)
+        if key in seen:
+            if fixed_map[key]!=correct:raise ValueError("conflicting correctness")
+            continue
+        buckets[score].append(correct)
+    n=len(fixed_map); yes=sum(fixed_map.values())
+    result=None
+    for threshold in sorted(buckets,reverse=True):
+        y=buckets[threshold];n+=len(y);yes+=sum(y)
+        if n>=minimum and wilson(yes,n)[0]>=target:
+            result=threshold
+    return result
+
+def agreements(decision_pred, helium_pred, *, decision_ok, helium_ok):
+    return decision_ok is True and helium_ok is True and bool(decision_pred) and decision_pred==helium_pred
