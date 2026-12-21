@@ -710,8 +710,8 @@
     }
   },
   "t4_h4": {
-    "status": "not_run_exact_example_pool_and_gold_isolation_not_proven",
-    "cost_usd": 0,
+    "status": "initial_phase_preserved_amendment_pushed_resuming_after_T7",
+    "cost_usd": 1.599264,
     "text_only_roster_feasibility": {
       "projected_train": 38631,
       "test_titles_checked": 9658,
@@ -725,6 +725,13 @@
       "k2_rows": 1000,
       "n_rows": 2000,
       "status": "preview_not_frozen"
+    },
+    "initial_phase": {
+      "completed": 357,
+      "interrupted": 1,
+      "metered_usd": 1.599264,
+      "held_usd": 0.01253,
+      "resend_forbidden": true
     }
   },
   "t5_label_audit": {
@@ -797,7 +804,7 @@
     }
   },
   "t7_image": {
-    "status": "stopped_unscored",
+    "status": "paired_complete",
     "original_public_URL_eligible": 0,
     "data_revision": "002ca15536bb015ebc47b99cc2d716d7040bb09e",
     "same_X8a_rows": 1000,
@@ -813,7 +820,61 @@
     "paired": null,
     "stopped_http": 429,
     "partial_completed_rows": 353,
-    "actual_baseline_fallback_rows": 7
+    "actual_baseline_fallback_rows": 7,
+    "resume": {
+      "complete": true,
+      "stop": null,
+      "same_roster_n": 1000,
+      "image_responses": 984,
+      "text_only_fallback": 16,
+      "reused": 346,
+      "new_image_predictions": 638,
+      "new_requests": 638,
+      "retry_attempts": 1,
+      "explicit_429": 0,
+      "cost_metered_usd": 4.483857,
+      "held_usd": 0.014733,
+      "resume_metered_usd": 2.9047425,
+      "resume_held_usd": 0.0,
+      "matched_text_cost_usd": 2.3788665,
+      "mean_difference_usd": 0.002139217987804878,
+      "paired": {
+        "full": {
+          "fixes": 23,
+          "regressions": 18,
+          "n": 1000,
+          "groups": 19,
+          "delta": 0.005,
+          "ci95": [
+            -0.006679389312977099,
+            0.01781970649895178
+          ],
+          "draws": 2000,
+          "seed": 12345,
+          "baseline_correct": 587,
+          "image_arm_correct": 592,
+          "mcnemar_two_sided_p": 0.5327092552361137
+        },
+        "shortest_25pct": {
+          "fixes": 9,
+          "regressions": 8,
+          "n": 250,
+          "groups": 19,
+          "delta": 0.004,
+          "ci95": [
+            -0.028112449799196786,
+            0.03435114503816794
+          ],
+          "draws": 2000,
+          "seed": 12345,
+          "baseline_correct": 109,
+          "image_arm_correct": 110,
+          "mcnemar_two_sided_p": 1.0
+        },
+        "shorter_text_definition": "effective screened C1 description characters; ordinal tie break",
+        "n_image_sent": 984
+      }
+    }
   },
   "t8_tree": {
     "status": "stopped_unscored",
@@ -836,8 +897,8 @@
     "held_usd": 0.012902,
     "result": null
   },
-  "added_metered_usd": 14.071983499999998,
-  "added_held_usd": 0.027635,
-  "total_known_plus_held_usd": 48.5675378,
+  "added_metered_usd": 18.57599,
+  "added_held_usd": 0.040165,
+  "total_known_plus_held_usd": 53.0840743,
   "t9_report": "complete_with_explicit_unmeasured_items"
 }
