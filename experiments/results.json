@@ -87,14 +87,15 @@
     "setup": 30000000,
     "review": 25000000,
     "gpu_and_cpu": 10000000,
-    "adjudication": 11900000,
+    "embedding": 157408,
+    "adjudication": 7441446,
     "reserve": 15000000,
     "cap": 100000000
   },
   "adjudication_estimate": {
-    "note": "LLM judge on all items. USD/item from experiment 3 tokens x standard price; KRW/USD is an assumption.",
+    "note": "Decision 2 first, Helium + 5 similar training products on fallback (C3-v2). USD/item = frozen Shopify F replay estimate ($1.026 per 1k, price sheet, not invoice); KRW/USD is a conservative assumption. See experiments/RESULTS.md.",
     "llm_items": 5000000,
-    "llm_usd_per_item": 0.0017,
-    "krw_per_usd_assumption": 1400
+    "llm_usd_per_item": 0.0010264064,
+    "krw_per_usd_assumption": 1450
   }
 }
