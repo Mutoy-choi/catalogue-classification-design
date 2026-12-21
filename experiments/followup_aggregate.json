@@ -1229,6 +1229,624 @@
           "unavailable_author_confirmed_label_error": 1
         }
       }
+    },
+    "claude_adjudication_200": {
+      "source": "Claude \ube14\ub77c\uc778\ub4dc \ud310\uc815(200\uac74) + \uc800\uc790 \ud655\uc778",
+      "claude_total": 200,
+      "new_blind_cases": 156,
+      "prior_confirmed_carried_forward": 44,
+      "cost_usd": 0,
+      "distribution_by_dataset": {
+        "Shopify": {
+          "label_error": {
+            "count": 89,
+            "n": 151,
+            "rate": 0.5894039735099338,
+            "wilson95": [
+              0.5096690831978822,
+              0.6647028208492497
+            ]
+          },
+          "both": {
+            "count": 16,
+            "n": 151,
+            "rate": 0.10596026490066225,
+            "wilson95": [
+              0.06628109838274067,
+              0.16519088007619653
+            ]
+          },
+          "model_error": {
+            "count": 15,
+            "n": 151,
+            "rate": 0.09933774834437085,
+            "wilson95": [
+              0.06112740580376716,
+              0.15742813531834549
+            ]
+          },
+          "both_wrong": {
+            "count": 27,
+            "n": 151,
+            "rate": 0.17880794701986755,
+            "wilson95": [
+              0.12589668209549973,
+              0.2476561070685079
+            ]
+          },
+          "unresolved": {
+            "count": 4,
+            "n": 151,
+            "rate": 0.026490066225165563,
+            "wilson95": [
+              0.010348630256959545,
+              0.06612610016008266
+            ]
+          }
+        },
+        "WDC": {
+          "label_error": {
+            "count": 22,
+            "n": 49,
+            "rate": 0.4489795918367347,
+            "wilson95": [
+              0.31852841068686644,
+              0.5868489178050209
+            ]
+          },
+          "both": {
+            "count": 10,
+            "n": 49,
+            "rate": 0.20408163265306123,
+            "wilson95": [
+              0.11481849605782132,
+              0.3363700091951255
+            ]
+          },
+          "model_error": {
+            "count": 14,
+            "n": 49,
+            "rate": 0.2857142857142857,
+            "wilson95": [
+              0.178495944588126,
+              0.42408883507780093
+            ]
+          },
+          "both_wrong": {
+            "count": 0,
+            "n": 49,
+            "rate": 0,
+            "wilson95": [
+              6.938893903907228e-18,
+              0.07269781922049637
+            ]
+          },
+          "unresolved": {
+            "count": 3,
+            "n": 49,
+            "rate": 0.061224489795918366,
+            "wilson95": [
+              0.02104014667296747,
+              0.16520487835726402
+            ]
+          }
+        }
+      },
+      "all_distribution": {
+        "label_error": {
+          "count": 111,
+          "n": 200,
+          "rate": 0.555,
+          "wilson95": [
+            0.4857330241280342,
+            0.6221939899704665
+          ]
+        },
+        "both": {
+          "count": 26,
+          "n": 200,
+          "rate": 0.13,
+          "wilson95": [
+            0.0902820227966932,
+            0.18366351872248407
+          ]
+        },
+        "model_error": {
+          "count": 29,
+          "n": 200,
+          "rate": 0.145,
+          "wilson95": [
+            0.10289350642004402,
+            0.20048667530781522
+          ]
+        },
+        "both_wrong": {
+          "count": 27,
+          "n": 200,
+          "rate": 0.135,
+          "wilson95": [
+            0.09446570454787906,
+            0.18929138370752552
+          ]
+        },
+        "unresolved": {
+          "count": 7,
+          "n": 200,
+          "rate": 0.035,
+          "wilson95": [
+            0.017055542008567192,
+            0.07047061152229073
+          ]
+        }
+      },
+      "claude_vs_helium_order1": {
+        "all": {
+          "agreement": {
+            "count": 114,
+            "n": 200,
+            "rate": 0.57,
+            "wilson95": [
+              0.5007048776415268,
+              0.6366567766656557
+            ]
+          },
+          "directions": [
+            {
+              "helium": "both_wrong",
+              "claude": "both",
+              "count": 1
+            },
+            {
+              "helium": "both_wrong",
+              "claude": "label_error",
+              "count": 5
+            },
+            {
+              "helium": "both_wrong",
+              "claude": "model_error",
+              "count": 2
+            },
+            {
+              "helium": "both_wrong",
+              "claude": "unresolved",
+              "count": 1
+            },
+            {
+              "helium": "label_error",
+              "claude": "both",
+              "count": 20
+            },
+            {
+              "helium": "label_error",
+              "claude": "model_error",
+              "count": 6
+            },
+            {
+              "helium": "model_error",
+              "claude": "both",
+              "count": 5
+            },
+            {
+              "helium": "model_error",
+              "claude": "label_error",
+              "count": 2
+            },
+            {
+              "helium": "model_error",
+              "claude": "unresolved",
+              "count": 1
+            },
+            {
+              "helium": "unresolved",
+              "claude": "both_wrong",
+              "count": 25
+            },
+            {
+              "helium": "unresolved",
+              "claude": "label_error",
+              "count": 3
+            },
+            {
+              "helium": "unresolved",
+              "claude": "model_error",
+              "count": 15
+            }
+          ]
+        },
+        "Shopify": {
+          "agreement": {
+            "count": 87,
+            "n": 151,
+            "rate": 0.5761589403973509,
+            "wilson95": [
+              0.49641119119546434,
+              0.6521278381780184
+            ]
+          },
+          "directions": [
+            {
+              "helium": "both_wrong",
+              "claude": "both",
+              "count": 1
+            },
+            {
+              "helium": "both_wrong",
+              "claude": "label_error",
+              "count": 5
+            },
+            {
+              "helium": "both_wrong",
+              "claude": "model_error",
+              "count": 1
+            },
+            {
+              "helium": "both_wrong",
+              "claude": "unresolved",
+              "count": 1
+            },
+            {
+              "helium": "label_error",
+              "claude": "both",
+              "count": 12
+            },
+            {
+              "helium": "label_error",
+              "claude": "model_error",
+              "count": 4
+            },
+            {
+              "helium": "model_error",
+              "claude": "both",
+              "count": 3
+            },
+            {
+              "helium": "model_error",
+              "claude": "label_error",
+              "count": 2
+            },
+            {
+              "helium": "unresolved",
+              "claude": "both_wrong",
+              "count": 25
+            },
+            {
+              "helium": "unresolved",
+              "claude": "label_error",
+              "count": 3
+            },
+            {
+              "helium": "unresolved",
+              "claude": "model_error",
+              "count": 7
+            }
+          ]
+        },
+        "WDC": {
+          "agreement": {
+            "count": 27,
+            "n": 49,
+            "rate": 0.5510204081632653,
+            "wilson95": [
+              0.413151082194979,
+              0.6814715893131335
+            ]
+          },
+          "directions": [
+            {
+              "helium": "both_wrong",
+              "claude": "model_error",
+              "count": 1
+            },
+            {
+              "helium": "label_error",
+              "claude": "both",
+              "count": 8
+            },
+            {
+              "helium": "label_error",
+              "claude": "model_error",
+              "count": 2
+            },
+            {
+              "helium": "model_error",
+              "claude": "both",
+              "count": 2
+            },
+            {
+              "helium": "model_error",
+              "claude": "unresolved",
+              "count": 1
+            },
+            {
+              "helium": "unresolved",
+              "claude": "model_error",
+              "count": 8
+            }
+          ]
+        }
+      },
+      "claude_vs_helium_order2": {
+        "all": {
+          "agreement": {
+            "count": 118,
+            "n": 200,
+            "rate": 0.59,
+            "wilson95": [
+              0.5207645903369208,
+              0.6558432509151711
+            ]
+          },
+          "directions": [
+            {
+              "helium": "both_wrong",
+              "claude": "both",
+              "count": 2
+            },
+            {
+              "helium": "both_wrong",
+              "claude": "label_error",
+              "count": 2
+            },
+            {
+              "helium": "both_wrong",
+              "claude": "model_error",
+              "count": 3
+            },
+            {
+              "helium": "both_wrong",
+              "claude": "unresolved",
+              "count": 1
+            },
+            {
+              "helium": "label_error",
+              "claude": "both",
+              "count": 17
+            },
+            {
+              "helium": "label_error",
+              "claude": "model_error",
+              "count": 6
+            },
+            {
+              "helium": "model_error",
+              "claude": "both",
+              "count": 4
+            },
+            {
+              "helium": "model_error",
+              "claude": "label_error",
+              "count": 3
+            },
+            {
+              "helium": "unresolved",
+              "claude": "both",
+              "count": 3
+            },
+            {
+              "helium": "unresolved",
+              "claude": "both_wrong",
+              "count": 24
+            },
+            {
+              "helium": "unresolved",
+              "claude": "label_error",
+              "count": 3
+            },
+            {
+              "helium": "unresolved",
+              "claude": "model_error",
+              "count": 14
+            }
+          ]
+        },
+        "Shopify": {
+          "agreement": {
+            "count": 90,
+            "n": 151,
+            "rate": 0.5960264900662252,
+            "wilson95": [
+              0.5163191750869918,
+              0.6709691662969648
+            ]
+          },
+          "directions": [
+            {
+              "helium": "both_wrong",
+              "claude": "both",
+              "count": 2
+            },
+            {
+              "helium": "both_wrong",
+              "claude": "label_error",
+              "count": 2
+            },
+            {
+              "helium": "both_wrong",
+              "claude": "model_error",
+              "count": 2
+            },
+            {
+              "helium": "both_wrong",
+              "claude": "unresolved",
+              "count": 1
+            },
+            {
+              "helium": "label_error",
+              "claude": "both",
+              "count": 9
+            },
+            {
+              "helium": "label_error",
+              "claude": "model_error",
+              "count": 4
+            },
+            {
+              "helium": "model_error",
+              "claude": "both",
+              "count": 3
+            },
+            {
+              "helium": "model_error",
+              "claude": "label_error",
+              "count": 3
+            },
+            {
+              "helium": "unresolved",
+              "claude": "both",
+              "count": 2
+            },
+            {
+              "helium": "unresolved",
+              "claude": "both_wrong",
+              "count": 24
+            },
+            {
+              "helium": "unresolved",
+              "claude": "label_error",
+              "count": 3
+            },
+            {
+              "helium": "unresolved",
+              "claude": "model_error",
+              "count": 6
+            }
+          ]
+        },
+        "WDC": {
+          "agreement": {
+            "count": 28,
+            "n": 49,
+            "rate": 0.5714285714285714,
+            "wilson95": [
+              0.4327049309001736,
+              0.699766809211184
+            ]
+          },
+          "directions": [
+            {
+              "helium": "both_wrong",
+              "claude": "model_error",
+              "count": 1
+            },
+            {
+              "helium": "label_error",
+              "claude": "both",
+              "count": 8
+            },
+            {
+              "helium": "label_error",
+              "claude": "model_error",
+              "count": 2
+            },
+            {
+              "helium": "model_error",
+              "claude": "both",
+              "count": 1
+            },
+            {
+              "helium": "unresolved",
+              "claude": "both",
+              "count": 1
+            },
+            {
+              "helium": "unresolved",
+              "claude": "model_error",
+              "count": 8
+            }
+          ]
+        }
+      },
+      "author_claude_agreement": {
+        "count": 58,
+        "n": 58,
+        "rate": 1,
+        "wilson95": [
+          0.9378821442127971,
+          1
+        ],
+        "prior_confirmed": 44,
+        "new_author_agreed": 14,
+        "not_author_reviewed": 142,
+        "basis": "Prior 44 confirmed by the author and reported as in agreement; 14 explicit agreement cells independently counted in new file. Nonrandom checks; no generalization."
+      },
+      "shopify_sensitivity": {
+        "official_strict": 0.5786516853932584,
+        "shopify_error_population": {
+          "candidate": 163,
+          "judgment": 362
+        },
+        "shopify_sample_by_stratum": {
+          "candidate": 52,
+          "judgment": 99
+        },
+        "include_unresolved": {
+          "sample_n": 151,
+          "unweighted_credit_n": 105,
+          "weighted_credit": 367.7589355089355,
+          "weighted_denominator": 525,
+          "rate": 0.7004932104932104,
+          "effective_n_kish": 150.23554682301105,
+          "approx_weighted_wilson95": [
+            0.62299762224945,
+            0.767991376880014
+          ],
+          "scenario": 0.8738033190280382,
+          "approx_scenario_wilson95": [
+            0.8411506835320717,
+            0.9022435576741632
+          ],
+          "scenario_stratified_bootstrap95": [
+            0.8423600432027398,
+            0.9039898927539378
+          ],
+          "weighted_credit_without_model_answer": 0,
+          "scenario_exclude_no_answer_credit": 0.8738033190280382
+        },
+        "exclude_unresolved": {
+          "sample_n": 147,
+          "unweighted_credit_n": 105,
+          "weighted_credit": 367.7589355089355,
+          "weighted_denominator": 511.93958818958816,
+          "rate": 0.7183639319816427,
+          "effective_n_kish": 146.26987390662242,
+          "approx_weighted_wilson95": [
+            0.640604710893399,
+            0.7849469675362317
+          ],
+          "scenario": 0.8813331174079956,
+          "approx_scenario_wilson95": [
+            0.8485694006573311,
+            0.9093877672203223
+          ],
+          "scenario_stratified_bootstrap95": [
+            0.8499468475351887,
+            0.9110231416140342
+          ],
+          "weighted_credit_without_model_answer": 0,
+          "scenario_exclude_no_answer_credit": 0.8813331174079956
+        }
+      },
+      "repeated_both_correct_pairs": [
+        {
+          "dataset": "wdc",
+          "paths": [
+            "Computers & Electronics > Consumer Audio & Video Equipment > Audio Equipment Parts & Accessories > Headphones",
+            "Computers & Electronics > Telecom & Navigation > Mobile Headsets"
+          ],
+          "count": 2
+        },
+        {
+          "dataset": "wdc",
+          "paths": [
+            "Computers & Electronics > TVs & Monitors > Hospitality TVs",
+            "Computers & Electronics > TVs & Monitors > TVs"
+          ],
+          "count": 2
+        }
+      ],
+      "both_correct_distinct_pairs": 24,
+      "same_seed": 12345,
+      "official_F_changed": false
     }
   },
   "t6_wdc_flat": {
