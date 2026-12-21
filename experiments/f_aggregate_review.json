@@ -1,0 +1,1289 @@
+{
+  "scope": "frozen holdout aggregate; no per-item records",
+  "experiment_commit": "1cbf2e2d0a79155c6bb76c6f158bfb6465d7f64f",
+  "results": {
+    "shopify": {
+      "n": 1246,
+      "groups": 19,
+      "core": {
+        "Top1": {
+          "n": 1246,
+          "status": {
+            "abstain": 0,
+            "error": 0,
+            "ok": 1246,
+            "parse_error": 0,
+            "timeout": 0,
+            "truncated": 0
+          },
+          "leaf_acc": 0.5201,
+          "leaf_acc_ci": [
+            0.4923,
+            0.5477
+          ],
+          "hier_f1_mlperf_formula": 0.7196,
+          "cands_median": 20,
+          "recall": 0.8692,
+          "recall_ci": [
+            0.8493,
+            0.8868
+          ],
+          "cond_acc": 0.5983,
+          "cond_acc_ci": [
+            0.5688,
+            0.6271
+          ],
+          "publish": "해당 없음",
+          "vs_C1v2": {
+            "acc_diff": -0.0586,
+            "acc_diff_ci_group_boot": [
+              -0.0776,
+              -0.0366
+            ],
+            "gained_by_cause": {
+              "후보": 0,
+              "판정": 60,
+              "기타": 0
+            },
+            "lost_by_cause": {
+              "후보": 0,
+              "판정": 133,
+              "기타": 0
+            },
+            "mcnemar": {
+              "ref_only_correct": 133,
+              "arm_only_correct": 60,
+              "p_exact": 0.0
+            }
+          }
+        },
+        "C1v2": {
+          "n": 1246,
+          "status": {
+            "abstain": 119,
+            "error": 0,
+            "ok": 1127,
+            "parse_error": 0,
+            "timeout": 0,
+            "truncated": 0
+          },
+          "leaf_acc": 0.5787,
+          "leaf_acc_ci": [
+            0.551,
+            0.6058
+          ],
+          "hier_f1_mlperf_formula": 0.7307,
+          "cands_median": 20,
+          "recall": 0.8692,
+          "recall_ci": [
+            0.8493,
+            0.8868
+          ],
+          "cond_acc": 0.6657,
+          "cond_acc_ci": [
+            0.6371,
+            0.6932
+          ],
+          "publish": "해당 없음"
+        },
+        "C3v2": {
+          "n": 1246,
+          "status": {
+            "abstain": 118,
+            "error": 0,
+            "ok": 1128,
+            "parse_error": 0,
+            "timeout": 0,
+            "truncated": 0
+          },
+          "leaf_acc": 0.5795,
+          "leaf_acc_ci": [
+            0.5518,
+            0.6066
+          ],
+          "hier_f1_mlperf_formula": 0.731,
+          "cands_median": 20,
+          "recall": 0.8692,
+          "recall_ci": [
+            0.8493,
+            0.8868
+          ],
+          "cond_acc": 0.6667,
+          "cond_acc_ci": [
+            0.638,
+            0.6941
+          ],
+          "publish": {
+            "threshold_from_K": 0.9505365010820377,
+            "target": 0.9,
+            "published": 288,
+            "coverage": 0.2311,
+            "precision": 0.9201,
+            "precision_ci": [
+              0.883,
+              0.9462
+            ],
+            "met_target_point": true,
+            "pilot_lower_at_least_86": true,
+            "lower_at_least_90": false
+          },
+          "vs_C1v2": {
+            "acc_diff": 0.0008,
+            "acc_diff_ci_group_boot": [
+              -0.0025,
+              0.0041
+            ],
+            "gained_by_cause": {
+              "후보": 0,
+              "판정": 3,
+              "기타": 0
+            },
+            "lost_by_cause": {
+              "후보": 0,
+              "판정": 2,
+              "기타": 0
+            },
+            "mcnemar": {
+              "ref_only_correct": 2,
+              "arm_only_correct": 3,
+              "p_exact": 1.0
+            }
+          }
+        },
+        "E3": {
+          "n": 1246,
+          "status": {
+            "abstain": 150,
+            "error": 0,
+            "ok": 1095,
+            "parse_error": 0,
+            "timeout": 1,
+            "truncated": 0
+          },
+          "leaf_acc": 0.5433,
+          "leaf_acc_ci": [
+            0.5156,
+            0.5708
+          ],
+          "hier_f1_mlperf_formula": 0.6929,
+          "cands_median": 20,
+          "recall": 0.8692,
+          "recall_ci": [
+            0.8493,
+            0.8868
+          ],
+          "cond_acc": 0.6251,
+          "cond_acc_ci": [
+            0.5959,
+            0.6535
+          ],
+          "publish": "해당 없음",
+          "vs_C1v2": {
+            "acc_diff": -0.0353,
+            "acc_diff_ci_group_boot": [
+              -0.049,
+              -0.0226
+            ],
+            "gained_by_cause": {
+              "후보": 0,
+              "판정": 26,
+              "기타": 0
+            },
+            "lost_by_cause": {
+              "후보": 0,
+              "판정": 70,
+              "기타": 0
+            },
+            "mcnemar": {
+              "ref_only_correct": 70,
+              "arm_only_correct": 26,
+              "p_exact": 0.0
+            }
+          }
+        },
+        "Decision": {
+          "n": 1246,
+          "status": {
+            "abstain": 197,
+            "error": 0,
+            "ok": 1049,
+            "parse_error": 0,
+            "timeout": 0,
+            "truncated": 0
+          },
+          "leaf_acc": 0.5498,
+          "leaf_acc_ci": [
+            0.522,
+            0.5772
+          ],
+          "hier_f1_mlperf_formula": 0.6868,
+          "cands_median": 20,
+          "recall": 0.8692,
+          "recall_ci": [
+            0.8493,
+            0.8868
+          ],
+          "cond_acc": 0.6325,
+          "cond_acc_ci": [
+            0.6034,
+            0.6607
+          ],
+          "publish": "해당 없음",
+          "vs_C1v2": {
+            "acc_diff": -0.0289,
+            "acc_diff_ci_group_boot": [
+              -0.0407,
+              -0.0182
+            ],
+            "gained_by_cause": {
+              "후보": 0,
+              "판정": 19,
+              "기타": 0
+            },
+            "lost_by_cause": {
+              "후보": 0,
+              "판정": 55,
+              "기타": 0
+            },
+            "mcnemar": {
+              "ref_only_correct": 55,
+              "arm_only_correct": 19,
+              "p_exact": 0.0
+            }
+          }
+        },
+        "E4-N": {
+          "n": 1246,
+          "status": {
+            "abstain": 134,
+            "error": 0,
+            "ok": 1111,
+            "parse_error": 1,
+            "timeout": 0,
+            "truncated": 0
+          },
+          "leaf_acc": 0.5835,
+          "leaf_acc_ci": [
+            0.5559,
+            0.6105
+          ],
+          "hier_f1_mlperf_formula": 0.7276,
+          "cands_median": 20,
+          "recall": 0.8644,
+          "recall_ci": [
+            0.8442,
+            0.8823
+          ],
+          "cond_acc": 0.675,
+          "cond_acc_ci": [
+            0.6465,
+            0.7023
+          ],
+          "publish": "해당 없음",
+          "vs_C1v2": {
+            "acc_diff": 0.0048,
+            "acc_diff_ci_group_boot": [
+              -0.0048,
+              0.0142
+            ],
+            "gained_by_cause": {
+              "후보": 5,
+              "판정": 23,
+              "기타": 0
+            },
+            "lost_by_cause": {
+              "후보": 3,
+              "판정": 19,
+              "기타": 0
+            },
+            "mcnemar": {
+              "ref_only_correct": 22,
+              "arm_only_correct": 28,
+              "p_exact": 0.4799
+            }
+          }
+        },
+        "E4-X": {
+          "n": 1246,
+          "status": {
+            "abstain": 114,
+            "error": 0,
+            "ok": 1131,
+            "parse_error": 1,
+            "timeout": 0,
+            "truncated": 0
+          },
+          "leaf_acc": 0.5778,
+          "leaf_acc_ci": [
+            0.5502,
+            0.605
+          ],
+          "hier_f1_mlperf_formula": 0.7275,
+          "cands_median": 20,
+          "recall": 0.8748,
+          "recall_ci": [
+            0.8553,
+            0.892
+          ],
+          "cond_acc": 0.6606,
+          "cond_acc_ci": [
+            0.6319,
+            0.6881
+          ],
+          "publish": "해당 없음",
+          "vs_C1v2": {
+            "acc_diff": -0.0008,
+            "acc_diff_ci_group_boot": [
+              -0.009,
+              0.0087
+            ],
+            "gained_by_cause": {
+              "후보": 4,
+              "판정": 19,
+              "기타": 0
+            },
+            "lost_by_cause": {
+              "후보": 3,
+              "판정": 21,
+              "기타": 0
+            },
+            "mcnemar": {
+              "ref_only_correct": 24,
+              "arm_only_correct": 23,
+              "p_exact": 1.0
+            }
+          }
+        }
+      },
+      "exploratory_local": {
+        "E5b-Q": {
+          "n": 1246,
+          "status": {
+            "abstain": 0,
+            "error": 0,
+            "ok": 1246,
+            "parse_error": 0,
+            "timeout": 0,
+            "truncated": 0
+          },
+          "leaf_acc": 0.496,
+          "leaf_acc_ci": [
+            0.4683,
+            0.5237
+          ],
+          "hier_f1_mlperf_formula": 0.7051,
+          "cands_median": 20,
+          "recall": 0.8692,
+          "recall_ci": [
+            0.8493,
+            0.8868
+          ],
+          "cond_acc": 0.5706,
+          "cond_acc_ci": [
+            0.541,
+            0.5998
+          ],
+          "publish": {
+            "K_result": "no_threshold",
+            "published": 0,
+            "coverage": 0.0,
+            "precision": null,
+            "precision_ci": null
+          },
+          "vs_C1v2": {
+            "acc_diff": -0.0827,
+            "acc_diff_ci_group_boot": [
+              -0.109,
+              -0.055
+            ],
+            "gained_by_cause": {
+              "후보": 0,
+              "판정": 67,
+              "기타": 0
+            },
+            "lost_by_cause": {
+              "후보": 0,
+              "판정": 170,
+              "기타": 0
+            },
+            "mcnemar": {
+              "ref_only_correct": 170,
+              "arm_only_correct": 67,
+              "p_exact": 0.0
+            }
+          }
+        },
+        "E5b-M": {
+          "n": 1246,
+          "status": {
+            "abstain": 0,
+            "error": 0,
+            "ok": 1246,
+            "parse_error": 0,
+            "timeout": 0,
+            "truncated": 0
+          },
+          "leaf_acc": 0.386,
+          "leaf_acc_ci": [
+            0.3594,
+            0.4134
+          ],
+          "hier_f1_mlperf_formula": 0.6241,
+          "cands_median": 20,
+          "recall": 0.8692,
+          "recall_ci": [
+            0.8493,
+            0.8868
+          ],
+          "cond_acc": 0.4441,
+          "cond_acc_ci": [
+            0.4148,
+            0.4739
+          ],
+          "publish": {
+            "K_result": "no_threshold",
+            "published": 0,
+            "coverage": 0.0,
+            "precision": null,
+            "precision_ci": null
+          },
+          "vs_C1v2": {
+            "acc_diff": -0.1926,
+            "acc_diff_ci_group_boot": [
+              -0.2222,
+              -0.1621
+            ],
+            "gained_by_cause": {
+              "후보": 0,
+              "판정": 62,
+              "기타": 0
+            },
+            "lost_by_cause": {
+              "후보": 0,
+              "판정": 302,
+              "기타": 0
+            },
+            "mcnemar": {
+              "ref_only_correct": 302,
+              "arm_only_correct": 62,
+              "p_exact": 0.0
+            }
+          }
+        }
+      },
+      "optional_subset": {
+        "X8a": {
+          "n": 1000,
+          "summary": {
+            "n": 1000,
+            "status": {
+              "abstain": 134,
+              "error": 0,
+              "ok": 865,
+              "parse_error": 0,
+              "timeout": 1,
+              "truncated": 0
+            },
+            "leaf_acc": 0.551,
+            "leaf_acc_ci": [
+              0.52,
+              0.5816
+            ],
+            "hier_f1_mlperf_formula": 0.6963,
+            "cands_median": 20,
+            "recall": 0.882,
+            "recall_ci": [
+              0.8605,
+              0.9005
+            ],
+            "cond_acc": 0.6247,
+            "cond_acc_ci": [
+              0.5923,
+              0.6561
+            ],
+            "publish": "해당 없음"
+          },
+          "matched_C1v2_summary": {
+            "n": 1000,
+            "status": {
+              "abstain": 98,
+              "error": 0,
+              "ok": 902,
+              "parse_error": 0,
+              "timeout": 0,
+              "truncated": 0
+            },
+            "leaf_acc": 0.587,
+            "leaf_acc_ci": [
+              0.5562,
+              0.6171
+            ],
+            "hier_f1_mlperf_formula": 0.7351,
+            "cands_median": 20,
+            "recall": 0.882,
+            "recall_ci": [
+              0.8605,
+              0.9005
+            ],
+            "cond_acc": 0.6655,
+            "cond_acc_ci": [
+              0.6337,
+              0.6959
+            ],
+            "publish": "해당 없음"
+          },
+          "vs_C1v2": {
+            "acc_diff": -0.036,
+            "acc_diff_ci_group_boot": [
+              -0.0556,
+              -0.0183
+            ],
+            "gained_by_cause": {
+              "후보": 0,
+              "판정": 15,
+              "기타": 0
+            },
+            "lost_by_cause": {
+              "후보": 0,
+              "판정": 51,
+              "기타": 0
+            },
+            "mcnemar": {
+              "ref_only_correct": 51,
+              "arm_only_correct": 15,
+              "p_exact": 0.0
+            }
+          }
+        },
+        "C1v2-repeat1": {
+          "n": 500,
+          "summary": {
+            "n": 500,
+            "status": {
+              "abstain": 47,
+              "error": 0,
+              "ok": 453,
+              "parse_error": 0,
+              "timeout": 0,
+              "truncated": 0
+            },
+            "leaf_acc": 0.594,
+            "leaf_acc_ci": [
+              0.5504,
+              0.6362
+            ],
+            "hier_f1_mlperf_formula": 0.7321,
+            "cands_median": 20,
+            "recall": 0.896,
+            "recall_ci": [
+              0.8662,
+              0.9198
+            ],
+            "cond_acc": 0.6629,
+            "cond_acc_ci": [
+              0.618,
+              0.7052
+            ],
+            "publish": "해당 없음"
+          },
+          "matched_C1v2_summary": {
+            "n": 500,
+            "status": {
+              "abstain": 46,
+              "error": 0,
+              "ok": 454,
+              "parse_error": 0,
+              "timeout": 0,
+              "truncated": 0
+            },
+            "leaf_acc": 0.592,
+            "leaf_acc_ci": [
+              0.5484,
+              0.6342
+            ],
+            "hier_f1_mlperf_formula": 0.7403,
+            "cands_median": 20,
+            "recall": 0.896,
+            "recall_ci": [
+              0.8662,
+              0.9198
+            ],
+            "cond_acc": 0.6607,
+            "cond_acc_ci": [
+              0.6157,
+              0.703
+            ],
+            "publish": "해당 없음"
+          },
+          "vs_C1v2": {
+            "acc_diff": 0.002,
+            "acc_diff_ci_group_boot": [
+              -0.0081,
+              0.0122
+            ],
+            "gained_by_cause": {
+              "후보": 0,
+              "판정": 5,
+              "기타": 0
+            },
+            "lost_by_cause": {
+              "후보": 0,
+              "판정": 4,
+              "기타": 0
+            },
+            "mcnemar": {
+              "ref_only_correct": 4,
+              "arm_only_correct": 5,
+              "p_exact": 1.0
+            }
+          }
+        },
+        "C1v2-repeat2": {
+          "n": 500,
+          "summary": {
+            "n": 500,
+            "status": {
+              "abstain": 48,
+              "error": 0,
+              "ok": 452,
+              "parse_error": 0,
+              "timeout": 0,
+              "truncated": 0
+            },
+            "leaf_acc": 0.602,
+            "leaf_acc_ci": [
+              0.5585,
+              0.644
+            ],
+            "hier_f1_mlperf_formula": 0.7394,
+            "cands_median": 20,
+            "recall": 0.896,
+            "recall_ci": [
+              0.8662,
+              0.9198
+            ],
+            "cond_acc": 0.6719,
+            "cond_acc_ci": [
+              0.6271,
+              0.7137
+            ],
+            "publish": "해당 없음"
+          },
+          "matched_C1v2_summary": {
+            "n": 500,
+            "status": {
+              "abstain": 46,
+              "error": 0,
+              "ok": 454,
+              "parse_error": 0,
+              "timeout": 0,
+              "truncated": 0
+            },
+            "leaf_acc": 0.592,
+            "leaf_acc_ci": [
+              0.5484,
+              0.6342
+            ],
+            "hier_f1_mlperf_formula": 0.7403,
+            "cands_median": 20,
+            "recall": 0.896,
+            "recall_ci": [
+              0.8662,
+              0.9198
+            ],
+            "cond_acc": 0.6607,
+            "cond_acc_ci": [
+              0.6157,
+              0.703
+            ],
+            "publish": "해당 없음"
+          },
+          "vs_C1v2": {
+            "acc_diff": 0.01,
+            "acc_diff_ci_group_boot": [
+              -0.004,
+              0.0249
+            ],
+            "gained_by_cause": {
+              "후보": 0,
+              "판정": 10,
+              "기타": 0
+            },
+            "lost_by_cause": {
+              "후보": 0,
+              "판정": 5,
+              "기타": 0
+            },
+            "mcnemar": {
+              "ref_only_correct": 5,
+              "arm_only_correct": 10,
+              "p_exact": 0.3018
+            }
+          }
+        },
+        "E3-repeat1": {
+          "n": 500,
+          "summary": {
+            "n": 500,
+            "status": {
+              "abstain": 52,
+              "error": 0,
+              "ok": 447,
+              "parse_error": 0,
+              "timeout": 1,
+              "truncated": 0
+            },
+            "leaf_acc": 0.556,
+            "leaf_acc_ci": [
+              0.5122,
+              0.599
+            ],
+            "hier_f1_mlperf_formula": 0.7032,
+            "cands_median": 20,
+            "recall": 0.896,
+            "recall_ci": [
+              0.8662,
+              0.9198
+            ],
+            "cond_acc": 0.6205,
+            "cond_acc_ci": [
+              0.5748,
+              0.6643
+            ],
+            "publish": "해당 없음"
+          },
+          "matched_C1v2_summary": {
+            "n": 500,
+            "status": {
+              "abstain": 46,
+              "error": 0,
+              "ok": 454,
+              "parse_error": 0,
+              "timeout": 0,
+              "truncated": 0
+            },
+            "leaf_acc": 0.592,
+            "leaf_acc_ci": [
+              0.5484,
+              0.6342
+            ],
+            "hier_f1_mlperf_formula": 0.7403,
+            "cands_median": 20,
+            "recall": 0.896,
+            "recall_ci": [
+              0.8662,
+              0.9198
+            ],
+            "cond_acc": 0.6607,
+            "cond_acc_ci": [
+              0.6157,
+              0.703
+            ],
+            "publish": "해당 없음"
+          },
+          "vs_C1v2": {
+            "acc_diff": -0.036,
+            "acc_diff_ci_group_boot": [
+              -0.0547,
+              -0.0164
+            ],
+            "gained_by_cause": {
+              "후보": 0,
+              "판정": 11,
+              "기타": 0
+            },
+            "lost_by_cause": {
+              "후보": 0,
+              "판정": 29,
+              "기타": 0
+            },
+            "mcnemar": {
+              "ref_only_correct": 29,
+              "arm_only_correct": 11,
+              "p_exact": 0.0064
+            }
+          }
+        },
+        "E3-repeat2": {
+          "n": 500,
+          "summary": {
+            "n": 500,
+            "status": {
+              "abstain": 57,
+              "error": 0,
+              "ok": 443,
+              "parse_error": 0,
+              "timeout": 0,
+              "truncated": 0
+            },
+            "leaf_acc": 0.552,
+            "leaf_acc_ci": [
+              0.5082,
+              0.595
+            ],
+            "hier_f1_mlperf_formula": 0.6934,
+            "cands_median": 20,
+            "recall": 0.896,
+            "recall_ci": [
+              0.8662,
+              0.9198
+            ],
+            "cond_acc": 0.6161,
+            "cond_acc_ci": [
+              0.5702,
+              0.6599
+            ],
+            "publish": "해당 없음"
+          },
+          "matched_C1v2_summary": {
+            "n": 500,
+            "status": {
+              "abstain": 46,
+              "error": 0,
+              "ok": 454,
+              "parse_error": 0,
+              "timeout": 0,
+              "truncated": 0
+            },
+            "leaf_acc": 0.592,
+            "leaf_acc_ci": [
+              0.5484,
+              0.6342
+            ],
+            "hier_f1_mlperf_formula": 0.7403,
+            "cands_median": 20,
+            "recall": 0.896,
+            "recall_ci": [
+              0.8662,
+              0.9198
+            ],
+            "cond_acc": 0.6607,
+            "cond_acc_ci": [
+              0.6157,
+              0.703
+            ],
+            "publish": "해당 없음"
+          },
+          "vs_C1v2": {
+            "acc_diff": -0.04,
+            "acc_diff_ci_group_boot": [
+              -0.0585,
+              -0.0209
+            ],
+            "gained_by_cause": {
+              "후보": 0,
+              "판정": 8,
+              "기타": 0
+            },
+            "lost_by_cause": {
+              "후보": 0,
+              "판정": 28,
+              "기타": 0
+            },
+            "mcnemar": {
+              "ref_only_correct": 28,
+              "arm_only_correct": 8,
+              "p_exact": 0.0012
+            }
+          }
+        },
+        "E2": {
+          "n": 500,
+          "summary": {
+            "n": 500,
+            "status": {
+              "abstain": 109,
+              "error": 0,
+              "ok": 218,
+              "parse_error": 173,
+              "timeout": 0,
+              "truncated": 0
+            },
+            "leaf_acc": 0.242,
+            "leaf_acc_ci": [
+              0.2065,
+              0.2814
+            ],
+            "hier_f1_mlperf_formula": 0.3175,
+            "recall": "해당 없음",
+            "cond_acc": "해당 없음",
+            "publish": "해당 없음"
+          },
+          "matched_C1v2_summary": {
+            "n": 500,
+            "status": {
+              "abstain": 46,
+              "error": 0,
+              "ok": 454,
+              "parse_error": 0,
+              "timeout": 0,
+              "truncated": 0
+            },
+            "leaf_acc": 0.592,
+            "leaf_acc_ci": [
+              0.5484,
+              0.6342
+            ],
+            "hier_f1_mlperf_formula": 0.7403,
+            "cands_median": 20,
+            "recall": 0.896,
+            "recall_ci": [
+              0.8662,
+              0.9198
+            ],
+            "cond_acc": 0.6607,
+            "cond_acc_ci": [
+              0.6157,
+              0.703
+            ],
+            "publish": "해당 없음"
+          },
+          "vs_C1v2": {
+            "acc_diff": -0.35,
+            "acc_diff_ci_group_boot": [
+              -0.4067,
+              -0.2955
+            ],
+            "gained_by_cause": {
+              "후보": 0,
+              "판정": 0,
+              "기타": 12
+            },
+            "lost_by_cause": {
+              "후보": 0,
+              "판정": 0,
+              "기타": 187
+            },
+            "mcnemar": {
+              "ref_only_correct": 187,
+              "arm_only_correct": 12,
+              "p_exact": 0.0
+            }
+          }
+        }
+      },
+      "hypotheses": {
+        "H1": {
+          "delta": 0.03531300160513644,
+          "plus": 70,
+          "minus": 26,
+          "cluster_ci_95": [
+            0.02263540824575586,
+            0.04896710022953328
+          ],
+          "p_exact_one_sided": 4.024775188594627e-06,
+          "conservative_holm_p_upper": 1.2074325565783879e-05,
+          "conservative_reject_05": true
+        },
+        "H2": {
+          "delta": 0.0008025682182985554,
+          "plus": 3,
+          "minus": 2,
+          "cluster_ci_95": [
+            -0.0024529844644317253,
+            0.004125412541254125
+          ],
+          "logical_C1_helium_calls": 1246,
+          "logical_C3_helium_fallback_calls": 482,
+          "helium_logical_call_reduction": 0.6131621187800963,
+          "noninferiority_margin": -0.01,
+          "frozen_unadjusted_pass": true
+        },
+        "H3": {
+          "delta": 0.0056179775280898875,
+          "plus": 26,
+          "minus": 19,
+          "cluster_ci_95": [
+            -0.006993006993006993,
+            0.01708706265256306
+          ],
+          "p_exact_one_sided": 0.1856490172355052,
+          "conservative_holm_p_upper": 0.3712980344710104,
+          "conservative_reject_05": false
+        }
+      }
+    },
+    "wdc": {
+      "n": 2484,
+      "groups": 2082,
+      "core": {
+        "Top1": {
+          "n": 2484,
+          "status": {
+            "abstain": 0,
+            "error": 0,
+            "ok": 2484,
+            "parse_error": 0,
+            "timeout": 0,
+            "truncated": 0
+          },
+          "leaf_acc": 0.7105,
+          "leaf_acc_ci": [
+            0.6924,
+            0.728
+          ],
+          "hier_f1_mlperf_formula": 0.8555,
+          "cands_median": 20,
+          "recall": 0.9758,
+          "recall_ci": [
+            0.969,
+            0.9812
+          ],
+          "cond_acc": 0.7281,
+          "cond_acc_ci": [
+            0.7101,
+            0.7455
+          ],
+          "publish": "해당 없음",
+          "vs_C1v2": {
+            "acc_diff": -0.2182,
+            "acc_diff_ci_group_boot": [
+              -0.2359,
+              -0.2014
+            ],
+            "gained_by_cause": {
+              "후보": 0,
+              "판정": 16,
+              "기타": 0
+            },
+            "lost_by_cause": {
+              "후보": 0,
+              "판정": 558,
+              "기타": 0
+            },
+            "mcnemar": {
+              "ref_only_correct": 558,
+              "arm_only_correct": 16,
+              "p_exact": 0.0
+            }
+          }
+        },
+        "C1v2": {
+          "n": 2484,
+          "status": {
+            "abstain": 49,
+            "error": 13,
+            "ok": 2422,
+            "parse_error": 0,
+            "timeout": 0,
+            "truncated": 0
+          },
+          "leaf_acc": 0.9287,
+          "leaf_acc_ci": [
+            0.918,
+            0.9382
+          ],
+          "hier_f1_mlperf_formula": 0.9594,
+          "cands_median": 20,
+          "recall": 0.9758,
+          "recall_ci": [
+            0.969,
+            0.9812
+          ],
+          "cond_acc": 0.9517,
+          "cond_acc_ci": [
+            0.9425,
+            0.9596
+          ],
+          "publish": "해당 없음"
+        },
+        "C3v2": {
+          "n": 2484,
+          "status": {
+            "abstain": 49,
+            "error": 13,
+            "ok": 2422,
+            "parse_error": 0,
+            "timeout": 0,
+            "truncated": 0
+          },
+          "leaf_acc": 0.9279,
+          "leaf_acc_ci": [
+            0.9171,
+            0.9375
+          ],
+          "hier_f1_mlperf_formula": 0.9589,
+          "cands_median": 20,
+          "recall": 0.9758,
+          "recall_ci": [
+            0.969,
+            0.9812
+          ],
+          "cond_acc": 0.9509,
+          "cond_acc_ci": [
+            0.9416,
+            0.9588
+          ],
+          "publish": {
+            "threshold_from_K": 0.6914126121743587,
+            "target": 0.9,
+            "published": 2302,
+            "coverage": 0.9267,
+            "precision": 0.9687,
+            "precision_ci": [
+              0.9608,
+              0.9751
+            ],
+            "met_target_point": true,
+            "pilot_lower_at_least_86": true,
+            "lower_at_least_90": true
+          },
+          "vs_C1v2": {
+            "acc_diff": -0.0008,
+            "acc_diff_ci_group_boot": [
+              -0.0029,
+              0.0008
+            ],
+            "gained_by_cause": {
+              "후보": 0,
+              "판정": 2,
+              "기타": 0
+            },
+            "lost_by_cause": {
+              "후보": 0,
+              "판정": 4,
+              "기타": 0
+            },
+            "mcnemar": {
+              "ref_only_correct": 4,
+              "arm_only_correct": 2,
+              "p_exact": 0.6875
+            }
+          }
+        },
+        "E3": {
+          "n": 2484,
+          "status": {
+            "abstain": 56,
+            "error": 13,
+            "ok": 2415,
+            "parse_error": 0,
+            "timeout": 0,
+            "truncated": 0
+          },
+          "leaf_acc": 0.9211,
+          "leaf_acc_ci": [
+            0.9098,
+            0.9311
+          ],
+          "hier_f1_mlperf_formula": 0.9533,
+          "cands_median": 20,
+          "recall": 0.9758,
+          "recall_ci": [
+            0.969,
+            0.9812
+          ],
+          "cond_acc": 0.9439,
+          "cond_acc_ci": [
+            0.934,
+            0.9524
+          ],
+          "publish": "해당 없음",
+          "vs_C1v2": {
+            "acc_diff": -0.0076,
+            "acc_diff_ci_group_boot": [
+              -0.0141,
+              -0.0016
+            ],
+            "gained_by_cause": {
+              "후보": 0,
+              "판정": 23,
+              "기타": 0
+            },
+            "lost_by_cause": {
+              "후보": 0,
+              "판정": 42,
+              "기타": 0
+            },
+            "mcnemar": {
+              "ref_only_correct": 42,
+              "arm_only_correct": 23,
+              "p_exact": 0.0248
+            }
+          }
+        },
+        "Decision": {
+          "n": 2484,
+          "status": {
+            "abstain": 60,
+            "error": 13,
+            "ok": 2411,
+            "parse_error": 0,
+            "timeout": 0,
+            "truncated": 0
+          },
+          "leaf_acc": 0.9231,
+          "leaf_acc_ci": [
+            0.912,
+            0.9329
+          ],
+          "hier_f1_mlperf_formula": 0.9543,
+          "cands_median": 20,
+          "recall": 0.9758,
+          "recall_ci": [
+            0.969,
+            0.9812
+          ],
+          "cond_acc": 0.946,
+          "cond_acc_ci": [
+            0.9362,
+            0.9543
+          ],
+          "publish": "해당 없음",
+          "vs_C1v2": {
+            "acc_diff": -0.0056,
+            "acc_diff_ci_group_boot": [
+              -0.0098,
+              -0.0016
+            ],
+            "gained_by_cause": {
+              "후보": 0,
+              "판정": 7,
+              "기타": 0
+            },
+            "lost_by_cause": {
+              "후보": 0,
+              "판정": 21,
+              "기타": 0
+            },
+            "mcnemar": {
+              "ref_only_correct": 21,
+              "arm_only_correct": 7,
+              "p_exact": 0.0125
+            }
+          }
+        }
+      },
+      "exploratory_local": {},
+      "optional_subset": {},
+      "hypotheses": {
+        "H1": {
+          "delta": 0.007648953301127214,
+          "plus": 42,
+          "minus": 23,
+          "cluster_ci_95": [
+            0.0015923566878980893,
+            0.014067524115755627
+          ],
+          "p_exact_one_sided": 0.012405987285776082,
+          "conservative_holm_p_upper": 0.024811974571552164,
+          "conservative_reject_05": true
+        },
+        "H2": {
+          "delta": -0.0008051529790660225,
+          "plus": 2,
+          "minus": 4,
+          "cluster_ci_95": [
+            -0.0028513238289205704,
+            0.0008220304151253596
+          ],
+          "logical_C1_helium_calls": 2484,
+          "logical_C3_helium_fallback_calls": 158,
+          "helium_logical_call_reduction": 0.9363929146537843,
+          "noninferiority_margin": -0.01,
+          "frozen_unadjusted_pass": true
+        }
+      }
+    }
+  }
+}
