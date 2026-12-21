@@ -81,6 +81,7 @@
 | [decision_eval.py](decision_eval.py) | Gemini Decision 2 요청 생성과 응답 채점 |
 | `followup_*.py` | 사후 실험 통계, 처리량 측정, 확정 규칙 채점 |
 | [verify_results.py](verify_results.py) | 보고서 수치 검산 |
+| [posthoc_forced_assignment.py](posthoc_forced_assignment.py), [.json](posthoc_forced_assignment.json) | 보류 상품까지 모든 상품에 말단을 배정한 사후 분석 (원래 수치를 먼저 재현한 뒤 계산, API 호출 없음) |
 | [../src/catalogue_demo.py](../src/catalogue_demo.py) | 초기 라우팅 프로토타입 (외부 의존성 없음) |
 
 ## 검산하는 법
