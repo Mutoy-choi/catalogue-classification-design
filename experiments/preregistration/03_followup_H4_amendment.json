@@ -1,0 +1,21 @@
+{
+  "stage": "pre_N_gold_method_amendment",
+  "owner_authorized": "2026-12-21 15:42 KST",
+  "basis": "Set after inspecting only the K2 reference mapping rate (717 mapped, 283 unmapped), before opening any N reference labels. No N correctness or scores were used to choose the rule.",
+  "supersedes": "The full-roster conservative evaluation_policy in 03_followup_H4.json; calls and frozen cohort remain unchanged.",
+  "frozen_taxonomy": {
+    "version": "v2026-05",
+    "leaves": 11942,
+    "immutable_source_sha256": "836d16400560fcb0e020c99f63cef1e391ce565ee39bd82c873c2162aaab9e8b",
+    "mapping": "Resolve a unique leaf ID or uniquely normalized full path against the pinned leaf table, with NFKC/casefold/word join. Internal, unknown, ambiguous, or empty references are unmapped. No reference eligibility uses model predictions, candidate lists or scores."
+  },
+  "analysis_population": "Only rows whose dataset reference maps to an exact frozen leaf enter K2 calibration, P0/P1 publication precision and coverage, H4a/H4b, H1/H2 reproduction, ECE, and descriptive metrics. The fixed 1000 K2 and 2000 N call rosters are not reselected or replaced. Report excluded unmapped counts and percents separately.",
+  "comparison": "After threshold commit is verified and N references are opened, aggregate top-level category distribution of N against the complete frozen Shopify official train split. Compute top-level shares among mapped leaves in each group and show unmapped counts and proportions separately. Do not use distribution to alter cohorts or thresholds.",
+  "unchanged": [
+    "K2 and N separation",
+    "T4 blind inputs and call protocol",
+    "K2 thresholds must be committed and remotely verified before opening N references",
+    "original F results and frozen scorer",
+    "$95 cumulative limit"
+  ]
+}

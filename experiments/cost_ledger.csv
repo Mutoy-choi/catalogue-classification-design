@@ -45,3 +45,4 @@ followup,T3 online replay,gemini-embedding-2,1461,150051,0,0,0.030573,"487 each 
 followup,T3 online replay,gemini-helium,552,553395,79067,2134,1.439234,"487 each at concurrency 4/16/32; list-price estimates, per-request rounded; no holds"
 followup,T6 WDC Flat,gemini-helium,982,6246577,85717,4462,10.04620800,new provider calls only; list-price estimate; held USD 0.00000000, not billed
 followup,T8 structured tree,gemini-helium,713,476779,1927,15478,0.84570600,new provider calls only; list-price estimate; held USD 0.01290200, not billed
+followup,T7 embedded image,gemini-helium,346,730898,63001,1368,1.579114500,list-price estimate with image tokens included in prompt; held USD 0.014733000
