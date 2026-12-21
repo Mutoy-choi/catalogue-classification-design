@@ -34,8 +34,8 @@
 | Top1 | 임베딩 검색 1위를 그대로 사용 |
 | E3 | Helium 판정, 예시 없음 |
 | C1v2 | Helium 판정 + 비슷한 학습 상품 5개 |
-| C3v2 | Decision 2가 먼저 판정하고, 점수가 0.65 미만이면 C1v2로 넘김 (제안 구성) |
-| Decision | Decision 2 단독 |
+| C3v2 | Gemini Decision 2가 먼저 판정하고, 점수가 0.65 미만이면 C1v2로 넘김 (제안 구성) |
+| Decision | Gemini Decision 2 단독 |
 | E4-N, E4-X | Helium의 카테고리 추측으로 후보 20개 교체 / 기본 10개 + 추측 10개 |
 | E5b-Q, E5b-M | 로컬 재정렬기 Qwen3-Reranker-4B, mxbai-rerank-large-v2 |
 | K, F | 기준값을 정하는 보정 표본, 한 번만 여는 평가 표본 |
@@ -78,7 +78,7 @@
 |---|---|
 | [pipeline_baselines.py](pipeline_baselines.py) | 비교군 실행 (Gemini API) |
 | [report_table.py](report_table.py) | 채점기: 분해 지표, 부트스트랩, McNemar, Wilson |
-| [decision_eval.py](decision_eval.py) | Decision 2 요청 생성과 응답 채점 |
+| [decision_eval.py](decision_eval.py) | Gemini Decision 2 요청 생성과 응답 채점 |
 | `followup_*.py` | 사후 실험 통계, 처리량 측정, 확정 규칙 채점 |
 | [verify_results.py](verify_results.py) | 보고서 수치 검산 |
 | [../src/catalogue_demo.py](../src/catalogue_demo.py) | 초기 라우팅 프로토타입 (외부 의존성 없음) |

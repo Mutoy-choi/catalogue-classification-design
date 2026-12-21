@@ -19,14 +19,14 @@
 | Z. Cheng et al. (2024). *E-Commerce Product Categorization with LLM-based Dual-Expert Classification Paradigm*. EMNLP 워크숍 (Amazon). [ACL Anthology](https://aclanthology.org/2024.customnlp4u-1.22/) | 검색 모델이 후보를 추리고 LLM이 그중에서 고르는 상품 분류 | 자동 후보 검색 + LLM 판정 구조의 실증 근거 | 같은 구조를 비교군 E3로 구현 (아래 2절) |
 | P. Viola, M. Jones (2001). *Rapid Object Detection using a Boosted Cascade of Simple Features*. CVPR. [PDF](https://www.cs.columbia.edu/~jebara/6772/papers/violaJones_CVPR2001.pdf) | 싼 분류기가 쉬운 사례를 먼저 처리하고, 어려운 사례에만 비싼 연산을 씀 | 싼 판정 모델이 먼저 보고 점수가 낮을 때만 Helium으로 넘기는 캐스케이드 | 정확도 차이 +0.08%p (−0.25\~+0.41), Helium 호출 −61% (가설 H2) |
 | L. Wang, J. Lin, D. Metzler (2011). *A Cascade Ranking Model for Efficient Ranked Retrieval*. SIGIR. [doi](https://doi.org/10.1145/2009916.2009934) | 단계별로 후보를 줄이며 비용과 품질을 함께 관리 | 검색 → 1차 판정 → 2차 판정의 단계 구성 | 위와 같음 |
-| C. Lyu et al. (2026). *The Differential Reasoning Router: Operationalizing Cost-Aware LLM Annotation in E-commerce*. [arXiv:2608.30224](https://arxiv.org/abs/2608.30224) | 직접 판정 모델과 추론 모델의 성공 가능성을 각각 추정해, 추론이 실제로 도움 될 때만 추론을 쓰고 양쪽 다 어렵거나 규칙이 충돌하면 사람에게 보냄 | 난이도에 따라 연산과 검수를 배분하는 원리. 우리 방식은 Decision 2 점수 하나로 넘기는 더 단순한 구조 | 검증하지 않음. DRR 자체는 구현하지 않음 |
+| C. Lyu et al. (2026). *The Differential Reasoning Router: Operationalizing Cost-Aware LLM Annotation in E-commerce*. [arXiv:2608.30224](https://arxiv.org/abs/2608.30224) | 직접 판정 모델과 추론 모델의 성공 가능성을 각각 추정해, 추론이 실제로 도움 될 때만 추론을 쓰고 양쪽 다 어렵거나 규칙이 충돌하면 사람에게 보냄 | 난이도에 따라 연산과 검수를 배분하는 원리. 우리 방식은 Gemini Decision 2 점수 하나로 넘기는 더 단순한 구조 | 검증하지 않음. DRR 자체는 구현하지 않음 |
 
 ### 선택적 확정과 점수 보정
 
 | 자료 | 핵심 내용 | 참고한 점 | 우리가 검증한 것 |
 |---|---|---|---|
 | Y. Geifman, R. El-Yaniv (2017). *Selective Classification for Deep Neural Networks*. NeurIPS. [arXiv:1705.08500](https://arxiv.org/abs/1705.08500) | 신뢰도가 낮은 예측을 보류하면 나머지의 정확도를 보장할 수 있음. 확정률(coverage)과 오답률(risk)의 균형 | 점수가 높은 상품만 자동 확정하고, 확정률과 정밀도를 함께 보고 | Shopify 확정률 23.11%, 정밀도 92.01% (하한 88.30%, 목표 90% 미달) |
-| C. Guo et al. (2017). *On Calibration of Modern Neural Networks*. ICML. [arXiv:1706.04599](https://arxiv.org/abs/1706.04599) | 모델의 신뢰도 점수는 실제 정답 확률과 어긋날 수 있음 (보정 오차, ECE) | 점수를 확률로 읽지 않고 정답을 아는 보정 표본에서 임계값을 정함 | Decision 2의 ECE: Shopify 12.91%, WDC 1.05% |
+| C. Guo et al. (2017). *On Calibration of Modern Neural Networks*. ICML. [arXiv:1706.04599](https://arxiv.org/abs/1706.04599) | 모델의 신뢰도 점수는 실제 정답 확률과 어긋날 수 있음 (보정 오차, ECE) | 점수를 확률로 읽지 않고 정답을 아는 보정 표본에서 임계값을 정함 | Gemini Decision 2의 ECE: Shopify 12.91%, WDC 1.05% |
 | S. Goren, I. Galil, R. El-Yaniv (2024). *Hierarchical Selective Classification*. NeurIPS. [arXiv:2405.11533](https://arxiv.org/abs/2405.11533) | 말단이 불확실하면 상위 카테고리까지만 확정 | 미확정 상품을 상위 카테고리로 공개하는 방안 | 미확정 상품의 1·2단계 정확도가 72\~76%라 근거가 부족해 채택하지 않음 |
 
 ### few-shot 예시와 순서 효과
@@ -34,7 +34,7 @@
 | 자료 | 핵심 내용 | 참고한 점 | 우리가 검증한 것 |
 |---|---|---|---|
 | J. Liu et al. (2022). *What Makes Good In-Context Examples for GPT-3?* DeeLIO, ACL. [ACL Anthology](https://aclanthology.org/2022.deelio-1.10/) | 질의와 의미가 가까운 예시를 골라 주면 in-context 학습 성능이 오름 | 임베딩이 가까운 학습 상품 5개와 카테고리를 판정 프롬프트에 넣음 | **채택.** Shopify +3.53%p, WDC +0.76%p (가설 H1) |
-| R. Tang et al. (2024). *Found in the Middle: Permutation Self-Consistency Improves Listwise Ranking in LLMs*. NAACL. [ACL Anthology](https://aclanthology.org/2024.naacl-long.129/) | 후보 순서를 바꿔 여러 번 물은 뒤 모으면 순서 편향이 줄어듦 | 후보 순서를 바꾼 다수결 판정. 순서를 바꾼 Decision 2 답의 합의를 확정 신호로 쓰는 규칙(P2) | 다수결은 탐색 200건에서 개선 미확인. P2는 사전등록 후 실행하지 못함 |
+| R. Tang et al. (2024). *Found in the Middle: Permutation Self-Consistency Improves Listwise Ranking in LLMs*. NAACL. [ACL Anthology](https://aclanthology.org/2024.naacl-long.129/) | 후보 순서를 바꿔 여러 번 물은 뒤 모으면 순서 편향이 줄어듦 | 후보 순서를 바꾼 다수결 판정. 순서를 바꾼 Gemini Decision 2 답의 합의를 확정 신호로 쓰는 규칙(P2) | 다수결은 탐색 200건에서 개선 미확인. P2는 사전등록 후 실행하지 못함 |
 
 ### 계층 분류
 
