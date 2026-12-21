@@ -1,0 +1,72 @@
+{
+  "scope": "post_hoc_no_f_change",
+  "start": "c7c80abf7616df528bbb431f0bb440fc2ac6b93f",
+  "t1_logo": {
+    "status": "awaiting_narrow_authorization",
+    "cost_usd": 0
+  },
+  "t2_failures": {
+    "status": "complete",
+    "cost_usd": 0,
+    "wdc": {
+      "hosted_arms_with_same_errors": 4,
+      "unique_rows_pre_send_title_screen": 13,
+      "rows_with_description_screen_also": 6,
+      "example_screen": 0,
+      "title_char_min": 39,
+      "title_char_max": 103,
+      "description_char_min": 0,
+      "description_char_max": 1576,
+      "affected_attempts": 0,
+      "model_safety": 0,
+      "network": 0,
+      "retried": 0
+    },
+    "shopify_tree": {
+      "products": 500,
+      "step_responses": 1867,
+      "product_ok": 218,
+      "product_abstain": 109,
+      "product_parse_error": 173,
+      "fenced_valid_choice": 173,
+      "truncated": 0,
+      "empty": 0,
+      "not_an_allowed_option": 0,
+      "offline_recovery_terminal_choices": 28,
+      "offline_recovery_abstain": 14,
+      "additional_unissued_steps_required": 131,
+      "full_accuracy_recomputed": false
+    }
+  },
+  "t3_throughput": {
+    "status": "preflight_only",
+    "cost_usd": 0,
+    "official_batch_support": true,
+    "approved_batch_output_confirmed": false,
+    "source_whole_group_count": 15,
+    "exact_500_whole_groups": false,
+    "nearest_whole_group_rows": 487
+  },
+  "t4_h4": {
+    "status": "preflight_only",
+    "cost_usd": 0
+  },
+  "t5_label_audit": {
+    "status": "awaiting_author",
+    "cost_usd": 0
+  },
+  "t6_wdc_flat": {
+    "status": "awaiting_permission",
+    "cost_usd": 0
+  },
+  "t7_image": {
+    "status": "awaiting_permission",
+    "cost_usd": 0
+  },
+  "t8_tree": {
+    "status": "format_failure_confirmed_no_live_run",
+    "cost_usd": 0
+  },
+  "added_metered_usd": 0,
+  "added_held_usd": 0
+}
