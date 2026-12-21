@@ -102,7 +102,8 @@
 
 - **확정 기준:** Shopify는 Decision 2 점수 0.9505 이상, WDC는 0.6914 이상입니다.
 - **90% 정밀도:** WDC는 하한이 90%를 넘어 검증됐습니다. Shopify는 점추정 92.01%지만 하한이 88.30%라 검증하지 못했습니다.
-- **점수 보정:** Shopify에서 Decision 2 점수의 보정 오차(ECE)는 12.91%였고, WDC는 1.05%였습니다. 점수가 실제 정답률보다 높게 나오는 쪽이라, Shopify에서 확정률이 낮은 이유 중 하나입니다.
+- **점수 보정:** Shopify에서 Decision 2 점수의 보정 오차(ECE)는 12.91%였고, WDC는 1.05%였습니다. 점수를 그대로 정답 확률로 읽으면 안 되므로, 자동 확정 기준은 보정 표본에서 정해야 합니다.
+- **하한 미달 원인:** K에서 기준값을 정할 때 정밀도 점추정 90%를 목표로 했고, 확정 건수(288건)가 적어 구간이 넓었습니다.
 - **미확정 상품을 상위 카테고리로 공개하는 방안:** 미확정 상품의 1·2단계 정확도도 72~76%라 근거가 되지 못합니다. 이 방안은 따로 기준을 세워 검증하기 전까지 쓰지 않습니다.
 
 ### 3.4 탐색 비교 (확증 결과와 구분)
@@ -220,7 +221,7 @@ flowchart TD
 |---|---|---|---|
 | 0. 기준 | 한국어 상품 표본을 카테고리 빈도와 출처로 층화해 뽑고, 본품·부속품·묶음 분류 규칙을 정합니다 | 검수자 간 일치도, 라벨 오류율 | 기준 합의 |
 | 1. 파일럿 | 이 구조를 한국어 표본에 재현합니다. 보정 표본에서 자동 확정 기준을 정하고, 별도 표본에서 확인합니다. 검수 시간과 단일 경로 처리량을 잽니다 | 말단 정확도, 확정률과 하한, 건당 토큰, 검수 초/건, 초당 처리량 | 하한 90% 이상, 예산표 재계산 결과 1억 원 이내 |
-| 2. 점수 보정 | Decision 2 점수를 보정 표본으로 다시 맞춥니다. Shopify ECE가 12.91%였습니다 | 같은 정밀도에서 확정률 | 확정률 증가, 하한 유지 |
+| 2. 확정 신호 추가 | Decision 2와 Helium이 같은 답을 내면 확정하는 합의 규칙을 새 표본에서 검증합니다. 점수를 단조 보정하면 상품 순서가 그대로라 확정률은 늘지 않습니다 | 같은 정밀도 하한에서 확정률 | 확정률 증가, 하한 90% 유지 |
 | 3. 미확정 처리 | 미확정 상품에 상세 이미지 OCR과 대표 이미지를 더하는 재처리를 비교합니다 | 재처리 후 확정률, 건당 비용 | 검수 물량 감소 |
 | 4. 1차 판정 교체 | 검수 라벨과 두 모델의 합의 라벨로 작은 판정기를 학습하고, 같은 정밀도에서 Decision 2보다 많이 확정하는지 봅니다 | 같은 정밀도에서 확정률 | Decision 2 이상 |
 | 5. 전수 처리 | 5만 건 부하 시험 후 500만 건을 처리하고 독립 표본으로 감사합니다 | 누락·중복 0건, 처리 일수, 비용 | 감사 정확도가 파일럿과 같음 |
@@ -262,6 +263,7 @@ flowchart TD
 | [experiments/REVIEW_GUIDE.md](experiments/REVIEW_GUIDE.md) | 최종 평가 검토 안내 (보고서, 집계, 원장, 사전 고정 기록 링크) |
 | [experiments/RESULTS.md](experiments/RESULTS.md) | 최종 평가 보고서 ([PDF](experiments/KEYRING_F_REPORT.ko.pdf), [Word](experiments/KEYRING_F_REPORT.ko.docx)) |
 | [experiments/paper_plan.md](experiments/paper_plan.md), [GOAL.md](experiments/GOAL.md) | 최종 평가 계획과 실행 지시 |
+| [experiments/FOLLOWUP_PLAN.md](experiments/FOLLOWUP_PLAN.md) | 최종 평가 이후 사후 실험 지시 (처리량, 확정 규칙, 민감도 분석 등) |
 | [experiments/preregistration/](experiments/preregistration/), [prompts/](experiments/prompts/) | 사전 고정 기록과 프롬프트 원문 |
 | [experiments/f_aggregate_review.json](experiments/f_aggregate_review.json), [cost_ledger.csv](experiments/cost_ledger.csv) | 검산용 집계와 비용 원장 |
 | [experiments/README.md](experiments/README.md) | 탐색 실험의 조건, 분모, 비용 |
