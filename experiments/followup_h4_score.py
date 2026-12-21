@@ -17,7 +17,11 @@ def published(x,t0,t1=None):
     return decision_valid(x) and ((t0 is not None and x['score']>=t0)
       or (t1 is not None and x['score']>=t1 and matches(x)))
 
+def mapped(rows):
+    return [x for x in rows if isinstance(x.get('gold'), str) and bool(x['gold'])]
+
 def calibrate(rows):
+    rows=mapped(rows)
     candidates=[(x['idx'],x['score'],x['decision']==x['gold']) for x in rows if decision_valid(x)]
     t0=calibrated_threshold(candidates,minimum=100,target=.90)
     fixed=[(x['idx'],x['decision']==x['gold']) for x in rows if published(x,t0)]
@@ -56,6 +60,9 @@ def ece(rows):
     return dict(n=n,bins=b,ece=sum(abs(x[1]-x[2]) for x in b)/n if n else None)
 
 def scores(n,thresholds,k):
+    total_n=len(n); total_k=len(k)
+    n=mapped(n); k=mapped(k)
+    if not n: raise ValueError('no N references map to the frozen taxonomy')
     t0=thresholds['t0'];t1=thresholds['t1']
     a=pol(n,t0);b=pol(n,t0,t1)
     h4b=paired(n,lambda x:published(x,t0),lambda x:published(x,t0,t1))
@@ -87,7 +94,8 @@ def scores(n,thresholds,k):
         a=p.split(' > ');b=g.split(' > ')
         return len(a)>=d and len(b)>=d and a[:d]==b[:d]
     hierarchy=[sum(parent(routed(x),x['gold'],d) for x in leftovers) for d in (1,2)]
-    return dict(rows=len(n),groups=len({x['group'] for x in n}),p0=a,p1=b,
+    return dict(rows=len(n), N_total=total_n, N_unmapped=total_n-len(n),
+      K2_total=total_k, K2_unmapped=total_k-len(k),groups=len({x['group'] for x in n}),p0=a,p1=b,
       h4a=bool(b['wilson95'] and b['wilson95'][0]>=.90),h4b=h4b,h4b_pass=h4b['ci95'][0]>0,
       accuracy_correct_counts=ok,h1_descriptive=p1,h2_descriptive=p2,h2_helium_avoided=avoid,
       marginal_p1_selected=len(added),marginal_p1_correct=sum(x['decision']==x['gold'] for x in added),
