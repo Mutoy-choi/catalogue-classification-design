@@ -733,16 +733,68 @@
     "cost_usd": 0
   },
   "t6_wdc_flat": {
-    "status": "flat_0_and_5_running_leakage_unmeasured",
+    "status": "complete",
     "rows": 500,
     "whole_groups": 411,
     "prior_outputs_potentially_reusable": 6,
     "exact_gtin_metadata_only": 291,
     "leakage_pool_ready": false,
-    "cost_usd": 0,
+    "cost_usd": 10.046208,
     "prior_results_reused": 6,
     "planned_new_requests": 982,
-    "privacy_skipped_arm_slots": 12
+    "privacy_skipped_arm_slots": 12,
+    "transport_stop_http": null,
+    "partial_completed_statuses": {},
+    "requests": 982,
+    "successful_http": 982,
+    "input_tokens": 6246577,
+    "reasoning_tokens": 85717,
+    "visible_tokens": 4462,
+    "metered_usd": 10.046208,
+    "held_usd": 0.0,
+    "result": {
+      "status": "paired_posthoc_500",
+      "rows": 500,
+      "groups": 411,
+      "comparisons": {
+        "Flat-0": {
+          "baseline_correct": 460,
+          "alternative_correct": 459,
+          "fixes": 9,
+          "regressions": 10,
+          "n": 500,
+          "groups": 411,
+          "paired_delta": -0.002,
+          "group_bootstrap95": [
+            -0.018789144050104383,
+            0.01568627450980392
+          ],
+          "statuses": {
+            "ok": 493,
+            "error": 6,
+            "abstain": 1
+          }
+        },
+        "Flat-5": {
+          "baseline_correct": 460,
+          "alternative_correct": 465,
+          "fixes": 7,
+          "regressions": 2,
+          "n": 500,
+          "groups": 411,
+          "paired_delta": 0.01,
+          "group_bootstrap95": [
+            -0.0019646365422396855,
+            0.02268041237113402
+          ],
+          "statuses": {
+            "ok": 493,
+            "error": 6,
+            "abstain": 1
+          }
+        }
+      }
+    }
   },
   "t7_image": {
     "status": "approved_no_eligible_public_url_image",
@@ -753,13 +805,28 @@
     "cost_usd": 0
   },
   "t8_tree": {
-    "status": "mock_passed_live_pending_amended_cap",
-    "cost_usd": 0,
+    "status": "stopped_unscored",
+    "cost_usd": 0.845706,
     "original_requests": 1867,
     "next_step_lower_projection_requests": 1998,
     "projected_at_old_mean_usd": 1.911121,
-    "old_stop_usd": 1.95
+    "old_stop_usd": 1.95,
+    "transport_stop_http": 429,
+    "partial_completed_statuses": {
+      "abstain": 54,
+      "ok": 117
+    },
+    "requests": 714,
+    "successful_http": 713,
+    "input_tokens": 476779,
+    "reasoning_tokens": 1927,
+    "visible_tokens": 15478,
+    "metered_usd": 0.845706,
+    "held_usd": 0.012902,
+    "result": null
   },
-  "added_metered_usd": 1.600955,
-  "added_held_usd": 0
+  "added_metered_usd": 12.492868999999999,
+  "added_held_usd": 0.012902,
+  "total_known_plus_held_usd": 46.973690299999994,
+  "t9_report": "complete_with_explicit_unmeasured_items"
 }
