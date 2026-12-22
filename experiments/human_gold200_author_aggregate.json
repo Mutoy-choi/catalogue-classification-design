@@ -479,7 +479,7 @@
   },
   "source_review": "Author AI-assisted review (ranked display, Korean AI suggestions, images and web lookup); not independent blinded gold. Second annotator and Claude audit pending.",
   "image_web_rescue": {
-    "status": "planned_separate_post_hoc_experiment",
+    "status": "completed",
     "n": 57,
     "input_sha256": "970d7879f360f46d0a64c6c45c2c0cb5ca41fcaa6d145fb516d026442706d672",
     "paid_api_calls": 0,
@@ -487,6 +487,100 @@
       "original screened title + description[:520] + same five examples + original ordered Top20 + dataset representative image",
       "for unresolved only, public title/model web search, source evidence and optional full taxonomy suggestion; separate results; no forced label"
     ],
-    "constraints": "No seller labels, human decisions, source mapping or other model answers are read by the independent session. No additional paid API. Results remain local until verified; not a primary comparison."
+    "constraints": "No seller labels, human decisions, source mapping or other model answers are read by the independent session. No additional paid API. Results remain local until verified; not a primary comparison.",
+    "result": {
+      "n": 57,
+      "all_n": 200,
+      "original": {
+        "answers": 143,
+        "strict": 131,
+        "acceptable": 138,
+        "abstain": 57
+      },
+      "image_review_recorded": 57,
+      "stages": {
+        "image": {
+          "answer": 181,
+          "strict": 161,
+          "acceptable": 170,
+          "incorrect_answer": 11,
+          "abstain": 19,
+          "weighted_strict": 0.8044969366162698,
+          "weighted_acceptable": 0.8495408117647557
+        },
+        "image_then_web": {
+          "answer": 181,
+          "strict": 161,
+          "acceptable": 170,
+          "incorrect_answer": 11,
+          "abstain": 19,
+          "weighted_strict": 0.8044969366162698,
+          "weighted_acceptable": 0.8495408117647557
+        }
+      },
+      "web": {
+        "attempted": 19,
+        "exact_match_reported": 11,
+        "has_urls": 18,
+        "suggested_category": 19,
+        "web_answer": 0
+      },
+      "original_abstention_code_breakdown": {
+        "no_candidate": {
+          "n": 16,
+          "image_answer": 3,
+          "image_correct_acceptable": 1,
+          "final_answer": 3,
+          "final_correct_acceptable": 1
+        },
+        "insufficient": {
+          "n": 41,
+          "image_answer": 35,
+          "image_correct_acceptable": 31,
+          "final_answer": 35,
+          "final_correct_acceptable": 31
+        }
+      },
+      "remaining": {
+        "final_no_candidate": 19,
+        "author_accepts_in_top20": 3,
+        "author_marked_no_leaf": 15
+      },
+      "paired_acceptable_delta": 0.16,
+      "paired_group_bootstrap_95": [
+        0.11428571428571428,
+        0.20207253886010362
+      ],
+      "paid_api_calls": 0,
+      "status": "completed",
+      "limitations": "Separate shared chat, additional image evidence, and potential public web evidence; no isolated model or image effect. Author AI-assisted review, not independent blind gold. Web exact-match and visual observation are assistant-recorded, not independently adjudicated. Web searches scoped to image-stage unresolved items; no new category ID assignment."
+    },
+    "cost_scenario": {
+      "population": 5000000,
+      "image_n": 500000,
+      "web_n_cap": 50000,
+      "helium_standard_input_per_million": 1.5,
+      "helium_standard_output_per_million": 7.5,
+      "image_input_tokens": 3120,
+      "output_tokens": 200,
+      "web_text_input_tokens": 2000,
+      "grounding_per_query_usd": 0.014,
+      "image_usd": 3090,
+      "web_usd_range": [
+        925,
+        1625
+      ],
+      "total_usd_range": [
+        4015,
+        4715
+      ],
+      "exchange_rate_assumption_krw_per_usd": 1450,
+      "total_krw_range": [
+        5821750,
+        6836750
+      ],
+      "status": "scenario_not_measured",
+      "source": "https://cloud.google.com/model-garden/pricing"
+    }
   }
 }
