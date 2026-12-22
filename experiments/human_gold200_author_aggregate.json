@@ -1,0 +1,492 @@
+{
+  "scope": "Post-hoc author AI-assisted review; ranked choices, AI recommendation, images and web research available. Not independent blinded gold, not official F. No revised F scores.",
+  "source": "gold200_author_ranked_ko_review_completed.xlsx (user-submitted, parsed worksheet)",
+  "roster": {
+    "n": 200,
+    "strata": [
+      116,
+      58,
+      26
+    ],
+    "population": [
+      721,
+      362,
+      163
+    ],
+    "groups": 19,
+    "t5_seen": 9
+  },
+  "labels": {
+    "mapped_primary": 181,
+    "author_marked_no_leaf": 19,
+    "unclear": 0,
+    "numbered_primary": 178,
+    "direct_only": 22,
+    "direct_plus_number": 1,
+    "high_confidence": 187,
+    "medium_confidence": 13
+  },
+  "rule": "Strict uses numbered best if present, else exact valid direct entry; acceptable additionally includes selected alternatives and valid direct entry even when best is numbered. Invalid/no-leaf direct entries are misses, with mapped-only sensitivity; R172 direct preferred sensitivity and R152 contradictory alternate exclusion do not change C1v2, C3v2 or Astra metrics.",
+  "primary": "Astra minus C1v2, paired acceptable full sample, all abstentions wrong",
+  "group_bootstrap": {
+    "seed": 20261222,
+    "draws": 2000,
+    "ci": {
+      "all": [
+        [
+          -0.1650485436893204,
+          -0.06735751295336788
+        ],
+        [
+          -0.16504190651385345,
+          -0.06708029189030623
+        ]
+      ],
+      "mapped": [
+        [
+          -0.1837837837837838,
+          -0.07386363636363637
+        ],
+        [
+          -0.18377248381948322,
+          -0.07357532952868641
+        ]
+      ],
+      "unseen": [
+        [
+          -0.14948453608247422,
+          -0.06666666666666667
+        ],
+        [
+          -0.1494412994027286,
+          -0.06645979384682593
+        ]
+      ],
+      "both": [
+        [
+          -0.006666666666666667,
+          0.07042253521126761
+        ],
+        [
+          -0.006684265061079496,
+          0.07055824474982499
+        ]
+      ],
+      "forced": [
+        [
+          -0.044642857142857144,
+          0.037209302325581395
+        ],
+        [
+          -0.04470378597987622,
+          0.03730335743584285
+        ]
+      ]
+    }
+  },
+  "results": {
+    "all": {
+      "scores": {
+        "seller": {
+          "strict": 121,
+          "acceptable": 124,
+          "n": 200,
+          "weighted_strict": 0.603908102745762,
+          "weighted_acceptable": 0.6189147446896376,
+          "answer": 200
+        },
+        "Top1": {
+          "strict": 128,
+          "acceptable": 136,
+          "n": 200,
+          "weighted_strict": 0.6393999259167793,
+          "weighted_acceptable": 0.6794330717713123,
+          "answer": 200
+        },
+        "Decision": {
+          "strict": 142,
+          "acceptable": 145,
+          "n": 200,
+          "weighted_strict": 0.7094878678082859,
+          "weighted_acceptable": 0.7244737536775503,
+          "answer": 161
+        },
+        "C1v2": {
+          "strict": 156,
+          "acceptable": 161,
+          "n": 200,
+          "weighted_strict": 0.7794289205563901,
+          "weighted_acceptable": 0.8044761805416588,
+          "answer": 176
+        },
+        "C3v2": {
+          "strict": 157,
+          "acceptable": 162,
+          "n": 200,
+          "weighted_strict": 0.784438053229219,
+          "weighted_acceptable": 0.8094853132144876,
+          "answer": 176
+        },
+        "Astra": {
+          "strict": 131,
+          "acceptable": 138,
+          "n": 200,
+          "weighted_strict": 0.6546141286067667,
+          "weighted_acceptable": 0.6896381417884708,
+          "answer": 143
+        }
+      },
+      "comparison": {
+        "fix": 7,
+        "regression": 30,
+        "delta": -0.115
+      }
+    },
+    "mapped": {
+      "scores": {
+        "seller": {
+          "strict": 121,
+          "acceptable": 124,
+          "n": 181,
+          "weighted_strict": 0.667500411774394,
+          "weighted_acceptable": 0.6840872726417084,
+          "answer": 181
+        },
+        "Top1": {
+          "strict": 128,
+          "acceptable": 136,
+          "n": 181,
+          "weighted_strict": 0.7067295701075312,
+          "weighted_acceptable": 0.7509782583119597,
+          "answer": 181
+        },
+        "Decision": {
+          "strict": 142,
+          "acceptable": 145,
+          "n": 181,
+          "weighted_strict": 0.7841978634791402,
+          "weighted_acceptable": 0.800761782630179,
+          "answer": 158
+        },
+        "C1v2": {
+          "strict": 156,
+          "acceptable": 161,
+          "n": 181,
+          "weighted_strict": 0.8615038000894133,
+          "weighted_acceptable": 0.889188569142803,
+          "answer": 171
+        },
+        "C3v2": {
+          "strict": 157,
+          "acceptable": 162,
+          "n": 181,
+          "weighted_strict": 0.8670404009506101,
+          "weighted_acceptable": 0.8947251700039996,
+          "answer": 171
+        },
+        "Astra": {
+          "strict": 131,
+          "acceptable": 138,
+          "n": 181,
+          "weighted_strict": 0.7235458481376027,
+          "weighted_acceptable": 0.7622579354808344,
+          "answer": 141
+        }
+      },
+      "comparison": {
+        "fix": 7,
+        "regression": 30,
+        "delta": -0.1270718232044199
+      }
+    },
+    "unseen": {
+      "scores": {
+        "seller": {
+          "strict": 119,
+          "acceptable": 121,
+          "n": 191,
+          "weighted_strict": 0.6219568202896478,
+          "weighted_acceptable": 0.6324268076264531,
+          "answer": 191
+        },
+        "Top1": {
+          "strict": 124,
+          "acceptable": 131,
+          "n": 191,
+          "weighted_strict": 0.6485874295498318,
+          "weighted_acceptable": 0.6852666628023111,
+          "answer": 191
+        },
+        "Decision": {
+          "strict": 138,
+          "acceptable": 141,
+          "n": 191,
+          "weighted_strict": 0.7219876979738886,
+          "weighted_acceptable": 0.737681810480131,
+          "answer": 155
+        },
+        "C1v2": {
+          "strict": 151,
+          "acceptable": 154,
+          "n": 191,
+          "weighted_strict": 0.7899882731682955,
+          "weighted_acceptable": 0.8057275317471639,
+          "answer": 168
+        },
+        "C3v2": {
+          "strict": 152,
+          "acceptable": 155,
+          "n": 191,
+          "weighted_strict": 0.7952341353356636,
+          "weighted_acceptable": 0.8109733939145322,
+          "answer": 168
+        },
+        "Astra": {
+          "strict": 129,
+          "acceptable": 134,
+          "n": 191,
+          "weighted_strict": 0.6750357824427478,
+          "weighted_acceptable": 0.7012232913604906,
+          "answer": 138
+        }
+      },
+      "comparison": {
+        "fix": 6,
+        "regression": 26,
+        "delta": -0.10471204188481675
+      }
+    },
+    "both": {
+      "scores": {
+        "seller": {
+          "strict": 94,
+          "acceptable": 97,
+          "n": 141,
+          "weighted_strict": 0.665628906235248,
+          "weighted_acceptable": 0.6869256536040267,
+          "answer": 141
+        },
+        "Top1": {
+          "strict": 106,
+          "acceptable": 112,
+          "n": 141,
+          "weighted_strict": 0.7514820563366447,
+          "weighted_acceptable": 0.7940755510742025,
+          "answer": 141
+        },
+        "Decision": {
+          "strict": 116,
+          "acceptable": 119,
+          "n": 141,
+          "weighted_strict": 0.8225422109433117,
+          "weighted_acceptable": 0.843809502229976,
+          "answer": 131
+        },
+        "C1v2": {
+          "strict": 129,
+          "acceptable": 133,
+          "n": 141,
+          "weighted_strict": 0.9147201105736003,
+          "weighted_acceptable": 0.9431573143605952,
+          "answer": 141
+        },
+        "C3v2": {
+          "strict": 129,
+          "acceptable": 133,
+          "n": 141,
+          "weighted_strict": 0.9147201105736003,
+          "weighted_acceptable": 0.9431573143605952,
+          "answer": 141
+        },
+        "Astra": {
+          "strict": 130,
+          "acceptable": 137,
+          "n": 141,
+          "weighted_strict": 0.9218900230739308,
+          "weighted_acceptable": 0.97159451814759,
+          "answer": 141
+        }
+      },
+      "comparison": {
+        "fix": 6,
+        "regression": 2,
+        "delta": 0.028368794326241134
+      }
+    },
+    "forced": {
+      "scores": {
+        "seller": {
+          "strict": 121,
+          "acceptable": 124,
+          "n": 200,
+          "weighted_strict": 0.603908102745762,
+          "weighted_acceptable": 0.6189147446896376,
+          "answer": 200
+        },
+        "Top1": {
+          "strict": 128,
+          "acceptable": 136,
+          "n": 200,
+          "weighted_strict": 0.6393999259167793,
+          "weighted_acceptable": 0.6794330717713123,
+          "answer": 200
+        },
+        "Decision": {
+          "strict": 148,
+          "acceptable": 153,
+          "n": 200,
+          "weighted_strict": 0.7395235043917721,
+          "weighted_acceptable": 0.7645068995320832,
+          "answer": 200
+        },
+        "C1v2": {
+          "strict": 158,
+          "acceptable": 163,
+          "n": 200,
+          "weighted_strict": 0.789469538597783,
+          "weighted_acceptable": 0.8145167985830517,
+          "answer": 200
+        },
+        "C3v2": {
+          "strict": 159,
+          "acceptable": 164,
+          "n": 200,
+          "weighted_strict": 0.794478671270612,
+          "weighted_acceptable": 0.8195259312558807,
+          "answer": 200
+        },
+        "Astra": {
+          "strict": 153,
+          "acceptable": 162,
+          "n": 200,
+          "weighted_strict": 0.7644861434574718,
+          "weighted_acceptable": 0.8095300186059577,
+          "answer": 200
+        }
+      },
+      "comparison": {
+        "fix": 7,
+        "regression": 8,
+        "delta": -0.005
+      }
+    },
+    "abstain": {
+      "C1v2": {
+        "n": 24,
+        "any_in20": 8,
+        "best_in20": 7
+      },
+      "Astra": {
+        "n": 57,
+        "any_in20": 38,
+        "best_in20": 37
+      },
+      "C3v2": {
+        "n": 24,
+        "any_in20": 8,
+        "best_in20": 7
+      },
+      "Decision": {
+        "n": 39,
+        "any_in20": 21,
+        "best_in20": 20
+      }
+    },
+    "retrieval": {
+      "best": 177,
+      "any": 180
+    },
+    "sensitivity": {
+      "seller": {
+        "strict": 120,
+        "acceptable": 124,
+        "n": 200,
+        "weighted_strict": 0.598876617377198,
+        "weighted_acceptable": 0.6189147446896376,
+        "answer": 200
+      },
+      "Top1": {
+        "strict": 128,
+        "acceptable": 136,
+        "n": 200,
+        "weighted_strict": 0.6393999259167793,
+        "weighted_acceptable": 0.6794330717713123,
+        "answer": 200
+      },
+      "Decision": {
+        "strict": 142,
+        "acceptable": 145,
+        "n": 200,
+        "weighted_strict": 0.7094878678082859,
+        "weighted_acceptable": 0.7244737536775503,
+        "answer": 161
+      },
+      "C1v2": {
+        "strict": 156,
+        "acceptable": 161,
+        "n": 200,
+        "weighted_strict": 0.7794289205563901,
+        "weighted_acceptable": 0.8044761805416588,
+        "answer": 176
+      },
+      "C3v2": {
+        "strict": 157,
+        "acceptable": 162,
+        "n": 200,
+        "weighted_strict": 0.784438053229219,
+        "weighted_acceptable": 0.8094853132144876,
+        "answer": 176
+      },
+      "Astra": {
+        "strict": 131,
+        "acceptable": 138,
+        "n": 200,
+        "weighted_strict": 0.6546141286067667,
+        "weighted_acceptable": 0.6896381417884708,
+        "answer": 143
+      }
+    }
+  },
+  "claude_and_second": "Not provided; do not score or impute.",
+  "original_astra_abstention_breakdown": {
+    "answered": {
+      "n": 143,
+      "in_top20": 142,
+      "author_no_leaf": 2,
+      "image": 143,
+      "median_desc_chars": 481,
+      "empty_desc": 12,
+      "short_desc_under_100": 30
+    },
+    "no_candidate": {
+      "n": 16,
+      "in_top20": 2,
+      "author_no_leaf": 12,
+      "image": 16,
+      "median_desc_chars": 329,
+      "empty_desc": 1,
+      "short_desc_under_100": 4
+    },
+    "insufficient": {
+      "n": 41,
+      "in_top20": 36,
+      "author_no_leaf": 5,
+      "image": 41,
+      "median_desc_chars": 591,
+      "empty_desc": 6,
+      "short_desc_under_100": 7
+    }
+  },
+  "source_review": "Author AI-assisted review (ranked display, Korean AI suggestions, images and web lookup); not independent blinded gold. Second annotator and Claude audit pending.",
+  "image_web_rescue": {
+    "status": "planned_separate_post_hoc_experiment",
+    "n": 57,
+    "input_sha256": "970d7879f360f46d0a64c6c45c2c0cb5ca41fcaa6d145fb516d026442706d672",
+    "paid_api_calls": 0,
+    "conditions": [
+      "original screened title + description[:520] + same five examples + original ordered Top20 + dataset representative image",
+      "for unresolved only, public title/model web search, source evidence and optional full taxonomy suggestion; separate results; no forced label"
+    ],
+    "constraints": "No seller labels, human decisions, source mapping or other model answers are read by the independent session. No additional paid API. Results remain local until verified; not a primary comparison."
+  }
+}
