@@ -1,5 +1,5 @@
 {
-  "scope": "Post-hoc author AI-assisted review; ranked choices, AI recommendation, images and web research available. Not independent blinded gold, not official F. No revised F scores.",
+  "scope": "Post-hoc agreement against a Gemini Helium-produced image/web reference worksheet, not independently human-labeled gold. Original F unchanged.",
   "source": "gold200_author_ranked_ko_review_completed.xlsx (user-submitted, parsed worksheet)",
   "roster": {
     "n": 200,
@@ -477,7 +477,7 @@
       "short_desc_under_100": 7
     }
   },
-  "source_review": "Author AI-assisted review (ranked display, Korean AI suggestions, images and web lookup); not independent blinded gold. Second annotator and Claude audit pending.",
+  "source_review": "Gemini Helium-produced reference (user clarification); ranked display, Korean AI suggestions, images and web lookup. Human full review not confirmed. Exact Helium configuration and execution logs not supplied.",
   "image_web_rescue": {
     "status": "completed",
     "n": 57,
@@ -553,7 +553,7 @@
       ],
       "paid_api_calls": 0,
       "status": "completed",
-      "limitations": "Separate shared chat, additional image evidence, and potential public web evidence; no isolated model or image effect. Author AI-assisted review, not independent blind gold. Web exact-match and visual observation are assistant-recorded, not independently adjudicated. Web searches scoped to image-stage unresolved items; no new category ID assignment."
+      "limitations": "Separate shared chat, additional image evidence and public web evidence; no isolated model effect. Agreement against Gemini Helium-produced reference; not independent human gold. Web exact-match and visual observations are assistant-recorded."
     },
     "cost_scenario": {
       "population": 5000000,
@@ -580,7 +580,47 @@
         6836750
       ],
       "status": "scenario_not_measured",
-      "source": "https://cloud.google.com/model-garden/pricing"
+      "source": "https://cloud.google.com/model-garden/pricing",
+      "image_all_unpublished_usd_est": 23759.01,
+      "decision2_all_images_incremental_usd_est": 560,
+      "image_tok_assumption_for_decision2": "1120 tokens assumed only; actual Decision 2 token accounting needs measurement."
     }
+  },
+  "reference_provenance": {
+    "correction_kst": "2026-12-22 17:01",
+    "source": "User clarified the submitted 200-case worksheet was produced by Gemini Helium using images/web search; independent full human adjudication is unverified.",
+    "metric_semantics": "All historical strict/acceptable/correct/accuracy field names in this aggregate denote agreement with this AI reference only. They are not human-gold or objective accuracy. Same-model-family and candidate-pooling biases apply.",
+    "official_F": "unchanged"
+  },
+  "text_only_coverage": {
+    "shopify_F": {
+      "n": 1246,
+      "auto_publish": 288,
+      "answered_unpublished": 840,
+      "abstain": 118,
+      "publish_threshold": 0.9505365010820377,
+      "seller_label_publish_agreement": 0.9201,
+      "wilson95": [
+        0.883,
+        0.9462
+      ]
+    },
+    "AI_reference_200": {
+      "auto_publish": {
+        "n": 44,
+        "strict_agreement": 44,
+        "acceptable_agreement": 44
+      },
+      "answered_unpublished": {
+        "n": 132,
+        "strict_agreement": 113,
+        "acceptable_agreement": 118
+      },
+      "abstain": {
+        "n": 24,
+        "marked_no_leaf": 14
+      }
+    },
+    "note": "The 10% abstention rate is not the fraction needing validation. F original labels and rates unchanged."
   }
 }
