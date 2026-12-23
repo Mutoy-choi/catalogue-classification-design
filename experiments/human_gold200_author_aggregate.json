@@ -1,0 +1,952 @@
+{
+  "scope": "Post-hoc agreement with author-reviewed labels (AI draft), not independent gold. Historical metrics retain earliest saved completed reference version. Latest reaggregation stored in author_reviewed_ai_draft_20261223. Official F unchanged.",
+  "source": "gold200_author_ranked_ko_review_completed.xlsx (user-submitted, parsed worksheet)",
+  "roster": {
+    "n": 200,
+    "strata": [
+      116,
+      58,
+      26
+    ],
+    "population": [
+      721,
+      362,
+      163
+    ],
+    "groups": 19,
+    "t5_seen": 9
+  },
+  "labels": {
+    "mapped_primary": 181,
+    "author_marked_no_leaf": 19,
+    "unclear": 0,
+    "numbered_primary": 178,
+    "direct_only": 22,
+    "direct_plus_number": 1,
+    "high_confidence": 187,
+    "medium_confidence": 13
+  },
+  "rule": "Strict uses numbered best if present, else exact valid direct entry; acceptable additionally includes selected alternatives and valid direct entry even when best is numbered. Invalid/no-leaf direct entries are misses, with mapped-only sensitivity; R172 direct preferred sensitivity and R152 contradictory alternate exclusion do not change C1v2, C3v2 or Astra metrics.",
+  "primary": "Astra minus C1v2, paired acceptable full sample, all abstentions wrong",
+  "group_bootstrap": {
+    "seed": 20261222,
+    "draws": 2000,
+    "ci": {
+      "all": [
+        [
+          -0.1650485436893204,
+          -0.06735751295336788
+        ],
+        [
+          -0.16504190651385345,
+          -0.06708029189030623
+        ]
+      ],
+      "mapped": [
+        [
+          -0.1837837837837838,
+          -0.07386363636363637
+        ],
+        [
+          -0.18377248381948322,
+          -0.07357532952868641
+        ]
+      ],
+      "unseen": [
+        [
+          -0.14948453608247422,
+          -0.06666666666666667
+        ],
+        [
+          -0.1494412994027286,
+          -0.06645979384682593
+        ]
+      ],
+      "both": [
+        [
+          -0.006666666666666667,
+          0.07042253521126761
+        ],
+        [
+          -0.006684265061079496,
+          0.07055824474982499
+        ]
+      ],
+      "forced": [
+        [
+          -0.044642857142857144,
+          0.037209302325581395
+        ],
+        [
+          -0.04470378597987622,
+          0.03730335743584285
+        ]
+      ]
+    }
+  },
+  "results": {
+    "all": {
+      "scores": {
+        "seller": {
+          "strict": 121,
+          "acceptable": 124,
+          "n": 200,
+          "weighted_strict": 0.603908102745762,
+          "weighted_acceptable": 0.6189147446896376,
+          "answer": 200
+        },
+        "Top1": {
+          "strict": 128,
+          "acceptable": 136,
+          "n": 200,
+          "weighted_strict": 0.6393999259167793,
+          "weighted_acceptable": 0.6794330717713123,
+          "answer": 200
+        },
+        "Decision": {
+          "strict": 142,
+          "acceptable": 145,
+          "n": 200,
+          "weighted_strict": 0.7094878678082859,
+          "weighted_acceptable": 0.7244737536775503,
+          "answer": 161
+        },
+        "C1v2": {
+          "strict": 156,
+          "acceptable": 161,
+          "n": 200,
+          "weighted_strict": 0.7794289205563901,
+          "weighted_acceptable": 0.8044761805416588,
+          "answer": 176
+        },
+        "C3v2": {
+          "strict": 157,
+          "acceptable": 162,
+          "n": 200,
+          "weighted_strict": 0.784438053229219,
+          "weighted_acceptable": 0.8094853132144876,
+          "answer": 176
+        },
+        "Astra": {
+          "strict": 131,
+          "acceptable": 138,
+          "n": 200,
+          "weighted_strict": 0.6546141286067667,
+          "weighted_acceptable": 0.6896381417884708,
+          "answer": 143
+        }
+      },
+      "comparison": {
+        "fix": 7,
+        "regression": 30,
+        "delta": -0.115
+      }
+    },
+    "mapped": {
+      "scores": {
+        "seller": {
+          "strict": 121,
+          "acceptable": 124,
+          "n": 181,
+          "weighted_strict": 0.667500411774394,
+          "weighted_acceptable": 0.6840872726417084,
+          "answer": 181
+        },
+        "Top1": {
+          "strict": 128,
+          "acceptable": 136,
+          "n": 181,
+          "weighted_strict": 0.7067295701075312,
+          "weighted_acceptable": 0.7509782583119597,
+          "answer": 181
+        },
+        "Decision": {
+          "strict": 142,
+          "acceptable": 145,
+          "n": 181,
+          "weighted_strict": 0.7841978634791402,
+          "weighted_acceptable": 0.800761782630179,
+          "answer": 158
+        },
+        "C1v2": {
+          "strict": 156,
+          "acceptable": 161,
+          "n": 181,
+          "weighted_strict": 0.8615038000894133,
+          "weighted_acceptable": 0.889188569142803,
+          "answer": 171
+        },
+        "C3v2": {
+          "strict": 157,
+          "acceptable": 162,
+          "n": 181,
+          "weighted_strict": 0.8670404009506101,
+          "weighted_acceptable": 0.8947251700039996,
+          "answer": 171
+        },
+        "Astra": {
+          "strict": 131,
+          "acceptable": 138,
+          "n": 181,
+          "weighted_strict": 0.7235458481376027,
+          "weighted_acceptable": 0.7622579354808344,
+          "answer": 141
+        }
+      },
+      "comparison": {
+        "fix": 7,
+        "regression": 30,
+        "delta": -0.1270718232044199
+      }
+    },
+    "unseen": {
+      "scores": {
+        "seller": {
+          "strict": 119,
+          "acceptable": 121,
+          "n": 191,
+          "weighted_strict": 0.6219568202896478,
+          "weighted_acceptable": 0.6324268076264531,
+          "answer": 191
+        },
+        "Top1": {
+          "strict": 124,
+          "acceptable": 131,
+          "n": 191,
+          "weighted_strict": 0.6485874295498318,
+          "weighted_acceptable": 0.6852666628023111,
+          "answer": 191
+        },
+        "Decision": {
+          "strict": 138,
+          "acceptable": 141,
+          "n": 191,
+          "weighted_strict": 0.7219876979738886,
+          "weighted_acceptable": 0.737681810480131,
+          "answer": 155
+        },
+        "C1v2": {
+          "strict": 151,
+          "acceptable": 154,
+          "n": 191,
+          "weighted_strict": 0.7899882731682955,
+          "weighted_acceptable": 0.8057275317471639,
+          "answer": 168
+        },
+        "C3v2": {
+          "strict": 152,
+          "acceptable": 155,
+          "n": 191,
+          "weighted_strict": 0.7952341353356636,
+          "weighted_acceptable": 0.8109733939145322,
+          "answer": 168
+        },
+        "Astra": {
+          "strict": 129,
+          "acceptable": 134,
+          "n": 191,
+          "weighted_strict": 0.6750357824427478,
+          "weighted_acceptable": 0.7012232913604906,
+          "answer": 138
+        }
+      },
+      "comparison": {
+        "fix": 6,
+        "regression": 26,
+        "delta": -0.10471204188481675
+      }
+    },
+    "both": {
+      "scores": {
+        "seller": {
+          "strict": 94,
+          "acceptable": 97,
+          "n": 141,
+          "weighted_strict": 0.665628906235248,
+          "weighted_acceptable": 0.6869256536040267,
+          "answer": 141
+        },
+        "Top1": {
+          "strict": 106,
+          "acceptable": 112,
+          "n": 141,
+          "weighted_strict": 0.7514820563366447,
+          "weighted_acceptable": 0.7940755510742025,
+          "answer": 141
+        },
+        "Decision": {
+          "strict": 116,
+          "acceptable": 119,
+          "n": 141,
+          "weighted_strict": 0.8225422109433117,
+          "weighted_acceptable": 0.843809502229976,
+          "answer": 131
+        },
+        "C1v2": {
+          "strict": 129,
+          "acceptable": 133,
+          "n": 141,
+          "weighted_strict": 0.9147201105736003,
+          "weighted_acceptable": 0.9431573143605952,
+          "answer": 141
+        },
+        "C3v2": {
+          "strict": 129,
+          "acceptable": 133,
+          "n": 141,
+          "weighted_strict": 0.9147201105736003,
+          "weighted_acceptable": 0.9431573143605952,
+          "answer": 141
+        },
+        "Astra": {
+          "strict": 130,
+          "acceptable": 137,
+          "n": 141,
+          "weighted_strict": 0.9218900230739308,
+          "weighted_acceptable": 0.97159451814759,
+          "answer": 141
+        }
+      },
+      "comparison": {
+        "fix": 6,
+        "regression": 2,
+        "delta": 0.028368794326241134
+      }
+    },
+    "forced": {
+      "scores": {
+        "seller": {
+          "strict": 121,
+          "acceptable": 124,
+          "n": 200,
+          "weighted_strict": 0.603908102745762,
+          "weighted_acceptable": 0.6189147446896376,
+          "answer": 200
+        },
+        "Top1": {
+          "strict": 128,
+          "acceptable": 136,
+          "n": 200,
+          "weighted_strict": 0.6393999259167793,
+          "weighted_acceptable": 0.6794330717713123,
+          "answer": 200
+        },
+        "Decision": {
+          "strict": 148,
+          "acceptable": 153,
+          "n": 200,
+          "weighted_strict": 0.7395235043917721,
+          "weighted_acceptable": 0.7645068995320832,
+          "answer": 200
+        },
+        "C1v2": {
+          "strict": 158,
+          "acceptable": 163,
+          "n": 200,
+          "weighted_strict": 0.789469538597783,
+          "weighted_acceptable": 0.8145167985830517,
+          "answer": 200
+        },
+        "C3v2": {
+          "strict": 159,
+          "acceptable": 164,
+          "n": 200,
+          "weighted_strict": 0.794478671270612,
+          "weighted_acceptable": 0.8195259312558807,
+          "answer": 200
+        },
+        "Astra": {
+          "strict": 153,
+          "acceptable": 162,
+          "n": 200,
+          "weighted_strict": 0.7644861434574718,
+          "weighted_acceptable": 0.8095300186059577,
+          "answer": 200
+        }
+      },
+      "comparison": {
+        "fix": 7,
+        "regression": 8,
+        "delta": -0.005
+      }
+    },
+    "abstain": {
+      "C1v2": {
+        "n": 24,
+        "any_in20": 8,
+        "best_in20": 7
+      },
+      "Astra": {
+        "n": 57,
+        "any_in20": 38,
+        "best_in20": 37
+      },
+      "C3v2": {
+        "n": 24,
+        "any_in20": 8,
+        "best_in20": 7
+      },
+      "Decision": {
+        "n": 39,
+        "any_in20": 21,
+        "best_in20": 20
+      }
+    },
+    "retrieval": {
+      "best": 177,
+      "any": 180
+    },
+    "sensitivity": {
+      "seller": {
+        "strict": 120,
+        "acceptable": 124,
+        "n": 200,
+        "weighted_strict": 0.598876617377198,
+        "weighted_acceptable": 0.6189147446896376,
+        "answer": 200
+      },
+      "Top1": {
+        "strict": 128,
+        "acceptable": 136,
+        "n": 200,
+        "weighted_strict": 0.6393999259167793,
+        "weighted_acceptable": 0.6794330717713123,
+        "answer": 200
+      },
+      "Decision": {
+        "strict": 142,
+        "acceptable": 145,
+        "n": 200,
+        "weighted_strict": 0.7094878678082859,
+        "weighted_acceptable": 0.7244737536775503,
+        "answer": 161
+      },
+      "C1v2": {
+        "strict": 156,
+        "acceptable": 161,
+        "n": 200,
+        "weighted_strict": 0.7794289205563901,
+        "weighted_acceptable": 0.8044761805416588,
+        "answer": 176
+      },
+      "C3v2": {
+        "strict": 157,
+        "acceptable": 162,
+        "n": 200,
+        "weighted_strict": 0.784438053229219,
+        "weighted_acceptable": 0.8094853132144876,
+        "answer": 176
+      },
+      "Astra": {
+        "strict": 131,
+        "acceptable": 138,
+        "n": 200,
+        "weighted_strict": 0.6546141286067667,
+        "weighted_acceptable": 0.6896381417884708,
+        "answer": 143
+      }
+    }
+  },
+  "claude_and_second": "Not provided; do not score or impute.",
+  "original_astra_abstention_breakdown": {
+    "answered": {
+      "n": 143,
+      "in_top20": 142,
+      "author_no_leaf": 2,
+      "image": 143,
+      "median_desc_chars": 481,
+      "empty_desc": 12,
+      "short_desc_under_100": 30
+    },
+    "no_candidate": {
+      "n": 16,
+      "in_top20": 2,
+      "author_no_leaf": 12,
+      "image": 16,
+      "median_desc_chars": 329,
+      "empty_desc": 1,
+      "short_desc_under_100": 4
+    },
+    "insufficient": {
+      "n": 41,
+      "in_top20": 36,
+      "author_no_leaf": 5,
+      "image": 41,
+      "median_desc_chars": 591,
+      "empty_desc": 6,
+      "short_desc_under_100": 7
+    }
+  },
+  "source_review": "Author reports full review of Helium image/web draft for 200 products; seen draft and candidate pool, not independent/blinded; exact pure raw draft and model execution logs unavailable.",
+  "image_web_rescue": {
+    "status": "completed",
+    "n": 57,
+    "input_sha256": "970d7879f360f46d0a64c6c45c2c0cb5ca41fcaa6d145fb516d026442706d672",
+    "paid_api_calls": 0,
+    "conditions": [
+      "original screened title + description[:520] + same five examples + original ordered Top20 + dataset representative image",
+      "for unresolved only, public title/model web search, source evidence and optional full taxonomy suggestion; separate results; no forced label"
+    ],
+    "constraints": "No seller labels, human decisions, source mapping or other model answers are read by the independent session. No additional paid API. Results remain local until verified; not a primary comparison.",
+    "result": {
+      "n": 57,
+      "all_n": 200,
+      "original": {
+        "answers": 143,
+        "strict": 131,
+        "acceptable": 138,
+        "abstain": 57
+      },
+      "image_review_recorded": 57,
+      "stages": {
+        "image": {
+          "answer": 181,
+          "strict": 161,
+          "acceptable": 170,
+          "incorrect_answer": 11,
+          "abstain": 19,
+          "weighted_strict": 0.8044969366162698,
+          "weighted_acceptable": 0.8495408117647557
+        },
+        "image_then_web": {
+          "answer": 181,
+          "strict": 161,
+          "acceptable": 170,
+          "incorrect_answer": 11,
+          "abstain": 19,
+          "weighted_strict": 0.8044969366162698,
+          "weighted_acceptable": 0.8495408117647557
+        }
+      },
+      "web": {
+        "attempted": 19,
+        "exact_match_reported": 11,
+        "has_urls": 18,
+        "suggested_category": 19,
+        "web_answer": 0
+      },
+      "original_abstention_code_breakdown": {
+        "no_candidate": {
+          "n": 16,
+          "image_answer": 3,
+          "image_correct_acceptable": 1,
+          "final_answer": 3,
+          "final_correct_acceptable": 1
+        },
+        "insufficient": {
+          "n": 41,
+          "image_answer": 35,
+          "image_correct_acceptable": 31,
+          "final_answer": 35,
+          "final_correct_acceptable": 31
+        }
+      },
+      "remaining": {
+        "final_no_candidate": 19,
+        "author_accepts_in_top20": 3,
+        "author_marked_no_leaf": 15
+      },
+      "paired_acceptable_delta": 0.16,
+      "paired_group_bootstrap_95": [
+        0.11428571428571428,
+        0.20207253886010362
+      ],
+      "paid_api_calls": 0,
+      "status": "completed",
+      "limitations": "Separate shared chat, additional image evidence and public web evidence; no isolated model effect. Agreement against Gemini Helium-produced reference; not independent human gold. Web exact-match and visual observations are assistant-recorded."
+    },
+    "cost_scenario": {
+      "population": 5000000,
+      "image_n": 500000,
+      "web_n_cap": 50000,
+      "helium_standard_input_per_million": 1.5,
+      "helium_standard_output_per_million": 7.5,
+      "image_input_tokens": 3120,
+      "output_tokens": 200,
+      "web_text_input_tokens": 2000,
+      "grounding_per_query_usd": 0.014,
+      "image_usd": 3090,
+      "web_usd_range": [
+        925,
+        1625
+      ],
+      "total_usd_range": [
+        4015,
+        4715
+      ],
+      "exchange_rate_assumption_krw_per_usd": 1450,
+      "total_krw_range": [
+        5821750,
+        6836750
+      ],
+      "status": "scenario_not_measured",
+      "source": "https://cloud.google.com/model-garden/pricing",
+      "image_all_unpublished_usd_est": 23759.01,
+      "decision2_all_images_incremental_usd_est": 560,
+      "image_tok_assumption_for_decision2": "1120 tokens assumed only; actual Decision 2 token accounting needs measurement."
+    }
+  },
+  "reference_provenance": {
+    "correction_kst": "2026-12-23 17:41",
+    "label_name": "저자 검토 라벨(AI 초안)",
+    "source": "Author stated Helium drafted all 200 labels with image and web lookup; author personally reviewed every case with draft visible and finalized. Not blinded or independent human gold.",
+    "historical_correction_preserved": true,
+    "metric_semantics": "Agreement with author-reviewed AI-draft-assisted labels, not independent objective accuracy. Prior numerical fields below retain earliest saved completed version only; latest reaggregation is separate.",
+    "official_F": "unchanged"
+  },
+  "text_only_coverage": {
+    "shopify_F": {
+      "n": 1246,
+      "auto_publish": 288,
+      "answered_unpublished": 840,
+      "abstain": 118,
+      "publish_threshold": 0.9505365010820377,
+      "seller_label_publish_agreement": 0.9201,
+      "wilson95": [
+        0.883,
+        0.9462
+      ]
+    },
+    "AI_reference_200": {
+      "auto_publish": {
+        "n": 44,
+        "strict_agreement": 44,
+        "acceptable_agreement": 44
+      },
+      "answered_unpublished": {
+        "n": 132,
+        "strict_agreement": 113,
+        "acceptable_agreement": 118
+      },
+      "abstain": {
+        "n": 24,
+        "marked_no_leaf": 14
+      }
+    },
+    "note": "The 10% abstention rate is not the fraction needing validation. F original labels and rates unchanged."
+  },
+  "reference_provenance_history": [
+    {
+      "correction_kst": "2026-12-22 17:01",
+      "source": "User clarified the submitted 200-case worksheet was produced by Gemini Helium using images/web search; independent full human adjudication is unverified.",
+      "metric_semantics": "All historical strict/acceptable/correct/accuracy field names in this aggregate denote agreement with this AI reference only. They are not human-gold or objective accuracy. Same-model-family and candidate-pooling biases apply.",
+      "official_F": "unchanged"
+    }
+  ],
+  "source_review_history": [
+    "Gemini Helium-produced reference (user clarification); ranked display, Korean AI suggestions, images and web lookup. Human full review not confirmed. Exact Helium configuration and execution logs not supplied."
+  ],
+  "author_reviewed_ai_draft_20261223": {
+    "reference_sha256": "fc5f5dddf581567fb36c0f219f869bf09ec52f7f1c463c3f2ddde38bec69262b",
+    "earliest_decoded_sha256": "b3ea7309115696bf9e4fe3b4be84d9ac0612d2aa36f0c5bcd0c9d74e0325bbba",
+    "source_hashes": {
+      "stage": "3f6803d67189b2bd23becc6e4bac3d0d975346d3fd29f080b1d9b531949a53cb",
+      "f_cascade": "3809c3a6a5578b62f9d835f6cc8a1f844fd95b00b6a58f3e85a1a7bdc3c331c3",
+      "f_manifest": "22b382089bedbe5dfedaa247df01a268c36b9fcfb6de6764f56f1959b7b73ce6"
+    },
+    "n": 200,
+    "groups": 19,
+    "mapped_primary": 182,
+    "marked_no_leaf": 18,
+    "version_changes_vs_earliest_completed": {
+      "primary": 3,
+      "acceptable_set": 7,
+      "no_leaf": 1,
+      "label_any": 7,
+      "confidence": 9
+    },
+    "threshold": 0.9505365010820377,
+    "threshold_coverage": 0.22,
+    "auto_n": 44,
+    "auto": {
+      "strict": {
+        "k": 44,
+        "n": 44,
+        "rate": 1,
+        "wilson95": [
+          0.9197043962415193,
+          0.9999999999999999
+        ],
+        "weighted_rate": 1
+      },
+      "acceptable": {
+        "k": 44,
+        "n": 44,
+        "rate": 1,
+        "wilson95": [
+          0.9197043962415193,
+          0.9999999999999999
+        ],
+        "weighted_rate": 1
+      }
+    },
+    "auto_seller": {
+      "strict": {
+        "k": 41,
+        "n": 44,
+        "rate": 0.9318181818181818,
+        "wilson95": [
+          0.8177495562977846,
+          0.9765406040926183
+        ],
+        "weighted_rate": 0.9314590700752113
+      },
+      "acceptable": {
+        "k": 41,
+        "n": 44,
+        "rate": 0.9318181818181818,
+        "wilson95": [
+          0.8177495562977846,
+          0.9765406040926183
+        ],
+        "weighted_rate": 0.9314590700752113
+      }
+    },
+    "old_auto_acceptable": 44,
+    "not_auto_answered_n": 132,
+    "not_auto_answered_acceptable": 117,
+    "abstained_n": 24,
+    "abstained_marked_no_leaf": 13,
+    "models": {
+      "seller": {
+        "strict": {
+          "k": 119,
+          "n": 200,
+          "rate": 0.595,
+          "wilson95": [
+            0.525797100813387,
+            0.6606222871749323
+          ],
+          "weighted_rate": 0.5938882407789808
+        },
+        "acceptable": {
+          "k": 122,
+          "n": 200,
+          "rate": 0.61,
+          "wilson95": [
+            0.5409374595716976,
+            0.6749165686253038
+          ],
+          "weighted_rate": 0.6088948827228564
+        }
+      },
+      "C3v2": {
+        "strict": {
+          "k": 156,
+          "n": 200,
+          "rate": 0.78,
+          "wilson95": [
+            0.7176120008170633,
+            0.8318346164116673
+          ],
+          "weighted_rate": 0.7794496766310017
+        },
+        "acceptable": {
+          "k": 161,
+          "n": 200,
+          "rate": 0.805,
+          "wilson95": [
+            0.7445595562538726,
+            0.8539447946559949
+          ],
+          "weighted_rate": 0.8044969366162702
+        }
+      },
+      "Decision": {
+        "strict": {
+          "k": 141,
+          "n": 200,
+          "rate": 0.705,
+          "wilson95": [
+            0.6384128547538122,
+            0.7638605614315084
+          ],
+          "weighted_rate": 0.7044994912100685
+        },
+        "acceptable": {
+          "k": 144,
+          "n": 200,
+          "rate": 0.72,
+          "wilson95": [
+            0.6540769541334929,
+            0.7776311022605097
+          ],
+          "weighted_rate": 0.7194853770793329
+        }
+      },
+      "C1v2": {
+        "strict": {
+          "k": 155,
+          "n": 200,
+          "rate": 0.775,
+          "wilson95": [
+            0.7122587676433947,
+            0.8273763028491088
+          ],
+          "weighted_rate": 0.7744405439581729
+        },
+        "acceptable": {
+          "k": 160,
+          "n": 200,
+          "rate": 0.8,
+          "wilson95": [
+            0.7391448134346212,
+            0.8495479907390189
+          ],
+          "weighted_rate": 0.7994878039434413
+        }
+      },
+      "Top1": {
+        "strict": {
+          "k": 130,
+          "n": 200,
+          "rate": 0.65,
+          "wilson95": [
+            0.5816346433604008,
+            0.7127117587264192
+          ],
+          "weighted_rate": 0.6494197878835616
+        },
+        "acceptable": {
+          "k": 137,
+          "n": 200,
+          "rate": 0.685,
+          "wilson95": [
+            0.6176504391426966,
+            0.745376790097715
+          ],
+          "weighted_rate": 0.6844645571398768
+        }
+      }
+    },
+    "mapped_models": {
+      "seller": {
+        "strict": {
+          "k": 119,
+          "n": 182,
+          "rate": 0.6538461538461539,
+          "wilson95": [
+            0.5821932651408552,
+            0.7191388507140393
+          ],
+          "weighted_rate": 0.6528110908567591
+        },
+        "acceptable": {
+          "k": 122,
+          "n": 182,
+          "rate": 0.6703296703296703,
+          "wilson95": [
+            0.599130553084293,
+            0.7344871466121972
+          ],
+          "weighted_rate": 0.6693066225491
+        }
+      },
+      "C3v2": {
+        "strict": {
+          "k": 156,
+          "n": 182,
+          "rate": 0.8571428571428571,
+          "wilson95": [
+            0.7989117347752892,
+            0.9006092484592871
+          ],
+          "weighted_rate": 0.856783075889859
+        },
+        "acceptable": {
+          "k": 161,
+          "n": 182,
+          "rate": 0.8846153846153846,
+          "wilson95": [
+            0.8300488639340768,
+            0.9232814257031592
+          ],
+          "weighted_rate": 0.8843154094018154
+        }
+      }
+    },
+    "paired_cascade_minus_seller": {
+      "strict": {
+        "n": 200,
+        "groups": 19,
+        "gained": 48,
+        "lost": 11,
+        "delta_pp": 18.5,
+        "95_pp": [
+          11.854977275246647,
+          24.242424242424242
+        ],
+        "weighted_pp": 18.55614358520209,
+        "weighted_95_pp": [
+          11.897839951780883,
+          24.305610419245298
+        ]
+      },
+      "acceptable": {
+        "n": 200,
+        "groups": 19,
+        "gained": 48,
+        "lost": 9,
+        "delta_pp": 19.5,
+        "95_pp": [
+          12.289362672443279,
+          25.520833333333332
+        ],
+        "weighted_pp": 19.56020538934138,
+        "weighted_95_pp": [
+          12.334280124132187,
+          25.600024735351674
+        ]
+      }
+    },
+    "paired_mapped_subset": {
+      "strict": {
+        "n": 182,
+        "groups": 19,
+        "gained": 48,
+        "lost": 11,
+        "delta_pp": 20.32967032967033,
+        "95_pp": [
+          13.042250061409973,
+          26.47058823529412
+        ],
+        "weighted_pp": 20.397198503309987,
+        "weighted_95_pp": [
+          13.086301775380113,
+          26.546785514351644
+        ]
+      },
+      "acceptable": {
+        "n": 182,
+        "groups": 19,
+        "gained": 48,
+        "lost": 9,
+        "delta_pp": 21.428571428571427,
+        "95_pp": [
+          13.558574277168495,
+          28.178258043548905
+        ],
+        "weighted_pp": 21.50087868527155,
+        "weighted_95_pp": [
+          13.601435606303392,
+          28.266909752854996
+        ]
+      }
+    },
+    "label_name": "저자 검토 라벨(AI 초안)",
+    "correction_kst": "2026-12-23 17:41",
+    "raw_helium_draft_available": false,
+    "version_diff_caution": "Earliest saved completed worksheet decoded vs latest 2026-12-22 19:00 revision. Cannot attribute changes to human correction of pure AI draft. No case-level difference export.",
+    "bootstrap": {
+      "unit": "page group",
+      "groups": 19,
+      "draws": 2000,
+      "seed": 20261222,
+      "interval": "percentile linear interpolation",
+      "paired": "C3v2 and seller compared against same final reference on same items"
+    },
+    "threshold_note": "Exact old F threshold .9505365010820377; not new calibration .6449978859979536; no threshold change.",
+    "no_new_api_calls": true,
+    "original_F_unchanged": true
+  }
+}

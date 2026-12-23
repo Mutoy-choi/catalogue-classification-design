@@ -1,0 +1,62 @@
+{
+  "reference": "Helium image/web reference, not human gold",
+  "target": 0.93,
+  "fallback": 0.9505,
+  "thresholds": {
+    "text": {
+      "threshold": 0.6449978859979536,
+      "selected": 124,
+      "acceptable": 121,
+      "wilson95": [
+        0.9312798718154085,
+        0.9917383813281402
+      ],
+      "coverage": 0.62,
+      "calibrated": true
+    },
+    "C": {
+      "threshold": 0.6835335275732924,
+      "selected": 126,
+      "acceptable": 123,
+      "wilson95": [
+        0.9323339858507349,
+        0.9918700479757427
+      ],
+      "coverage": 0.63,
+      "calibrated": true
+    },
+    "image": {
+      "threshold": 0.677989849866896,
+      "selected": 127,
+      "acceptable": 124,
+      "wilson95": [
+        0.9328490101546714,
+        0.9919343199197749
+      ],
+      "coverage": 0.635,
+      "calibrated": true
+    },
+    "C+image": {
+      "threshold": 0.742493703543153,
+      "selected": 127,
+      "acceptable": 124,
+      "wilson95": [
+        0.9328490101546714,
+        0.9919343199197749
+      ],
+      "coverage": 0.635,
+      "calibrated": true
+    }
+  },
+  "calibration_plan_sha256": "a72dfa08816563b69f79a18357fa05c4ad289345d4c213a2831dceaa99ff4bf9",
+  "calibration_spend_usd": 0.061002000000000015,
+  "photo_eligible_n": 1023,
+  "screen_excluded_n": 4,
+  "oversize_n": 19,
+  "eval_labels_opened_for_tuning": false,
+  "amendment_commit": "e68383a0439797a9a4102b39a97154cf51fded08",
+  "threshold_file_sha256": "a0dcd0cf1b5b81fb2dc9a8e397169ab29bd0051ad88e760847817f5d132e6cbe",
+  "calibration_calls": 200,
+  "calibration_input_tokens": 610020,
+  "screening": "Technical JPEG/PNG, original <=1MB; 18 contact sheets and expanded suspicious images; visual screen, not full OCR. 19 oversize and 4 screen exclusions. No F evaluation calls yet."
+}

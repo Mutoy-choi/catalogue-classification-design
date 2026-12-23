@@ -1,0 +1,29 @@
+{
+  "stage": "post-hoc exploratory paired Decision 2 modality test; reference provenance corrected; no human-gold claim",
+  "n": 200,
+  "roster_sha256": "984c030f320e931a8510898043d1c4e0feca1e198e6649049bead11c12bb1105",
+  "input_sha256": "bbc174d66f3d3354976460029140f1b9db3dcfa16940fb6938feb0d14cdb3ed9",
+  "model": "gemini-decision-2",
+  "arm_text": "same original screened title/detail<=520 + five frozen example title/path pairs + ordered Top20 + no_candidate/insufficient",
+  "arm_image": "exactly same instructions, content and options; add one sanitized public dataset representative JPEG (<=1MB, max 768px, no EXIF)",
+  "counterbalanced_order_seed": 20261222,
+  "thresholds": {
+    "original_route": 0.65,
+    "original_publish": 0.9505365010820377,
+    "frozen_only_no_tuning_on_200": true
+  },
+  "review_reference": "Gemini Helium-generated multimodal worksheet; agreement not ground truth, model-family/pooled-candidate bias. Also report original seller-label agreement, without replacing F.",
+  "scoring": "paired all 200; report strict/acceptable agreement, reply coverage, original 0.65 route and 0.9505365 publish selection counts, agreement among selected, paired group bootstrap 2000 seed 20261222; estimated tokens/cost; offline hypothetical cascade uses fixed original C1v2 as fallback; no claim new production accuracy",
+  "price_usd_per_million_input": 0.1,
+  "paid_stage_cap_usd": 0.5,
+  "overall_stop_usd": 95,
+  "concurrency": 1,
+  "request_pacing_min_s": 0.55,
+  "429_backoff_seconds": [
+    30,
+    60,
+    120
+  ],
+  "unknown_transport": "hold and stop, no duplicate/retry",
+  "no_raw_inputs_committed": true
+}

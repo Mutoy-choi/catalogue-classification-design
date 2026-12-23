@@ -1,0 +1,49 @@
+{
+  "schema": "posthoc_human_audit_design_v4",
+  "status": "fixed_before_human_annotation",
+  "user_decision_kst": "2026-12-23T17:16:25+09:00",
+  "previous_report_commit": "c7edd91d62eb5255ef5ed585ca126216fc143289",
+  "threshold_commit": "2b169eca6aa5a9f2ff103bc9016877ef84a5a77a",
+  "source_population": "frozen 1046 comparison subset",
+  "routing_threshold": 0.65,
+  "publication_threshold_text": 0.6449978859979536,
+  "final_operating_choice": "C3v2 (text Decision 2 to Helium) retained; photo/context experiments closed",
+  "v3_superseded": true,
+  "v3_local_verification_nonblank": 0,
+  "sampling_seed": 20261223,
+  "sampling": {
+    "A": {
+      "population": 641,
+      "n": 100,
+      "rule": "uniform random C3v2 auto-published items"
+    },
+    "C": {
+      "population": 405,
+      "n": 50,
+      "rule": "uniform random C3v2 non-auto-published items, show final answer or retrieval Top1 if absent"
+    },
+    "B": {
+      "n": 20,
+      "rule": "exclude A/C, use distinct C3v2 answered candidates, same first path and different second preferred; otherwise different first; preserve original random sampling rule"
+    }
+  },
+  "human_review": {
+    "n": 170,
+    "A_min_correct": 96,
+    "unknown_as_incorrect": true,
+    "also_report_excluding_unknown": true,
+    "B_recheck_if_correct_at_least": 3,
+    "blind": "stratum, model, score, source, trap flags, mapping hidden; two visible sheets and blank human inputs; no third-party AI judgment"
+  },
+  "no_api_calls": true,
+  "no_change": [
+    "README.md",
+    "main",
+    "official F results",
+    "original paired comparison metrics"
+  ],
+  "additional_reporting": [
+    "image minus text seller agreement on 1046 paired group bootstrap 2000 seed 20261222 (also eligible-only as exploratory)",
+    "selective photo modeled cost excludes photo acquisition, preprocessing, storage and review"
+  ]
+}

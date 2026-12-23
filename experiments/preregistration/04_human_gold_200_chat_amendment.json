@@ -1,0 +1,13 @@
+{
+  "parent_protocol": "04_human_gold_200.json",
+  "amendment": "User requested direct chat judging, not Responses API; no API key or metered OpenAI API requests.",
+  "primary_chat": {
+    "surface": "Fresh isolated ChatGPT Work task, without inherited conversation or repository history; explicit gpt-6.3-astra and low reasoning where verified on admission.",
+    "pilot": "First five in a deterministic shuffle of the fixed roster. Start from ascending roster IDs, shuffle with Python random.Random(20261222), assign opaque G001 to G200. Keep the five only if the same protocol succeeds.",
+    "inputs": "Exact original C1v2 instruction, public listing text, five frozen public training examples and candidate code-to-path mapping in original rank order. Chat wrapper applies the original instruction to each record independently and asks for case/code pairs; no seller labels for assessed items, original predictions, groups, strata, or images.",
+    "limitations": "The chat platform supplies its own system instructions and formatting. The original instruction is quoted in the chat request, not installed as the system message. Chat token accounting and invoice cost are not observable; no metered API requests. Mark this as a chat arm, not the original API arm.",
+    "format": "JSON object keyed by opaque case ID; each value must be exactly an allowed candidate or abstention code. Missing or invalid codes are execution failures. Pilot must return five well-formed permitted codes with no extra cases."
+  },
+  "rescue": "Optional and separate; do not substitute for primary or score before human labels.",
+  "unchanged": "Frozen sample, gold scoring and existing official F results; no item records in Git."
+}

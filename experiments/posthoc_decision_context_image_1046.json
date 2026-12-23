@@ -1,0 +1,818 @@
+{
+  "stage": "Post-hoc prospectively frozen comparison; fixed F prior subset excludes 200; noisy seller agreement only, no independent human accuracy claim. Official F unchanged.",
+  "protocol_commit": "e68383a0439797a9a4102b39a97154cf51fded08",
+  "n": 1046,
+  "image_eligible": 1023,
+  "image_unavailable": 23,
+  "thresholds": {
+    "text": {
+      "threshold": 0.6449978859979536,
+      "selected": 124,
+      "acceptable": 121,
+      "wilson95": [
+        0.9312798718154085,
+        0.9917383813281402
+      ],
+      "coverage": 0.62,
+      "calibrated": true
+    },
+    "C": {
+      "threshold": 0.6835335275732924,
+      "selected": 126,
+      "acceptable": 123,
+      "wilson95": [
+        0.9323339858507349,
+        0.9918700479757427
+      ],
+      "coverage": 0.63,
+      "calibrated": true
+    },
+    "image": {
+      "threshold": 0.677989849866896,
+      "selected": 127,
+      "acceptable": 124,
+      "wilson95": [
+        0.9328490101546714,
+        0.9919343199197749
+      ],
+      "coverage": 0.635,
+      "calibrated": true
+    },
+    "C+image": {
+      "threshold": 0.742493703543153,
+      "selected": 127,
+      "acceptable": 124,
+      "wilson95": [
+        0.9328490101546714,
+        0.9919343199197749
+      ],
+      "coverage": 0.635,
+      "calibrated": true
+    }
+  },
+  "metrics": {
+    "text": {
+      "n": 1046,
+      "seller_matches": 577,
+      "seller_agreement": 0.5516252390057361,
+      "wilson95": [
+        0.5213522092878573,
+        0.5815204664791278
+      ],
+      "answered": 888,
+      "status_counts": {
+        "ok": 888,
+        "abstain": 158
+      },
+      "helium_transfer_n": 0,
+      "helium_transfer_rate": 0,
+      "auto_publish_n": 647,
+      "auto_publish_coverage": 0.6185468451242829,
+      "published_seller_matches": 491,
+      "published_seller_precision": 0.758887171561051,
+      "published_wilson95": [
+        0.7244604832571966,
+        0.7902578025247361
+      ],
+      "projected_5m_judge_usd": 442.76,
+      "projected_5m_judge_krw": 642002,
+      "cost_per_item_usd": 0.000088552
+    },
+    "C": {
+      "n": 1046,
+      "seller_matches": 582,
+      "seller_agreement": 0.5564053537284895,
+      "wilson95": [
+        0.5261461389149203,
+        0.5862517846082673
+      ],
+      "answered": 887,
+      "status_counts": {
+        "ok": 887,
+        "abstain": 159
+      },
+      "helium_transfer_n": 0,
+      "helium_transfer_rate": 0,
+      "auto_publish_n": 647,
+      "auto_publish_coverage": 0.6185468451242829,
+      "published_seller_matches": 492,
+      "published_seller_precision": 0.7604327666151468,
+      "published_wilson95": [
+        0.7260686106322605,
+        0.7917226201394151
+      ],
+      "projected_5m_judge_usd": 973.4555449330785,
+      "projected_5m_judge_krw": 1411510.5401529637,
+      "cost_per_item_usd": 0.0001946911089866157
+    },
+    "image": {
+      "n": 1046,
+      "seller_matches": 592,
+      "seller_agreement": 0.5659655831739961,
+      "wilson95": [
+        0.5357424303418225,
+        0.5957059886937696
+      ],
+      "answered": 902,
+      "status_counts": {
+        "ok": 902,
+        "abstain": 143,
+        "parse_error": 1
+      },
+      "helium_transfer_n": 0,
+      "helium_transfer_rate": 0,
+      "auto_publish_n": 642,
+      "auto_publish_coverage": 0.6137667304015296,
+      "published_seller_matches": 491,
+      "published_seller_precision": 0.764797507788162,
+      "published_wilson95": [
+        0.7304746895278917,
+        0.7959702999604569
+      ],
+      "projected_5m_judge_usd": 990.1237858508605,
+      "projected_5m_judge_krw": 1435679.4894837476,
+      "cost_per_item_usd": 0.0001980247571701721
+    },
+    "C+image": {
+      "n": 1046,
+      "seller_matches": 592,
+      "seller_agreement": 0.5659655831739961,
+      "wilson95": [
+        0.5357424303418225,
+        0.5957059886937696
+      ],
+      "answered": 909,
+      "status_counts": {
+        "ok": 909,
+        "abstain": 136,
+        "parse_error": 1
+      },
+      "helium_transfer_n": 0,
+      "helium_transfer_rate": 0,
+      "auto_publish_n": 601,
+      "auto_publish_coverage": 0.5745697896749522,
+      "published_seller_matches": 465,
+      "published_seller_precision": 0.7737104825291181,
+      "published_wilson95": [
+        0.7385804298435461,
+        0.8053637644606547
+      ],
+      "projected_5m_judge_usd": 1516.610898661568,
+      "projected_5m_judge_krw": 2199085.8030592734,
+      "cost_per_item_usd": 0.0003033221797323136
+    },
+    "C3v2": {
+      "n": 1046,
+      "seller_matches": 605,
+      "seller_agreement": 0.5783938814531548,
+      "wilson95": [
+        0.5482345327962554,
+        0.6079795304054627
+      ],
+      "answered": 952,
+      "status_counts": {
+        "ok": 952,
+        "abstain": 94
+      },
+      "helium_transfer_n": 405,
+      "helium_transfer_rate": 0.38718929254302104,
+      "auto_publish_n": 641,
+      "auto_publish_coverage": 0.612810707456979,
+      "published_seller_matches": 488,
+      "published_seller_precision": 0.7613104524180967,
+      "published_wilson95": [
+        0.7268151987267933,
+        0.7926923413322132
+      ],
+      "projected_5m_judge_usd": 4818.618508604207,
+      "projected_5m_judge_krw": 6986996.8374761,
+      "cost_per_item_usd": 0.0009637237017208415
+    },
+    "image_cascade": {
+      "n": 1046,
+      "seller_matches": 604,
+      "seller_agreement": 0.5774378585086042,
+      "wilson95": [
+        0.5472729185822947,
+        0.607036095068183
+      ],
+      "answered": 956,
+      "status_counts": {
+        "ok": 956,
+        "abstain": 90
+      },
+      "helium_transfer_n": 381,
+      "helium_transfer_rate": 0.36424474187380496,
+      "auto_publish_n": 642,
+      "auto_publish_coverage": 0.6137667304015296,
+      "published_seller_matches": 491,
+      "published_seller_precision": 0.764797507788162,
+      "published_wilson95": [
+        0.7304746895278917,
+        0.7959702999604569
+      ],
+      "projected_5m_judge_usd": 5106.672160611855,
+      "projected_5m_judge_krw": 7404674.63288719,
+      "cost_per_item_usd": 0.0010213344321223711
+    },
+    "selective_image_cascade": {
+      "n": 1046,
+      "seller_matches": 605,
+      "seller_agreement": 0.5783938814531548,
+      "wilson95": [
+        0.5482345327962554,
+        0.6079795304054627
+      ],
+      "answered": 956,
+      "status_counts": {
+        "ok": 956,
+        "abstain": 90
+      },
+      "helium_transfer_n": 343,
+      "helium_transfer_rate": 0.3279158699808795,
+      "auto_publish_n": 687,
+      "auto_publish_coverage": 0.6567877629063098,
+      "published_seller_matches": 513,
+      "published_seller_precision": 0.7467248908296943,
+      "published_wilson95": [
+        0.7128948152322844,
+        0.7778111139959533
+      ],
+      "projected_5m_judge_usd": 4535.176156787763,
+      "projected_5m_judge_krw": 6576005.4273422565,
+      "cost_per_item_usd": 0.0009070352313575526
+    },
+    "C+image_cascade": {
+      "n": 1046,
+      "seller_matches": 609,
+      "seller_agreement": 0.5822179732313576,
+      "wilson95": [
+        0.5520821341620251,
+        0.6117521272446551
+      ],
+      "answered": 958,
+      "status_counts": {
+        "ok": 958,
+        "abstain": 88
+      },
+      "helium_transfer_n": 369,
+      "helium_transfer_rate": 0.3527724665391969,
+      "auto_publish_n": 601,
+      "auto_publish_coverage": 0.5745697896749522,
+      "published_seller_matches": 465,
+      "published_seller_precision": 0.7737104825291181,
+      "published_wilson95": [
+        0.7385804298435461,
+        0.8053637644606547
+      ],
+      "projected_5m_judge_usd": 5503.504206500956,
+      "projected_5m_judge_krw": 7980081.099426386,
+      "cost_per_item_usd": 0.0011007008413001912
+    }
+  },
+  "paired_vs_C3v2": {
+    "text": {
+      "n": 1046,
+      "difference_pp": -2.676864244741874,
+      "group_bootstrap95_pp": [
+        -3.465896551822968,
+        -1.8572756952216025
+      ],
+      "fixes": 12,
+      "regressions": 40,
+      "groups": 19,
+      "incremental_usd_per_additional_seller_match": null
+    },
+    "C": {
+      "n": 1046,
+      "difference_pp": -2.198852772466539,
+      "group_bootstrap95_pp": [
+        -3.2895510471852254,
+        -1.143837978919009
+      ],
+      "fixes": 19,
+      "regressions": 42,
+      "groups": 19,
+      "incremental_usd_per_additional_seller_match": null
+    },
+    "image": {
+      "n": 1046,
+      "difference_pp": -1.24282982791587,
+      "group_bootstrap95_pp": [
+        -2.5740810513251855,
+        0.19609773043075487
+      ],
+      "fixes": 25,
+      "regressions": 38,
+      "groups": 19,
+      "incremental_usd_per_additional_seller_match": null
+    },
+    "C+image": {
+      "n": 1046,
+      "difference_pp": -1.24282982791587,
+      "group_bootstrap95_pp": [
+        -2.5791681461235476,
+        0.09644604530527601
+      ],
+      "fixes": 30,
+      "regressions": 43,
+      "groups": 19,
+      "incremental_usd_per_additional_seller_match": null
+    },
+    "image_cascade": {
+      "n": 1046,
+      "difference_pp": -0.09560229445506692,
+      "group_bootstrap95_pp": [
+        -0.49019607843137253,
+        0.29441351068403665
+      ],
+      "fixes": 2,
+      "regressions": 3,
+      "groups": 19,
+      "incremental_usd_per_additional_seller_match": null
+    },
+    "selective_image_cascade": {
+      "n": 1046,
+      "difference_pp": 0,
+      "group_bootstrap95_pp": [
+        -0.2857279171210469,
+        0.28763873221163666
+      ],
+      "fixes": 1,
+      "regressions": 1,
+      "groups": 19,
+      "incremental_usd_per_additional_seller_match": null
+    },
+    "C+image_cascade": {
+      "n": 1046,
+      "difference_pp": 0.3824091778202677,
+      "group_bootstrap95_pp": [
+        -0.2801120448179272,
+        1.1267677788039714
+      ],
+      "fixes": 7,
+      "regressions": 3,
+      "groups": 19,
+      "incremental_usd_per_additional_seller_match": 0.03581952199999996
+    }
+  },
+  "additional_exploratory": {
+    "C+image_minus_image": {
+      "n": 1046,
+      "difference_pp": 0,
+      "group_bootstrap95_pp": [
+        -1.133224954931754,
+        1.3399063324599
+      ],
+      "fixes": 24,
+      "regressions": 24,
+      "groups": 19
+    },
+    "C_minus_text": {
+      "n": 1046,
+      "difference_pp": 0.4780114722753346,
+      "group_bootstrap95_pp": [
+        -0.5545414750838291,
+        1.5495867768595042
+      ],
+      "fixes": 22,
+      "regressions": 17,
+      "groups": 19
+    },
+    "image_minus_text": {
+      "n": 1046,
+      "difference_pp": 1.4340344168260037,
+      "group_bootstrap95_pp": [
+        0.19339570004463622,
+        2.7650979977904826
+      ],
+      "fixes": 31,
+      "regressions": 16,
+      "groups": 19
+    },
+    "image_minus_text_eligible_only": {
+      "n": 1023,
+      "difference_pp": 1.466275659824047,
+      "group_bootstrap95_pp": [
+        0.19684555470389212,
+        2.8275402469558926
+      ],
+      "fixes": 31,
+      "regressions": 16,
+      "groups": 19
+    }
+  },
+  "eligible_subset": {
+    "metrics": {
+      "text": {
+        "n": 1023,
+        "seller_matches": 566,
+        "seller_agreement": 0.5532746823069403,
+        "wilson95": [
+          0.5226667809462687,
+          0.5834839778331675
+        ],
+        "answered": 867,
+        "status_counts": {
+          "ok": 867,
+          "abstain": 156
+        },
+        "helium_transfer_n": 0,
+        "helium_transfer_rate": 0,
+        "auto_publish_n": 629,
+        "auto_publish_coverage": 0.6148582600195504,
+        "published_seller_matches": 480,
+        "published_seller_precision": 0.7631160572337043,
+        "published_wilson95": [
+          0.7283548163562934,
+          0.7946829767377646
+        ],
+        "projected_5m_judge_usd": 442.76,
+        "projected_5m_judge_krw": 642002,
+        "cost_per_item_usd": 0.000088552
+      },
+      "C": {
+        "n": 1023,
+        "seller_matches": 571,
+        "seller_agreement": 0.5581622678396871,
+        "wilson95": [
+          0.5275694782930467,
+          0.5883198822092737
+        ],
+        "answered": 867,
+        "status_counts": {
+          "ok": 867,
+          "abstain": 156
+        },
+        "helium_transfer_n": 0,
+        "helium_transfer_rate": 0,
+        "auto_publish_n": 630,
+        "auto_publish_coverage": 0.6158357771260997,
+        "published_seller_matches": 482,
+        "published_seller_precision": 0.765079365079365,
+        "published_wilson95": [
+          0.7304293667083458,
+          0.7965162840564843
+        ],
+        "projected_5m_judge_usd": 973.9584555229717,
+        "projected_5m_judge_krw": 1412239.760508309,
+        "cost_per_item_usd": 0.00019479169110459433
+      },
+      "image": {
+        "n": 1023,
+        "seller_matches": 581,
+        "seller_agreement": 0.5679374389051809,
+        "wilson95": [
+          0.5373837974569072,
+          0.5979827664911813
+        ],
+        "answered": 881,
+        "status_counts": {
+          "ok": 881,
+          "abstain": 141,
+          "parse_error": 1
+        },
+        "helium_transfer_n": 0,
+        "helium_transfer_rate": 0,
+        "auto_publish_n": 624,
+        "auto_publish_coverage": 0.6099706744868035,
+        "published_seller_matches": 480,
+        "published_seller_precision": 0.7692307692307693,
+        "published_wilson95": [
+          0.7345858867470074,
+          0.8005810654818651
+        ],
+        "projected_5m_judge_usd": 1002.4301075268818,
+        "projected_5m_judge_krw": 1453523.6559139786,
+        "cost_per_item_usd": 0.00020048602150537636
+      },
+      "C+image": {
+        "n": 1023,
+        "seller_matches": 581,
+        "seller_agreement": 0.5679374389051809,
+        "wilson95": [
+          0.5373837974569072,
+          0.5979827664911813
+        ],
+        "answered": 889,
+        "status_counts": {
+          "ok": 889,
+          "abstain": 133,
+          "parse_error": 1
+        },
+        "helium_transfer_n": 0,
+        "helium_transfer_rate": 0,
+        "auto_publish_n": 584,
+        "auto_publish_coverage": 0.570869990224829,
+        "published_seller_matches": 455,
+        "published_seller_precision": 0.7791095890410958,
+        "published_wilson95": [
+          0.7437005145406466,
+          0.8108707820365106
+        ],
+        "projected_5m_judge_usd": 1529.325513196481,
+        "projected_5m_judge_krw": 2217521.9941348974,
+        "cost_per_item_usd": 0.0003058651026392962
+      },
+      "C3v2": {
+        "n": 1023,
+        "seller_matches": 594,
+        "seller_agreement": 0.5806451612903226,
+        "wilson95": [
+          0.5501603306957428,
+          0.6105265977318445
+        ],
+        "answered": 930,
+        "status_counts": {
+          "ok": 930,
+          "abstain": 93
+        },
+        "helium_transfer_n": 400,
+        "helium_transfer_rate": 0.39100684261974583,
+        "auto_publish_n": 623,
+        "auto_publish_coverage": 0.6089931573802542,
+        "published_seller_matches": 477,
+        "published_seller_precision": 0.7656500802568218,
+        "published_wilson95": [
+          0.730821990103858,
+          0.7972222152407049
+        ],
+        "projected_5m_judge_usd": 4861.76293255132,
+        "projected_5m_judge_krw": 7049556.252199414,
+        "cost_per_item_usd": 0.000972352586510264
+      },
+      "image_cascade": {
+        "n": 1023,
+        "seller_matches": 593,
+        "seller_agreement": 0.5796676441837733,
+        "wilson95": [
+          0.549176796799387,
+          0.6095624112836234
+        ],
+        "answered": 934,
+        "status_counts": {
+          "ok": 934,
+          "abstain": 89
+        },
+        "helium_transfer_n": 376,
+        "helium_transfer_rate": 0.3675464320625611,
+        "auto_publish_n": 624,
+        "auto_publish_coverage": 0.6099706744868035,
+        "published_seller_matches": 480,
+        "published_seller_precision": 0.7692307692307693,
+        "published_wilson95": [
+          0.7345858867470074,
+          0.8005810654818651
+        ],
+        "projected_5m_judge_usd": 5156.292864125122,
+        "projected_5m_judge_krw": 7476624.652981427,
+        "cost_per_item_usd": 0.0010312585728250244
+      },
+      "selective_image_cascade": {
+        "n": 1023,
+        "seller_matches": 594,
+        "seller_agreement": 0.5806451612903226,
+        "wilson95": [
+          0.5501603306957428,
+          0.6105265977318445
+        ],
+        "answered": 934,
+        "status_counts": {
+          "ok": 934,
+          "abstain": 89
+        },
+        "helium_transfer_n": 338,
+        "helium_transfer_rate": 0.3304007820136852,
+        "auto_publish_n": 669,
+        "auto_publish_coverage": 0.6539589442815249,
+        "published_seller_matches": 502,
+        "published_seller_precision": 0.750373692077728,
+        "published_wilson95": [
+          0.7162109005828782,
+          0.7816775627516536
+        ],
+        "projected_5m_judge_usd": 4571.94797653959,
+        "projected_5m_judge_krw": 6629324.565982405,
+        "cost_per_item_usd": 0.0009143895953079179
+      },
+      "C+image_cascade": {
+        "n": 1023,
+        "seller_matches": 598,
+        "seller_agreement": 0.5845552297165201,
+        "wilson95": [
+          0.5540956787758221,
+          0.6143821310300723
+        ],
+        "answered": 936,
+        "status_counts": {
+          "ok": 936,
+          "abstain": 87
+        },
+        "helium_transfer_n": 364,
+        "helium_transfer_rate": 0.35581622678396874,
+        "auto_publish_n": 584,
+        "auto_publish_coverage": 0.570869990224829,
+        "published_seller_matches": 455,
+        "published_seller_precision": 0.7791095890410958,
+        "published_wilson95": [
+          0.7437005145406466,
+          0.8108707820365106
+        ],
+        "projected_5m_judge_usd": 5550.618181818181,
+        "projected_5m_judge_krw": 8048396.363636362,
+        "cost_per_item_usd": 0.0011101236363636362
+      }
+    },
+    "paired_vs_C3v2": {
+      "text": {
+        "n": 1023,
+        "difference_pp": -2.7370478983382207,
+        "group_bootstrap95_pp": [
+          -3.539961427371801,
+          -1.9011406844106464
+        ],
+        "fixes": 12,
+        "regressions": 40,
+        "groups": 19
+      },
+      "C": {
+        "n": 1023,
+        "difference_pp": -2.2482893450635384,
+        "group_bootstrap95_pp": [
+          -3.3621517771373677,
+          -1.1761567866719935
+        ],
+        "fixes": 19,
+        "regressions": 42,
+        "groups": 19
+      },
+      "image": {
+        "n": 1023,
+        "difference_pp": -1.270772238514174,
+        "group_bootstrap95_pp": [
+          -2.634378905466496,
+          0.20182144349651915
+        ],
+        "fixes": 25,
+        "regressions": 38,
+        "groups": 19
+      },
+      "C+image": {
+        "n": 1023,
+        "difference_pp": -1.270772238514174,
+        "group_bootstrap95_pp": [
+          -2.6394378928589544,
+          0.09931725427001006
+        ],
+        "fixes": 30,
+        "regressions": 43,
+        "groups": 19
+      },
+      "image_cascade": {
+        "n": 1023,
+        "difference_pp": -0.09775171065493646,
+        "group_bootstrap95_pp": [
+          -0.5020080321285141,
+          0.3021224174057109
+        ],
+        "fixes": 2,
+        "regressions": 3,
+        "groups": 19
+      },
+      "selective_image_cascade": {
+        "n": 1023,
+        "difference_pp": 0,
+        "group_bootstrap95_pp": [
+          -0.2932551319648094,
+          0.29528286334897785
+        ],
+        "fixes": 1,
+        "regressions": 1,
+        "groups": 19
+      },
+      "C+image_cascade": {
+        "n": 1023,
+        "difference_pp": 0.39100684261974583,
+        "group_bootstrap95_pp": [
+          -0.2859934761568633,
+          1.1560845596056477
+        ],
+        "fixes": 7,
+        "regressions": 3,
+        "groups": 19
+      }
+    }
+  },
+  "primary": {
+    "image_cascade_vs_C3v2": {
+      "margin_pp": -1,
+      "passes": true
+    },
+    "image_only_vs_C3v2": {
+      "margin_pp": -2,
+      "passes": false,
+      "confirmatory": true
+    }
+  },
+  "metering": {
+    "calibration_usd": 0.061002000000000015,
+    "eval_usd": 0.7216441000000001,
+    "total_usd": 0.7826461000000001,
+    "calibration_calls": 200,
+    "eval_calls": 3092,
+    "eval_by_arm": {
+      "image": {
+        "n": 1023,
+        "micro": 205097.20000000016,
+        "tokens": 2034572,
+        "parse_errors": 1
+      },
+      "C": {
+        "n": 1046,
+        "micro": 203646.9,
+        "tokens": 2036469,
+        "parse_errors": 0
+      },
+      "C+image": {
+        "n": 1023,
+        "micro": 312899.9999999994,
+        "tokens": 3104320,
+        "parse_errors": 1
+      }
+    },
+    "calibration_by_arm": {
+      "C+image": {
+        "n": 200,
+        "micro": 61002.000000000015,
+        "tokens": 610020,
+        "parse_errors": 0
+      }
+    },
+    "attempts": 3094,
+    "missing_events": 4,
+    "usage_only_answers": 0,
+    "deferred_requests": 2,
+    "recovered_deferred": 0,
+    "unresolved_final": 2,
+    "eval_metered_usd": 0.7175361000000001,
+    "eval_estimated_reservation_usd": 0.004108,
+    "total_usd_including_reserved_estimate": 0.7826461000000001,
+    "total_usd_metered": 0.7785381000000001
+  },
+  "audit_preparation": {
+    "version": "v4",
+    "target": "C3v2",
+    "fixed_before_human_annotation": true,
+    "protocol_commit": "66cac36b04098c4e4737512dd2de702af2ab34e9",
+    "threshold_commit": "2b169eca6aa5a9f2ff103bc9016877ef84a5a77a",
+    "sampling_seed": 20261223,
+    "A_population": 641,
+    "C_population": 405,
+    "n": 170,
+    "A": 100,
+    "B": 20,
+    "C": 50,
+    "B_same_first_different_second": 20,
+    "B_different_first": 0,
+    "C_with_answer": 38,
+    "C_without_answer": 12,
+    "audit_map_sha256": "eae15be265961327a6427ac36fbfa2ddde41aad55fee9947b961baa9b46028a7",
+    "human_results": "pending; no human accuracy claim",
+    "v3_superseded": true,
+    "workbook_verification": {
+      "rows": 170,
+      "images": 168,
+      "taxonomy_paths": 11942,
+      "visible_sheets": 2,
+      "blank_human_fields": true,
+      "dropdown": true,
+      "no_hidden_rows_columns_or_comments": true,
+      "workbook_sha256": "19c9d63271ce2d19b529b86402e01f60f20b3a8cf7eb040622387a58d750e94e"
+    }
+  },
+  "resume_commit": "da6dd92225964b349be0d60ce77e8d8d924df296",
+  "audit_preparation_v3_superseded": {
+    "n": 170,
+    "A": 100,
+    "B": 20,
+    "C": 50,
+    "B_same_first_different_second": 20,
+    "B_different_first": 0,
+    "C_with_answer": 32,
+    "C_without_answer": 18,
+    "audit_map_sha256": "77c256e44f58bd144d0538b8b8e4cdf0087c6d3c225ef6cdb0a8abc04fab057e",
+    "human_results": "pending; no human accuracy claim"
+  },
+  "operating_decision": {
+    "retained": "C3v2",
+    "photo_and_context_experiments": "closed by author, no new calls",
+    "cost_scope": "judge inference only; excludes acquisition, image preprocessing, crawl/storage and human review"
+  },
+  "reference_provenance_clarification": {
+    "kst": "2026-12-23 17:41",
+    "name": "저자 검토 라벨(AI 초안)",
+    "statement": "Helium image/web draft; all 200 cases personally reviewed and finalized by author with draft visible, not blinded or independent.",
+    "thresholds_and_1046_metrics": "unchanged",
+    "latest_200_reaggregation": "human_gold200_author_aggregate.json"
+  }
+}

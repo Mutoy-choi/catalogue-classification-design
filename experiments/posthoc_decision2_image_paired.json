@@ -1,0 +1,477 @@
+{
+  "reference_provenance": "Author-reviewed labels (AI draft; 저자 검토 라벨(AI 초안)) with dated clarification 2026-12-23 17:41: Helium drafted via image/web, author reviewed all 200 with draft visible; not blinded or independent. This file retains historical early-version scores unchanged. Latest reference reaggregation in human_gold200_author_aggregate.json. Official F unchanged.",
+  "scope": "Post-hoc paired 200; threshold frozen from prior K text condition, not calibrated for image. Offline cascade uses original C1v2 answer only when route gate fails, no new Helium calls. Same-family/pooling bias.",
+  "n": 200,
+  "n_groups": 19,
+  "bootstrap_seed": 20261222,
+  "bootstrap_draws": 2000,
+  "route_min": 0.65,
+  "publish_min": 0.9505365010820377,
+  "metrics": {
+    "Decision_text": {
+      "n": 200,
+      "answered": 161,
+      "abstained_or_failed": 39,
+      "fallback_n": 0,
+      "decision_calls": 200,
+      "image_calls": 0,
+      "decision_cost_usd": 0.0179606,
+      "seller": {
+        "count": 108,
+        "rate": 0.54,
+        "wilson95": [
+          0.47082289188953336,
+          0.6076694820002854
+        ],
+        "weighted_rate": 0.5388484529805724
+      },
+      "strict": {
+        "count": 142,
+        "rate": 0.71,
+        "wilson95": [
+          0.6436252189922268,
+          0.7684597439293211
+        ],
+        "weighted_rate": 0.7094878678082863
+      },
+      "acceptable": {
+        "count": 145,
+        "rate": 0.725,
+        "wilson95": [
+          0.6593166064233036,
+          0.7822029967069264
+        ],
+        "weighted_rate": 0.7244737536775506
+      },
+      "publish": {
+        "n": 44,
+        "coverage": 0.22,
+        "seller": {
+          "count": 41,
+          "rate": 0.9318181818181818,
+          "wilson95": [
+            0.8177495562977846,
+            0.9765406040926183
+          ]
+        },
+        "strict": {
+          "count": 44,
+          "rate": 1,
+          "wilson95": [
+            0.9197043962415193,
+            0.9999999999999999
+          ]
+        },
+        "acceptable": {
+          "count": 44,
+          "rate": 1,
+          "wilson95": [
+            0.9197043962415193,
+            0.9999999999999999
+          ]
+        }
+      },
+      "hypothetical_cost_with_reused_C1_unit_proxy_usd": 0.0179606,
+      "hypothetical_cost_scaled_5m_usd": 449.01500000000004
+    },
+    "Decision_image": {
+      "n": 200,
+      "answered": 173,
+      "abstained_or_failed": 27,
+      "fallback_n": 0,
+      "decision_calls": 200,
+      "image_calls": 200,
+      "decision_cost_usd": 0.0397421,
+      "seller": {
+        "count": 118,
+        "rate": 0.59,
+        "wilson95": [
+          0.5207645903369209,
+          0.655843250915171
+        ],
+        "weighted_rate": 0.5888567554104168
+      },
+      "strict": {
+        "count": 153,
+        "rate": 0.765,
+        "wilson95": [
+          0.7015863111723746,
+          0.8184256658476741
+        ],
+        "weighted_rate": 0.7644829502152245
+      },
+      "acceptable": {
+        "count": 161,
+        "rate": 0.805,
+        "wilson95": [
+          0.7445595562538726,
+          0.8539447946559949
+        ],
+        "weighted_rate": 0.8045384487654925
+      },
+      "publish": {
+        "n": 50,
+        "coverage": 0.25,
+        "seller": {
+          "count": 46,
+          "rate": 0.92,
+          "wilson95": [
+            0.8116175308165717,
+            0.968450485911407
+          ]
+        },
+        "strict": {
+          "count": 50,
+          "rate": 1,
+          "wilson95": [
+            0.9286524008666414,
+            1
+          ]
+        },
+        "acceptable": {
+          "count": 50,
+          "rate": 1,
+          "wilson95": [
+            0.9286524008666414,
+            1
+          ]
+        }
+      },
+      "hypothetical_cost_with_reused_C1_unit_proxy_usd": 0.0397421,
+      "hypothetical_cost_scaled_5m_usd": 993.5525
+    },
+    "Cascade_text": {
+      "n": 200,
+      "answered": 176,
+      "abstained_or_failed": 24,
+      "fallback_n": 77,
+      "decision_calls": 200,
+      "image_calls": 0,
+      "decision_cost_usd": 0.0179606,
+      "seller": {
+        "count": 117,
+        "rate": 0.585,
+        "wilson95": [
+          0.5157391490134403,
+          0.6510571455024242
+        ],
+        "weighted_rate": 0.5836608180660874
+      },
+      "strict": {
+        "count": 157,
+        "rate": 0.785,
+        "wilson95": [
+          0.7229769265100339,
+          0.8362812374549242
+        ],
+        "weighted_rate": 0.7844380532292194
+      },
+      "acceptable": {
+        "count": 162,
+        "rate": 0.81,
+        "wilson95": [
+          0.7499876129240015,
+          0.8583282847220932
+        ],
+        "weighted_rate": 0.8094853132144879
+      },
+      "publish": {
+        "n": 44,
+        "coverage": 0.22,
+        "seller": {
+          "count": 41,
+          "rate": 0.9318181818181818,
+          "wilson95": [
+            0.8177495562977846,
+            0.9765406040926183
+          ]
+        },
+        "strict": {
+          "count": 44,
+          "rate": 1,
+          "wilson95": [
+            0.9197043962415193,
+            0.9999999999999999
+          ]
+        },
+        "acceptable": {
+          "count": 44,
+          "rate": 1,
+          "wilson95": [
+            0.9197043962415193,
+            0.9999999999999999
+          ]
+        }
+      },
+      "hypothetical_cost_with_reused_C1_unit_proxy_usd": 0.19200524,
+      "hypothetical_cost_scaled_5m_usd": 4800.130999999999
+    },
+    "Cascade_image": {
+      "n": 200,
+      "answered": 180,
+      "abstained_or_failed": 20,
+      "fallback_n": 69,
+      "decision_calls": 200,
+      "image_calls": 200,
+      "decision_cost_usd": 0.0397421,
+      "seller": {
+        "count": 119,
+        "rate": 0.595,
+        "wilson95": [
+          0.525797100813387,
+          0.6606222871749323
+        ],
+        "weighted_rate": 0.5936790834117452
+      },
+      "strict": {
+        "count": 159,
+        "rate": 0.795,
+        "wilson95": [
+          0.7337430194757748,
+          0.8451382379616379
+        ],
+        "weighted_rate": 0.7944563185748773
+      },
+      "acceptable": {
+        "count": 165,
+        "rate": 0.825,
+        "wilson95": [
+          0.7663556885175099,
+          0.8713948493372666
+        ],
+        "weighted_rate": 0.8245350639287098
+      },
+      "publish": {
+        "n": 50,
+        "coverage": 0.25,
+        "seller": {
+          "count": 46,
+          "rate": 0.92,
+          "wilson95": [
+            0.8116175308165717,
+            0.968450485911407
+          ]
+        },
+        "strict": {
+          "count": 50,
+          "rate": 1,
+          "wilson95": [
+            0.9286524008666414,
+            1
+          ]
+        },
+        "acceptable": {
+          "count": 50,
+          "rate": 1,
+          "wilson95": [
+            0.9286524008666414,
+            1
+          ]
+        }
+      },
+      "hypothetical_cost_with_reused_C1_unit_proxy_usd": 0.19570418,
+      "hypothetical_cost_scaled_5m_usd": 4892.6044999999995
+    },
+    "Cascade_text_then_image": {
+      "n": 200,
+      "answered": 180,
+      "abstained_or_failed": 20,
+      "fallback_n": 68,
+      "decision_calls": 277,
+      "image_calls": 77,
+      "decision_cost_usd": 0.033136900000000004,
+      "seller": {
+        "count": 119,
+        "rate": 0.595,
+        "wilson95": [
+          0.525797100813387,
+          0.6606222871749323
+        ],
+        "weighted_rate": 0.5936790834117452
+      },
+      "strict": {
+        "count": 159,
+        "rate": 0.795,
+        "wilson95": [
+          0.7337430194757748,
+          0.8451382379616379
+        ],
+        "weighted_rate": 0.7944563185748773
+      },
+      "acceptable": {
+        "count": 165,
+        "rate": 0.825,
+        "wilson95": [
+          0.7663556885175099,
+          0.8713948493372666
+        ],
+        "weighted_rate": 0.8245350639287098
+      },
+      "publish": {
+        "n": 44,
+        "coverage": 0.22,
+        "seller": {
+          "count": 41,
+          "rate": 0.9318181818181818,
+          "wilson95": [
+            0.8177495562977846,
+            0.9765406040926183
+          ]
+        },
+        "strict": {
+          "count": 44,
+          "rate": 1,
+          "wilson95": [
+            0.9197043962415193,
+            0.9999999999999999
+          ]
+        },
+        "acceptable": {
+          "count": 44,
+          "rate": 1,
+          "wilson95": [
+            0.9197043962415193,
+            0.9999999999999999
+          ]
+        }
+      },
+      "hypothetical_cost_with_reused_C1_unit_proxy_usd": 0.18683866000000002,
+      "hypothetical_cost_scaled_5m_usd": 4670.9665
+    }
+  },
+  "paired": {
+    "Decision_image_minus_Decision_text": {
+      "seller": {
+        "delta": 0.05,
+        "gained": 11,
+        "lost": 1,
+        "group_bootstrap_95": [
+          0.015625,
+          0.0861244019138756
+        ],
+        "n": 200
+      },
+      "strict": {
+        "delta": 0.055,
+        "gained": 14,
+        "lost": 3,
+        "group_bootstrap_95": [
+          0.010101010101010102,
+          0.10552763819095477
+        ],
+        "n": 200
+      },
+      "acceptable": {
+        "delta": 0.08,
+        "gained": 18,
+        "lost": 2,
+        "group_bootstrap_95": [
+          0.04040404040404041,
+          0.12560386473429952
+        ],
+        "n": 200
+      }
+    },
+    "Cascade_image_minus_Cascade_text": {
+      "seller": {
+        "delta": 0.01,
+        "gained": 2,
+        "lost": 0,
+        "group_bootstrap_95": [
+          0,
+          0.025252525252525252
+        ],
+        "n": 200
+      },
+      "strict": {
+        "delta": 0.01,
+        "gained": 2,
+        "lost": 0,
+        "group_bootstrap_95": [
+          0,
+          0.024752475247524754
+        ],
+        "n": 200
+      },
+      "acceptable": {
+        "delta": 0.015,
+        "gained": 3,
+        "lost": 0,
+        "group_bootstrap_95": [
+          0,
+          0.03278688524590164
+        ],
+        "n": 200
+      }
+    },
+    "Cascade_text_then_image_minus_Cascade_text": {
+      "seller": {
+        "delta": 0.01,
+        "gained": 2,
+        "lost": 0,
+        "group_bootstrap_95": [
+          0,
+          0.025252525252525252
+        ],
+        "n": 200
+      },
+      "strict": {
+        "delta": 0.01,
+        "gained": 2,
+        "lost": 0,
+        "group_bootstrap_95": [
+          0,
+          0.024752475247524754
+        ],
+        "n": 200
+      },
+      "acceptable": {
+        "delta": 0.015,
+        "gained": 3,
+        "lost": 0,
+        "group_bootstrap_95": [
+          0,
+          0.03278688524590164
+        ],
+        "n": 200
+      }
+    }
+  },
+  "metering": {
+    "complete": true,
+    "settled_predictions": 400,
+    "attempts": 400,
+    "stop": null,
+    "usd_est": 0.05770270000000005,
+    "held_usd": 0,
+    "usd_by_arm": {
+      "text": 0.017960599999999993,
+      "image": 0.03974210000000003
+    },
+    "wall_seconds": 288.2189999995753
+  },
+  "tokens": {
+    "text": {
+      "mean": 898.03,
+      "median": 889,
+      "min": 711,
+      "max": 1206
+    },
+    "image": {
+      "mean": 1987.105,
+      "median": 1979,
+      "min": 1802,
+      "max": 2272
+    },
+    "image_only": {
+      "mean": 1087.075,
+      "median": 1089,
+      "min": 1050,
+      "max": 1116
+    }
+  },
+  "C1_fallback_unit_usd_plan_proxy": 0.00226032,
+  "reference_provenance_history": [
+    "Gemini Helium-produced image/web reference; agreement, not human truth. Seller labels also noisy. F unchanged."
+  ]
+}

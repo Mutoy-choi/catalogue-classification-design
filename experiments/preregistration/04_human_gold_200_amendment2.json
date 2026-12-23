@@ -1,0 +1,48 @@
+{
+  "parent_protocol": "04_human_gold_200.json",
+  "parent_chat_amendment": "04_human_gold_200_chat_amendment.json",
+  "reason": "Observed 57/200 Astra abstentions; freeze before any human annotation or scoring. Original primary and official F values unchanged.",
+  "annotation": {
+    "candidate_count": 5,
+    "padding": "Keep every original distinct choice, append distinct retrieval ranks 4 onward until exactly five. Fail rather than discard existing choices.",
+    "shuffle": "Deterministic per-case Fisher-Yates LCG, base seed 20261223. Roster and case IDs unchanged.",
+    "privacy": "Archive blank old workbooks and source map locally; publish no individual data."
+  },
+  "scoring": {
+    "unchanged_primary": true,
+    "model_display_name": "Astra (ChatGPT \ucc44\ud305, low)",
+    "secondary_A": "Paired comparison only among cases where both Astra and C1v2 have valid leaf predictions; report paired denominator, both-answered coverage, original strict/acceptable rules and undecidable handling.",
+    "secondary_B": "Replace each model's abstentions with original search rank 1; keep execution failures incorrect. Paired full 200 comparison with original strict/acceptable and undecidable handling.",
+    "abstention_analysis": "Report each model's abstention rate and among its abstentions the proportion with any human-accepted leaf (best or alternative) in original Top20; also best-only inclusion and denominators with/without human-undecidable.",
+    "intervals": "Original page-group bootstrap, 2000 draws, seed 20261222; no primary changes."
+  },
+  "chat_protocol_audit": {
+    "batches": [
+      5,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15
+    ],
+    "answers": 143,
+    "abstentions": 57,
+    "failures": 0,
+    "abstention_by_chronological_50": [
+      12,
+      9,
+      20,
+      16
+    ],
+    "tool_use": "14 input delivery records and 14 JSON responses; no recorded web or other task tool calls. Platform internals not observable.",
+    "limitations": "One shared chat; chronology differences may reflect case composition or context. Not a controlled model-only API comparison."
+  }
+}
