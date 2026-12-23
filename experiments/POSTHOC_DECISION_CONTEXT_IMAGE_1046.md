@@ -4,7 +4,7 @@
 - 기존 F Shopify 1,246건에서 보정용 200건 제외. 1,046건은 이번 조건에 대한 새 비교 표본이지만, 처음 보는 독립 데이터는 아니다. 판매자 라벨 일치율을 보고하며 사람 정답 정확도라고 부르지 않는다.
 - 동일 Top20, Decision 2 텍스트/C 카드·예시/대표 사진/C+사진. 기존 텍스트 Decision, Helium C1v2/C3v2 재사용. 신규 Helium 호출 없음.
 - 사진 전달 가능 1,023/1,046(97.8%); 19장 크기, 4장 content screen 제외. 사진 불가에는 기존 텍스트 또는 C 사용. 사진 가능 1,023건 결과도 JSON에 별도 제공.
-- 200건 Helium 이미지·웹 참고 판정에서 Wilson 95% 하한 93% 기준으로 자동 확정 임계값 고정. 참고 라벨은 독립 사람 정답이 아니다.
+- 200건 저자 검토 라벨(AI 초안)에서 Wilson 95% 하한 93% 기준으로 해당 실험의 자동 확정 임계값을 고정했다. 2026-12-23 17:41 KST 저자는 Helium 이미지·웹 초안을 200건 전부 직접 검토했다고 명확히 밝혔다. 초안을 본 검토이므로 블라인드/독립 사람 정답이 아니다. [출처 및 최신 200건 재집계](HUMAN_GOLD200_AUTHOR_RESULTS.md). 이 실험의 고정 임계값과 1,046건 판매자 일치 수치는 유지한다.
 - 프로토콜 [e68383a](preregistration/06_decision_context_image_1046_amendment.json), [2b169ec 임계값](preregistration/06_decision_context_image_1046_thresholds.json), [da6dd92 재개](preregistration/06_decision_context_image_1046_resume.json). 라우팅은 0.65 고정. 모델 비교·라우팅·임계값은 결과를 본 뒤 변경하지 않았다. 모델 결과 집계 후, 사람 판정 시작 전 저자 요청으로 검수 표본만 [66cac36 v4 규칙](preregistration/06_decision_context_image_1046_audit_v4.json)에 따라 변경했다. F 공식 파일 및 README 미변경.
 
 ## 결과 (모두 동일한 1,046건)
