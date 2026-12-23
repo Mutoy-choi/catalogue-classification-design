@@ -378,6 +378,28 @@
       "fixes": 22,
       "regressions": 17,
       "groups": 19
+    },
+    "image_minus_text": {
+      "n": 1046,
+      "difference_pp": 1.4340344168260037,
+      "group_bootstrap95_pp": [
+        0.19339570004463622,
+        2.7650979977904826
+      ],
+      "fixes": 31,
+      "regressions": 16,
+      "groups": 19
+    },
+    "image_minus_text_eligible_only": {
+      "n": 1023,
+      "difference_pp": 1.466275659824047,
+      "group_bootstrap95_pp": [
+        0.19684555470389212,
+        2.8275402469558926
+      ],
+      "fixes": 31,
+      "regressions": 16,
+      "groups": 19
     }
   },
   "eligible_subset": {
@@ -738,6 +760,38 @@
     "total_usd_metered": 0.7785381000000001
   },
   "audit_preparation": {
+    "version": "v4",
+    "target": "C3v2",
+    "fixed_before_human_annotation": true,
+    "protocol_commit": "66cac36b04098c4e4737512dd2de702af2ab34e9",
+    "threshold_commit": "2b169eca6aa5a9f2ff103bc9016877ef84a5a77a",
+    "sampling_seed": 20261223,
+    "A_population": 641,
+    "C_population": 405,
+    "n": 170,
+    "A": 100,
+    "B": 20,
+    "C": 50,
+    "B_same_first_different_second": 20,
+    "B_different_first": 0,
+    "C_with_answer": 38,
+    "C_without_answer": 12,
+    "audit_map_sha256": "eae15be265961327a6427ac36fbfa2ddde41aad55fee9947b961baa9b46028a7",
+    "human_results": "pending; no human accuracy claim",
+    "v3_superseded": true,
+    "workbook_verification": {
+      "rows": 170,
+      "images": 168,
+      "taxonomy_paths": 11942,
+      "visible_sheets": 2,
+      "blank_human_fields": true,
+      "dropdown": true,
+      "no_hidden_rows_columns_or_comments": true,
+      "workbook_sha256": "19c9d63271ce2d19b529b86402e01f60f20b3a8cf7eb040622387a58d750e94e"
+    }
+  },
+  "resume_commit": "da6dd92225964b349be0d60ce77e8d8d924df296",
+  "audit_preparation_v3_superseded": {
     "n": 170,
     "A": 100,
     "B": 20,
@@ -749,5 +803,9 @@
     "audit_map_sha256": "77c256e44f58bd144d0538b8b8e4cdf0087c6d3c225ef6cdb0a8abc04fab057e",
     "human_results": "pending; no human accuracy claim"
   },
-  "resume_commit": "da6dd92225964b349be0d60ce77e8d8d924df296"
+  "operating_decision": {
+    "retained": "C3v2",
+    "photo_and_context_experiments": "closed by author, no new calls",
+    "cost_scope": "judge inference only; excludes acquisition, image preprocessing, crawl/storage and human review"
+  }
 }
