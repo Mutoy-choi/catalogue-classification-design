@@ -1,0 +1,417 @@
+{
+  "stage": "post-hoc prospective frozen protocol for Decision 2 context/image comparison; awaiting author review before any new provider call",
+  "registered_utc": "2026-12-23T03:54:45.099Z",
+  "base_branch": "eval/human-gold-200",
+  "base_commit": "fc8e3a54dc3d691803e99f9812e7d5033cb25cde",
+  "protected": [
+    "main",
+    "README.md",
+    "experiments/RESULTS.md",
+    "experiments/FOLLOWUP_RESULTS.md",
+    "experiments/f_aggregate_review.json",
+    "existing preregistration files"
+  ],
+  "zero_calls_until_author_review": true,
+  "reference": {
+    "name": "Helium 이미지·웹 참고 판정",
+    "provenance": "Helium-generated, AI-assisted reference with limited author corrections, pooled candidate and model-family bias. Not independent human truth.",
+    "latest": {
+      "file": "gold200_reference_revision_20261222_1900.private.json",
+      "sha256": "fc5f5dddf581567fb36c0f219f869bf09ec52f7f1c463c3f2ddde38bec69262b",
+      "changed_rows_vs_latest": 0,
+      "changed_scoring_fields_vs_latest": 0
+    },
+    "revision_comparison": [
+      {
+        "file": "gold200_author_review_decoded.private.json",
+        "sha256": "b3ea7309115696bf9e4fe3b4be84d9ac0612d2aa36f0c5bcd0c9d74e0325bbba",
+        "changed_rows_vs_latest": 13,
+        "changed_scoring_fields_vs_latest": 7
+      },
+      {
+        "file": "gold200_reference_revision_20261222_1738.private.json",
+        "sha256": "305977549c1b20fb279681206f92b62cb8df032cb214b26fbd9276dabf2761f1",
+        "changed_rows_vs_latest": 1,
+        "changed_scoring_fields_vs_latest": 1
+      },
+      {
+        "file": "gold200_reference_revision_20261222_1900.private.json",
+        "sha256": "fc5f5dddf581567fb36c0f219f869bf09ec52f7f1c463c3f2ddde38bec69262b",
+        "changed_rows_vs_latest": 0,
+        "changed_scoring_fields_vs_latest": 0
+      }
+    ],
+    "reference_marked_no_leaf_latest": 18,
+    "original_marked_no_leaf": 19,
+    "no_leaf_caution": "Original 19, latest 18 after a reference correction; reference's unverified marking only. No-leaf/undecidable remain in denominator, no official F changes.",
+    "recount": {
+      "A": {
+        "n": 200,
+        "answered": 161,
+        "seller": 108,
+        "strict": 141,
+        "acceptable": 144,
+        "threshold": 0.5030294185430282,
+        "calibrated": true,
+        "selected": 141,
+        "selected_acceptable": 134,
+        "wilson": [
+          0.9010743041142573,
+          0.975746469675512
+        ]
+      },
+      "B": {
+        "n": 200,
+        "answered": 162,
+        "seller": 110,
+        "strict": 145,
+        "acceptable": 149,
+        "threshold": 0.502797149412355,
+        "calibrated": true,
+        "selected": 144,
+        "selected_acceptable": 137,
+        "wilson": [
+          0.9030643158343583,
+          0.9762560117448444
+        ]
+      },
+      "C": {
+        "n": 200,
+        "answered": 169,
+        "seller": 111,
+        "strict": 148,
+        "acceptable": 153,
+        "threshold": 0.5502365872949875,
+        "calibrated": true,
+        "selected": 144,
+        "selected_acceptable": 137,
+        "wilson": [
+          0.9030643158343583,
+          0.9762560117448444
+        ]
+      },
+      "D": {
+        "n": 200,
+        "answered": 164,
+        "seller": 109,
+        "strict": 143,
+        "acceptable": 149,
+        "threshold": 0.5055031674882312,
+        "calibrated": true,
+        "selected": 142,
+        "selected_acceptable": 135,
+        "wilson": [
+          0.901746654347206,
+          0.9759187299340261
+        ]
+      },
+      "text": {
+        "n": 200,
+        "answered": 161,
+        "seller": 108,
+        "strict": 141,
+        "acceptable": 144,
+        "threshold": 0.5030294185430282,
+        "calibrated": true,
+        "selected": 141,
+        "selected_acceptable": 134,
+        "wilson": [
+          0.9010743041142573,
+          0.975746469675512
+        ]
+      },
+      "image": {
+        "n": 200,
+        "answered": 173,
+        "seller": 118,
+        "strict": 152,
+        "acceptable": 159,
+        "threshold": 0.6347671443819474,
+        "calibrated": true,
+        "selected": 134,
+        "selected_acceptable": 128,
+        "wilson": [
+          0.9057552772644654,
+          0.9793195111466114
+        ]
+      },
+      "seller": {
+        "n": 200,
+        "answered": 200,
+        "seller": 200,
+        "strict": 119,
+        "acceptable": 122,
+        "threshold": null,
+        "calibrated": false,
+        "selected": 0,
+        "selected_acceptable": 0,
+        "wilson": null
+      },
+      "C1v2": {
+        "n": 200,
+        "answered": 176,
+        "seller": 116,
+        "strict": 155,
+        "acceptable": 160,
+        "threshold": null,
+        "calibrated": false,
+        "selected": 0,
+        "selected_acceptable": 0,
+        "wilson": null
+      },
+      "C3v2": {
+        "n": 200,
+        "answered": 176,
+        "seller": 117,
+        "strict": 156,
+        "acceptable": 161,
+        "threshold": null,
+        "calibrated": false,
+        "selected": 0,
+        "selected_acceptable": 0,
+        "wilson": null
+      },
+      "Decision": {
+        "n": 200,
+        "answered": 161,
+        "seller": 108,
+        "strict": 141,
+        "acceptable": 144,
+        "threshold": null,
+        "calibrated": false,
+        "selected": 0,
+        "selected_acceptable": 0,
+        "wilson": null
+      },
+      "cascade_A": {
+        "n": 200,
+        "answered": 176,
+        "seller": 117,
+        "strict": 156,
+        "acceptable": 161,
+        "threshold": 0.6512830187055394,
+        "calibrated": true,
+        "selected": 123,
+        "selected_acceptable": 121,
+        "wilson": [
+          0.9426495637343935,
+          0.9955294914925021
+        ]
+      },
+      "cascade_B": {
+        "n": 200,
+        "answered": 176,
+        "seller": 117,
+        "strict": 156,
+        "acceptable": 161,
+        "threshold": 0.6614763591533294,
+        "calibrated": true,
+        "selected": 125,
+        "selected_acceptable": 122,
+        "wilson": [
+          0.9318110017162228,
+          0.9918047434734504
+        ]
+      },
+      "cascade_C": {
+        "n": 200,
+        "answered": 176,
+        "seller": 119,
+        "strict": 154,
+        "acceptable": 161,
+        "threshold": 0.6769180902419939,
+        "calibrated": true,
+        "selected": 127,
+        "selected_acceptable": 123,
+        "wilson": [
+          0.9218126552939787,
+          0.9876849999032036
+        ]
+      },
+      "cascade_D": {
+        "n": 200,
+        "answered": 176,
+        "seller": 118,
+        "strict": 155,
+        "acceptable": 162,
+        "threshold": 0.6612972136996741,
+        "calibrated": true,
+        "selected": 126,
+        "selected_acceptable": 124,
+        "wilson": [
+          0.9439712362150748,
+          0.9956361981751772
+        ]
+      },
+      "cascade_text": {
+        "n": 200,
+        "answered": 176,
+        "seller": 117,
+        "strict": 156,
+        "acceptable": 161,
+        "threshold": 0.6512830187055394,
+        "calibrated": true,
+        "selected": 123,
+        "selected_acceptable": 121,
+        "wilson": [
+          0.9426495637343935,
+          0.9955294914925021
+        ]
+      },
+      "cascade_image": {
+        "n": 200,
+        "answered": 180,
+        "seller": 119,
+        "strict": 158,
+        "acceptable": 163,
+        "threshold": 0.6529540251001518,
+        "calibrated": true,
+        "selected": 131,
+        "selected_acceptable": 127,
+        "wilson": [
+          0.9241193283504455,
+          0.9880630306639259
+        ]
+      },
+      "selective_image": {
+        "n": 200,
+        "answered": 180,
+        "seller": 119,
+        "strict": 158,
+        "acceptable": 163,
+        "threshold": 0.6512830187055394,
+        "calibrated": true,
+        "selected": 132,
+        "selected_acceptable": 128,
+        "wilson": [
+          0.9246748910807321,
+          0.9881539395023935
+        ]
+      }
+    },
+    "equality_checks": {
+      "A_vs_previous_text": 200,
+      "old_cascade_vs_frozen_C3v2": 200
+    }
+  },
+  "population": {
+    "original_F_n": 1246,
+    "calibration_n": 200,
+    "eval_n": 1046,
+    "eval_groups": 19,
+    "eval_roster_sha256": "cf04bd9bb204876a69e80a9534fc8dd4bacf8d0676fe47ff53a58486a7ec0f15",
+    "manifest_sha256": "22b382089bedbe5dfedaa247df01a268c36b9fcfb6de6764f56f1959b7b73ce6",
+    "fixed_predictions_sha256": {
+      "Decision": "7292c4282723810592467410d6bca28836547b8dd73c3ce3486d1da5c96e3a6a",
+      "C1v2": "7cc0995be85f874fe8fb3e39e15a84b36a25cf55adc10c9f579b687bae0f53b1",
+      "C3v2": "3809c3a6a5578b62f9d835f6cc8a1f844fd95b00b6a58f3e85a1a7bdc3c331c3"
+    },
+    "official_aggregate_sha256": "c894508a7ab003acba99ed580c34249a2576b088100cff9e764e4103337da127",
+    "reconstructed_C3v2_pred_matches_F": 1246,
+    "scope": "New comparison subset for these conditions, not an untouched independently sampled dataset. Same 19 page groups; 200 completely excluded from 1046."
+  },
+  "inputs": {
+    "model": "gemini-decision-2",
+    "location": "global",
+    "text": "Reuse F Decision response; preserve original screened title, original detail prefix <=520 chars, same five registered training-example title/path pairs, same ordered Top20 plus no_candidate/insufficient and same leaf question.",
+    "C": "Reproduce context experiment C: original title and five examples, detail prefix up to 6000 chars of screened public description, 20 path-derived cards (leaf name, parent scope, up to 2 category-specific screened K/P example titles) with exact prior card note. No invented definitions, no sibling contrast. Fixed donor source, exact normalized-title and TF-IDF >=0.90 exclusions against evaluation titles; retain registered train-pool provenance restrictions. No seller/reference/model answers as evidence. If a donor cannot be verified or passes duplicate threshold, exclude it; record counts. Freeze private payload and hashes before dispatch.",
+    "image": "Same original text/prompt and candidate order; add one verified public dataset representative JPEG/PNG original <=1MB, PIL validated, metadata removed, longest side <=768px. Screen for personally identifying material and disallowed content; other data stays local. Existing 823 ready images of 1046 are only a preflight availability count; screen all before use, optionally recover remaining from pinned public source locally. If unavailable or rejected, image arm uses fixed text response, C+image arm uses C text response; log missing and fallback separately. No unsafe text sent; blocked C uses corresponding fixed baseline and flagged. No item-level inputs in GitHub.",
+    "C_plus_image": "Exactly C text plus same image bytes used in image arm; no other changes.",
+    "hashes": {
+      "F_text": "e683969442b44cf35ffe5b7c3b83ac2b2b17eff8f2148968baeda191185d7632",
+      "F_examples": "2286ed0452ffa98871e8753e03d11938738380e2c9920768bc9d17ae9afd261c",
+      "K_examples": "6975d4e465e2f05f149c04254f27fef43bd60a3a583cf94aae50e8abe4bd85b7",
+      "P_examples": "ca0abc2db23136f3c92f3930ece82c55f9992b6ba763f7c59d2db3aff9a1065a",
+      "prior_context_plan": "93d038b5c9ef2381d23e0df4beff950ed2c2723f30eb2bfb5e88c49852715bd0",
+      "prior_context_runner": "325fc7c2facd724e3dcc716d2bc608908d6b6c1cae04e273100449e010c7adbf",
+      "prior_context_predictions": "bbbed59a05dcd6f65961fb57f3413a3c70a0a5498bf129512ab48c7aa84fea7a",
+      "prior_paired_inputs": "bbc174d66f3d3354976460029140f1b9db3dcfa16940fb6938feb0d14cdb3ed9",
+      "prior_paired_predictions": "7e2fe0a2a4ad1142896c2c98d5bb70ad6d3c22d09e0fbf099f6ca05e2acc3fa8"
+    }
+  },
+  "new_calls": {
+    "calibration_extra": "C+image was not run on the original 200. To honor per-condition threshold selection, after author approval run C+image on the fixed original 200 only, using frozen C payload and identical approved image. Calibrate/commit that threshold before any of the 1046 calls; never use 1046 labels for tuning. No extra Helium calls. If 200 calibration cannot be completed, stop and report (do not silently infer a threshold). Included in $2.",
+    "eval_arms": [
+      "C",
+      "image",
+      "C+image"
+    ],
+    "eval_max_requested": 3138,
+    "calibration_max_requested": 200,
+    "order_seed": 20261223,
+    "concurrency": 1,
+    "pacing_seconds": 0.55,
+    "backoff_seconds": [
+      30,
+      60,
+      120
+    ],
+    "unknown_transport": "hold estimated charge and stop; do not retry unknown delivery; preserve partial log",
+    "stage_cap_usd": 2,
+    "overall_stop_usd": 95,
+    "estimate_usd": "approximately $0.8 using prior measured C and image token counts, before privacy/missing-image fallback. Meter actual usage; reserve worst-case separately, do not treat image base64 bytes as text tokens. A 5-item smoke check and conservative usage reservation before continuing."
+  },
+  "structures": {
+    "standalone": [
+      "text",
+      "C",
+      "image",
+      "C+image"
+    ],
+    "cascades": [
+      "C3v2 frozen text→C1v2",
+      "image→C1v2",
+      "text→selective image→C1v2",
+      "C+image→C1v2"
+    ],
+    "route": 0.65,
+    "route_rule": "valid candidate and score>=0.65 keeps Decision; otherwise escalate. Selective first checks text, then photo only if needed and available, then C1. C1 uses existing answer; no new Helium. All failures and abstains count as seller mismatch. Auto-publication separate from routing; in cascades only the accepted Decision outputs have applicable calibrated scores, not C1 fallback."
+  },
+  "analysis": {
+    "primary": {
+      "metric": "seller reference exact path agreement over all 1046 (not human accuracy)",
+      "CI": "paired page-group bootstrap, 2000 resamples seed 20261222, matching existing scorer; lower > margin required",
+      "tests": [
+        {
+          "comparison": "image→C1v2 minus frozen C3v2",
+          "margin_pp": -1
+        },
+        {
+          "comparison": "image standalone minus frozen C3v2",
+          "margin_pp": -2,
+          "confirmatory_only_after_test1_pass": true
+        }
+      ],
+      "interpretation": "failure to pass is inconclusive, not equivalent/inferior by itself; a point estimate alone insufficient. Other comparisons exploratory."
+    },
+    "metrics": [
+      "all-item agreement + Wilson",
+      "reply coverage",
+      "paired corrections/regressions",
+      "group bootstrap intervals",
+      "Helium transfer rate",
+      "actual decision API input usage",
+      "5000000 product hypothetical judge API cost at measured input cost and C1 proxy $0.00226032, FX 1450 KRW/USD",
+      "additional agreement per cost and incremental cost per added correct if positive delta (else undefined/negative tradeoff explained)",
+      "execution failures/privacy and missing photo counts"
+    ],
+    "cost": "Separate Helium routing frequency and auto-publication coverage; no storage, embedding, human review or web-search cost bundled as model cost. Baseline costs reused for hypothetical calculations.",
+    "threshold": {
+      "calibration_reference": "Latest same 200 Helium image/web reference; allowed agreement includes alternative valid paths; choose smallest observed score among valid candidates whose selected Wilson 95% lower >=.90, else fixed .9505. Report n,k,interval, threshold feasibility. No retune after evaluation starts.",
+      "text": 0.5030294185430282,
+      "C": 0.5502365872949875,
+      "image": 0.6347671443819474,
+      "C_plus_image": "pending frozen 200 C+image calibration; must commit separately before 1046",
+      "cascade_threshold_note": "Apply corresponding input condition threshold to accepted Decision answers; route stays .65; for selective use threshold corresponding to stage that produced the accepted answer. Report selected coverage and seller precision/Wilson on 1046. Lower than .65 direct publication threshold does not change cascade routing; do not call AI-reference calibration proof of actual precision."
+    }
+  },
+  "audit": {
+    "seed": 20261223,
+    "eligible": "1046 only; fixed image direct arm threshold; sample A 100 valid auto-publication, C 50 not automatically selected; disjoint random samples without replacement. B 20 different products, randomly choose a candidate with different top-level path from model selection; exclude A/C rows. Select and hash before review; stop/report if insufficient rather than change n.",
+    "A": "100 cases; correct /100, don't know as incorrect; Wilson 95% lower >=.90 equivalent to >=96/100, separately exclude unknown with denominator reported. Do not enlarge after results.",
+    "B": "20 candidate swaps, intentionally different top-level paths, QC not precision denominator. If >=3 rated correct, no final A claim until re-review; alternate may genuinely fit, so independently check disputed controls before deciding failure.",
+    "C": "50 non-auto-selected items, separately report correct/wrong/unknown and optional human alternative; no primary precision denominator.",
+    "excel": "Single randomized workbook; full taxonomy sheet; columns product name, detail, photo, candidate path (or no path if abstained), correct/wrong/don't know dropdown, optional correct category; no scores, source, A/B/C, prior answers, labels or hidden metadata. Separate private map. Author to annotate independently without AI. No row-level labels, images or workbook commit."
+  },
+  "deliverables": "Protocol commit and author review before any provider request; then prep private hashed inputs, calibration threshold separate commit, evaluation calls, aggregate-only report/code and tests on this branch, audit workbook local only. No modification to frozen files or main. Verified read-only preflight: F roster exact, 1046 excludes 200, reconstruction matches 1246/1246. No new provider request or spend as of commit."
+}
