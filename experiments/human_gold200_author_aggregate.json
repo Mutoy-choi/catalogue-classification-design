@@ -1,5 +1,5 @@
 {
-  "scope": "Post-hoc agreement against a Gemini Helium-produced image/web reference worksheet, not independently human-labeled gold. Original F unchanged.",
+  "scope": "Post-hoc agreement with author-reviewed labels (AI draft), not independent gold. Historical metrics retain earliest saved completed reference version. Latest reaggregation stored in author_reviewed_ai_draft_20261223. Official F unchanged.",
   "source": "gold200_author_ranked_ko_review_completed.xlsx (user-submitted, parsed worksheet)",
   "roster": {
     "n": 200,
@@ -477,7 +477,7 @@
       "short_desc_under_100": 7
     }
   },
-  "source_review": "Gemini Helium-produced reference (user clarification); ranked display, Korean AI suggestions, images and web lookup. Human full review not confirmed. Exact Helium configuration and execution logs not supplied.",
+  "source_review": "Author reports full review of Helium image/web draft for 200 products; seen draft and candidate pool, not independent/blinded; exact pure raw draft and model execution logs unavailable.",
   "image_web_rescue": {
     "status": "completed",
     "n": 57,
@@ -587,9 +587,11 @@
     }
   },
   "reference_provenance": {
-    "correction_kst": "2026-12-22 17:01",
-    "source": "User clarified the submitted 200-case worksheet was produced by Gemini Helium using images/web search; independent full human adjudication is unverified.",
-    "metric_semantics": "All historical strict/acceptable/correct/accuracy field names in this aggregate denote agreement with this AI reference only. They are not human-gold or objective accuracy. Same-model-family and candidate-pooling biases apply.",
+    "correction_kst": "2026-12-23 17:41",
+    "label_name": "저자 검토 라벨(AI 초안)",
+    "source": "Author stated Helium drafted all 200 labels with image and web lookup; author personally reviewed every case with draft visible and finalized. Not blinded or independent human gold.",
+    "historical_correction_preserved": true,
+    "metric_semantics": "Agreement with author-reviewed AI-draft-assisted labels, not independent objective accuracy. Prior numerical fields below retain earliest saved completed version only; latest reaggregation is separate.",
     "official_F": "unchanged"
   },
   "text_only_coverage": {
@@ -622,5 +624,329 @@
       }
     },
     "note": "The 10% abstention rate is not the fraction needing validation. F original labels and rates unchanged."
+  },
+  "reference_provenance_history": [
+    {
+      "correction_kst": "2026-12-22 17:01",
+      "source": "User clarified the submitted 200-case worksheet was produced by Gemini Helium using images/web search; independent full human adjudication is unverified.",
+      "metric_semantics": "All historical strict/acceptable/correct/accuracy field names in this aggregate denote agreement with this AI reference only. They are not human-gold or objective accuracy. Same-model-family and candidate-pooling biases apply.",
+      "official_F": "unchanged"
+    }
+  ],
+  "source_review_history": [
+    "Gemini Helium-produced reference (user clarification); ranked display, Korean AI suggestions, images and web lookup. Human full review not confirmed. Exact Helium configuration and execution logs not supplied."
+  ],
+  "author_reviewed_ai_draft_20261223": {
+    "reference_sha256": "fc5f5dddf581567fb36c0f219f869bf09ec52f7f1c463c3f2ddde38bec69262b",
+    "earliest_decoded_sha256": "b3ea7309115696bf9e4fe3b4be84d9ac0612d2aa36f0c5bcd0c9d74e0325bbba",
+    "source_hashes": {
+      "stage": "3f6803d67189b2bd23becc6e4bac3d0d975346d3fd29f080b1d9b531949a53cb",
+      "f_cascade": "3809c3a6a5578b62f9d835f6cc8a1f844fd95b00b6a58f3e85a1a7bdc3c331c3",
+      "f_manifest": "22b382089bedbe5dfedaa247df01a268c36b9fcfb6de6764f56f1959b7b73ce6"
+    },
+    "n": 200,
+    "groups": 19,
+    "mapped_primary": 182,
+    "marked_no_leaf": 18,
+    "version_changes_vs_earliest_completed": {
+      "primary": 3,
+      "acceptable_set": 7,
+      "no_leaf": 1,
+      "label_any": 7,
+      "confidence": 9
+    },
+    "threshold": 0.9505365010820377,
+    "threshold_coverage": 0.22,
+    "auto_n": 44,
+    "auto": {
+      "strict": {
+        "k": 44,
+        "n": 44,
+        "rate": 1,
+        "wilson95": [
+          0.9197043962415193,
+          0.9999999999999999
+        ],
+        "weighted_rate": 1
+      },
+      "acceptable": {
+        "k": 44,
+        "n": 44,
+        "rate": 1,
+        "wilson95": [
+          0.9197043962415193,
+          0.9999999999999999
+        ],
+        "weighted_rate": 1
+      }
+    },
+    "auto_seller": {
+      "strict": {
+        "k": 41,
+        "n": 44,
+        "rate": 0.9318181818181818,
+        "wilson95": [
+          0.8177495562977846,
+          0.9765406040926183
+        ],
+        "weighted_rate": 0.9314590700752113
+      },
+      "acceptable": {
+        "k": 41,
+        "n": 44,
+        "rate": 0.9318181818181818,
+        "wilson95": [
+          0.8177495562977846,
+          0.9765406040926183
+        ],
+        "weighted_rate": 0.9314590700752113
+      }
+    },
+    "old_auto_acceptable": 44,
+    "not_auto_answered_n": 132,
+    "not_auto_answered_acceptable": 117,
+    "abstained_n": 24,
+    "abstained_marked_no_leaf": 13,
+    "models": {
+      "seller": {
+        "strict": {
+          "k": 119,
+          "n": 200,
+          "rate": 0.595,
+          "wilson95": [
+            0.525797100813387,
+            0.6606222871749323
+          ],
+          "weighted_rate": 0.5938882407789808
+        },
+        "acceptable": {
+          "k": 122,
+          "n": 200,
+          "rate": 0.61,
+          "wilson95": [
+            0.5409374595716976,
+            0.6749165686253038
+          ],
+          "weighted_rate": 0.6088948827228564
+        }
+      },
+      "C3v2": {
+        "strict": {
+          "k": 156,
+          "n": 200,
+          "rate": 0.78,
+          "wilson95": [
+            0.7176120008170633,
+            0.8318346164116673
+          ],
+          "weighted_rate": 0.7794496766310017
+        },
+        "acceptable": {
+          "k": 161,
+          "n": 200,
+          "rate": 0.805,
+          "wilson95": [
+            0.7445595562538726,
+            0.8539447946559949
+          ],
+          "weighted_rate": 0.8044969366162702
+        }
+      },
+      "Decision": {
+        "strict": {
+          "k": 141,
+          "n": 200,
+          "rate": 0.705,
+          "wilson95": [
+            0.6384128547538122,
+            0.7638605614315084
+          ],
+          "weighted_rate": 0.7044994912100685
+        },
+        "acceptable": {
+          "k": 144,
+          "n": 200,
+          "rate": 0.72,
+          "wilson95": [
+            0.6540769541334929,
+            0.7776311022605097
+          ],
+          "weighted_rate": 0.7194853770793329
+        }
+      },
+      "C1v2": {
+        "strict": {
+          "k": 155,
+          "n": 200,
+          "rate": 0.775,
+          "wilson95": [
+            0.7122587676433947,
+            0.8273763028491088
+          ],
+          "weighted_rate": 0.7744405439581729
+        },
+        "acceptable": {
+          "k": 160,
+          "n": 200,
+          "rate": 0.8,
+          "wilson95": [
+            0.7391448134346212,
+            0.8495479907390189
+          ],
+          "weighted_rate": 0.7994878039434413
+        }
+      },
+      "Top1": {
+        "strict": {
+          "k": 130,
+          "n": 200,
+          "rate": 0.65,
+          "wilson95": [
+            0.5816346433604008,
+            0.7127117587264192
+          ],
+          "weighted_rate": 0.6494197878835616
+        },
+        "acceptable": {
+          "k": 137,
+          "n": 200,
+          "rate": 0.685,
+          "wilson95": [
+            0.6176504391426966,
+            0.745376790097715
+          ],
+          "weighted_rate": 0.6844645571398768
+        }
+      }
+    },
+    "mapped_models": {
+      "seller": {
+        "strict": {
+          "k": 119,
+          "n": 182,
+          "rate": 0.6538461538461539,
+          "wilson95": [
+            0.5821932651408552,
+            0.7191388507140393
+          ],
+          "weighted_rate": 0.6528110908567591
+        },
+        "acceptable": {
+          "k": 122,
+          "n": 182,
+          "rate": 0.6703296703296703,
+          "wilson95": [
+            0.599130553084293,
+            0.7344871466121972
+          ],
+          "weighted_rate": 0.6693066225491
+        }
+      },
+      "C3v2": {
+        "strict": {
+          "k": 156,
+          "n": 182,
+          "rate": 0.8571428571428571,
+          "wilson95": [
+            0.7989117347752892,
+            0.9006092484592871
+          ],
+          "weighted_rate": 0.856783075889859
+        },
+        "acceptable": {
+          "k": 161,
+          "n": 182,
+          "rate": 0.8846153846153846,
+          "wilson95": [
+            0.8300488639340768,
+            0.9232814257031592
+          ],
+          "weighted_rate": 0.8843154094018154
+        }
+      }
+    },
+    "paired_cascade_minus_seller": {
+      "strict": {
+        "n": 200,
+        "groups": 19,
+        "gained": 48,
+        "lost": 11,
+        "delta_pp": 18.5,
+        "95_pp": [
+          11.854977275246647,
+          24.242424242424242
+        ],
+        "weighted_pp": 18.55614358520209,
+        "weighted_95_pp": [
+          11.897839951780883,
+          24.305610419245298
+        ]
+      },
+      "acceptable": {
+        "n": 200,
+        "groups": 19,
+        "gained": 48,
+        "lost": 9,
+        "delta_pp": 19.5,
+        "95_pp": [
+          12.289362672443279,
+          25.520833333333332
+        ],
+        "weighted_pp": 19.56020538934138,
+        "weighted_95_pp": [
+          12.334280124132187,
+          25.600024735351674
+        ]
+      }
+    },
+    "paired_mapped_subset": {
+      "strict": {
+        "n": 182,
+        "groups": 19,
+        "gained": 48,
+        "lost": 11,
+        "delta_pp": 20.32967032967033,
+        "95_pp": [
+          13.042250061409973,
+          26.47058823529412
+        ],
+        "weighted_pp": 20.397198503309987,
+        "weighted_95_pp": [
+          13.086301775380113,
+          26.546785514351644
+        ]
+      },
+      "acceptable": {
+        "n": 182,
+        "groups": 19,
+        "gained": 48,
+        "lost": 9,
+        "delta_pp": 21.428571428571427,
+        "95_pp": [
+          13.558574277168495,
+          28.178258043548905
+        ],
+        "weighted_pp": 21.50087868527155,
+        "weighted_95_pp": [
+          13.601435606303392,
+          28.266909752854996
+        ]
+      }
+    },
+    "label_name": "저자 검토 라벨(AI 초안)",
+    "correction_kst": "2026-12-23 17:41",
+    "raw_helium_draft_available": false,
+    "version_diff_caution": "Earliest saved completed worksheet decoded vs latest 2026-12-22 19:00 revision. Cannot attribute changes to human correction of pure AI draft. No case-level difference export.",
+    "bootstrap": {
+      "unit": "page group",
+      "groups": 19,
+      "draws": 2000,
+      "seed": 20261222,
+      "interval": "percentile linear interpolation",
+      "paired": "C3v2 and seller compared against same final reference on same items"
+    },
+    "threshold_note": "Exact old F threshold .9505365010820377; not new calibration .6449978859979536; no threshold change.",
+    "no_new_api_calls": true,
+    "original_F_unchanged": true
   }
 }
