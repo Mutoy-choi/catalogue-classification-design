@@ -807,5 +807,12 @@
     "retained": "C3v2",
     "photo_and_context_experiments": "closed by author, no new calls",
     "cost_scope": "judge inference only; excludes acquisition, image preprocessing, crawl/storage and human review"
+  },
+  "reference_provenance_clarification": {
+    "kst": "2026-12-23 17:41",
+    "name": "저자 검토 라벨(AI 초안)",
+    "statement": "Helium image/web draft; all 200 cases personally reviewed and finalized by author with draft visible, not blinded or independent.",
+    "thresholds_and_1046_metrics": "unchanged",
+    "latest_200_reaggregation": "human_gold200_author_aggregate.json"
   }
 }
