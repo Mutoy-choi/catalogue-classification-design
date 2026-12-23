@@ -1,0 +1,38 @@
+{
+  "stage": "Pre-dispatch amendment to 06_decision_context_image_1046.json",
+  "base_commit": "42854fdbd632bbb5de924d0cb31515f2873b1dd6",
+  "registered_utc": "2026-12-23T06:12:54.314Z",
+  "author_review": "Author supplied revised protocol and approved continuation before new calls and before seeing 1046-condition results.",
+  "changes": {
+    "publication": {
+      "wilson_lower": 0.93,
+      "method": "For each condition, choose lowest observed valid candidate score attaining Wilson two-sided 95% lower >=0.93 on frozen 200 Helium image/web reference; if no qualifying threshold, use 0.9505 and label fallback explicitly. Freeze all thresholds including C+image before 1046 dispatch.",
+      "reason": "Previous .90 rule selected ~95.5% reference agreement; human 100-case audit allowing <=4 errors had <50% pass probability at this observed rate. Human audit criterion remains >=96/100, unknown counts wrong."
+    },
+    "images": {
+      "minimum_eligible_coverage": 0.95,
+      "minimum_eligible_count": 994,
+      "method": "Recover the remaining 223 from pinned public originals before new model calls; verify JPEG/PNG <=1MB, remove metadata, max side 768, screen privacy/content; keep private. Stop/report if fewer than 994 out of 1046 eligible. Primary includes all 1046; image-eligible paired subset secondary. Log excluded reasons."
+    },
+    "audit_C": {
+      "display": "If direct photo arm has no valid answer, show fixed retrieval Top1 path, not blank. Report separately for valid answer and abstained."
+    },
+    "audit_B": {
+      "primary_swap": "Different second-level path within same first-level path among fixed Top20; exclude identical system answer. If insufficient, fill from different first-level paths; report count. All other sampling/QC/independent-author rules unchanged."
+    }
+  },
+  "sequence": [
+    "Amendment commit",
+    "Local input/image preflight; >=95% coverage",
+    "200 C+image calibration",
+    "Threshold commit",
+    "1046 calls",
+    "Aggregate-only commit; tests and verification"
+  ],
+  "budget": {
+    "stage_usd": 2,
+    "expected_usd": 0.8,
+    "overall_stop_usd": 95
+  },
+  "unchanged": "All remaining protocol rules of 42854fd, protected files and branch-only delivery. No new calls were made before this amendment."
+}
