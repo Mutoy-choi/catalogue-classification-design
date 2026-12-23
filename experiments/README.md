@@ -48,6 +48,8 @@
 |---|---|
 | [RESULTS.md](RESULTS.md) | 최종 평가 보고서 |
 | [FOLLOWUP_RESULTS.md](FOLLOWUP_RESULTS.md) | 사후 실험 보고서 (T1\~T8) |
+| [HUMAN_GOLD200_AUTHOR_RESULTS.md](HUMAN_GOLD200_AUTHOR_RESULTS.md) | 저자 검토 라벨 200건 평가 |
+| [POSTHOC_DECISION_CONTEXT_IMAGE_1046.md](POSTHOC_DECISION_CONTEXT_IMAGE_1046.md) | 이미지·카테고리 예시 비교 (1,046건) |
 | [EXPLORATION.md](EXPLORATION.md) | 탐색 실험 상세 |
 | [figures/](figures/) | 그림 1\~6: 후보 누락, 확정률-오답률, 판정 비용, 점수 보정, group 민감도, 처리량 |
 
