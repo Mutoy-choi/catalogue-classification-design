@@ -1,0 +1,36 @@
+{
+  "stage": "post-hoc evaluation continuation, before any evaluation outcome aggregation or seller-label comparison",
+  "prior_protocol": "e68383a0439797a9a4102b39a97154cf51fded08",
+  "threshold_commit": "2b169eca6aa5a9f2ff103bc9016877ef84a5a77a",
+  "reason": "872nd request returned HTTP 200 but missing token usage. Original runner stopped before persisting any answer for that request. 871 successful responses retained.",
+  "verified": {
+    "unique_completed": 871,
+    "input_hashes": 872,
+    "previous_journal_sha256": "b54742b3fdfb4bc6bda963f4b63ef8736e955f70facc9d952d8b9111dd5fde60",
+    "previous_predictions_sha256": "8e7537b4d9faedd9e44378057a436eed63582c0c8ba7f352eb646f6ad2dd3b62",
+    "immutable_plan_sha256": "a72dfa08816563b69f79a18357fa05c4ad289345d4c213a2831dceaa99ff4bf9",
+    "threshold_sha256": "a0dcd0cf1b5b81fb2dc9a8e397169ab29bd0051ad88e760847817f5d132e6cbe"
+  },
+  "resume": {
+    "completed_calls_never_repeated": true,
+    "request_872": "unresolved; reserve $0.001234; defer until other requests completed",
+    "missing_usage_valid_answer": "retain valid decision and score; charge reservation as conservative estimate; do not repeat",
+    "missing_response": "defer once, retain cost reservation unless actual usage known",
+    "stop_at": {
+      "consecutive_missing": 3,
+      "cumulative_missing": 10,
+      "cumulative_reserved_usd": 0.05
+    },
+    "retry_missing_answer": "once at end, no repeated unresolved answer calls after that; remaining unavailable counted incorrect",
+    "http429_backoff_seconds": [
+      30,
+      60,
+      120
+    ],
+    "concurrency": 1,
+    "cost_cap_usd": 2,
+    "estimated_cost_distinct_from_metered": true,
+    "other_stop_conditions_unchanged": true
+  },
+  "unchanged": "Sample, candidate inputs, thresholds, comparisons, audit composition, official F, README and main unchanged. No new Helium calls."
+}
